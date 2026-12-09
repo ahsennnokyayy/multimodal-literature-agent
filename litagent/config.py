@@ -1,0 +1,29 @@
+import os
+from pathlib import Path
+
+import truststore
+from dotenv import load_dotenv
+
+# Python'un Windows sertifika deposunu kullanmasını sağlar (antivirüs/ağ HTTPS denetimi yapan
+# bilgisayarlarda "CERTIFICATE_VERIFY_FAILED" hatasını çözer).
+truststore.inject_into_ssl()
+
+ROOT = Path(__file__).resolve().parent.parent
+load_dotenv(ROOT / ".env")
+
+LLM_MODEL = os.getenv("LLM_MODEL", "google_genai:gemini-2.5-flash")
+
+DATA_DIR = ROOT / "data"
+PDF_DIR = DATA_DIR / "pdfs"
+CACHE_DIR = DATA_DIR / "cache"
+CHROMA_DIR = DATA_DIR / "chroma"
+OUTPUT_DIR = ROOT / "outputs"
+
+for d in (PDF_DIR, CACHE_DIR, CHROMA_DIR, OUTPUT_DIR):
+    d.mkdir(parents=True, exist_ok=True)
+
+# Maliyet / hız sınırları
+MAX_VISUALS_PER_PAPER = 4      # makale başına vision modeline gönderilecek en fazla tablo/şekil
+MAX_REVISIONS = 2              # Critic -> Synthesizer reflection döngüsü üst sınırı
+CHUNK_SIZE = 1200
+CHUNK_OVERLAP = 200
