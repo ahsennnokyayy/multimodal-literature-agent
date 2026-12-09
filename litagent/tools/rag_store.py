@@ -1,0 +1,31 @@
+"""ChromaDB vektör deposu. Gömme modeli: Chroma'nın varsayılanı all-MiniLM-L6-v2 (Hugging Face)."""
+import chromadb
+
+from litagent.config import CHROMA_DIR
+
+_client = chromadb.PersistentClient(path=str(CHROMA_DIR))
+_col = _client.get_or_create_collection("papers")
+
+
+def index_chunks(paper_id: str, chunks: list[tuple[int, str]], kind: str = "text") -> None:
+    if not chunks:
+        return
+    ids = [f"{paper_id}-{kind}-p{p}-{i}" for i, (p, _) in enumerate(chunks)]
+    _col.upsert(
+        ids=ids,
+        documents=[c for _, c in chunks],
+        metadatas=[{"paper_id": paper_id, "page": p, "kind": kind} for p, _ in chunks],
+    )
+
+
+def retrieve(query: str, paper_id: str | None = None, k: int = 6) -> list[dict]:
+    where = {"paper_id": paper_id} if paper_id else None
+    res = _col.query(query_texts=[query], n_results=k, where=where)
+    return [
+        {"text": doc, **meta}
+        for doc, meta in zip(res["documents"][0], res["metadatas"][0])
+    ]
+
+
+def format_hits(hits: list[dict]) -> str:
+    return "\n\n".join(f"[{h['paper_id']} | s.{h['page']} | {h['kind']}] {h['text']}" for h in hits)
