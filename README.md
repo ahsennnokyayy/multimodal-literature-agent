@@ -107,6 +107,9 @@ litagent/
 ├── main.py                 # run the multi-agent pipeline
 ├── baseline.py             # single-agent baseline
 ├── smoke_test.py           # no-API-key test (arXiv, PDF, ChromaDB)
+├── app.py                  # Gradio web interface (live demo)
+├── notebooks/
+│   └── litagent_colab.ipynb  # step-by-step Colab notebook (Turkish explanations)
 ├── requirements.txt
 ├── .env.example            # copy to .env and add your API key
 ├── docs/
@@ -141,7 +144,10 @@ copy .env.example .env      # then put your API key in .env (free Gemini key: ht
 python smoke_test.py                                                     # works without an API key
 python main.py "retrieval augmented generation evaluation" --papers 5 --strategy reflection
 python baseline.py "retrieval augmented generation evaluation" --papers 5
+python app.py                                                            # web interface
 ```
+
+**Google Colab:** upload `notebooks/litagent_colab.ipynb` to Colab, add `GOOGLE_API_KEY` under 🔑 Secrets and run the cells top to bottom.
 
 Reports are written to `outputs/` (`.md` report + `.json` run metadata: latency, LLM calls, revisions).
 
@@ -179,8 +185,8 @@ Reports are written to `outputs/` (`.md` report + `.json` run metadata: latency,
 **Setup & first run**
 - [ ] Get Gemini API keys (one per team member — doubles the free quota)
 - [ ] First end-to-end run with a real LLM; fix bugs
-- [ ] Google Colab notebook with step-by-step explanations
-- [ ] Gradio web interface for the live demo
+- [x] Google Colab notebook with step-by-step explanations (`notebooks/litagent_colab.ipynb`)
+- [x] Gradio web interface for the live demo (`app.py`) — *implemented, not yet run with an API key*
 
 **System improvements**
 - [ ] Semantic Scholar API integration (citation counts for ranking) — *if time allows, as planned in the proposal*
