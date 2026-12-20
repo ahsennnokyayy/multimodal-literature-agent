@@ -12,7 +12,7 @@ from litagent.graph import build_graph
 
 
 def run(topic: str, strategy: str, papers: int) -> dict:
-    llm.STATS["calls"] = 0
+    llm.STATS["calls"] = llm.STATS["retries"] = 0
     t0 = time.time()
     final = build_graph().invoke(
         {"topic": topic, "strategy": strategy, "max_papers": papers, "revisions": 0, "timings": {}},
@@ -24,6 +24,7 @@ def run(topic: str, strategy: str, papers: int) -> dict:
         "visuals": len(final.get("visuals", [])),
         "revisions": final.get("revisions", 0),
         "llm_calls": llm.STATS["calls"],
+        "llm_retries": llm.STATS["retries"],
         "latency_s": round(time.time() - t0, 1),
         "timings": final.get("timings", {}),
     }
@@ -40,4 +41,9 @@ if __name__ == "__main__":
     ap.add_argument("--papers", type=int, default=5)
     ap.add_argument("--strategy", default="reflection", choices=["basic", "role", "cot", "reflection"])
     a = ap.parse_args()
-    run(a.topic, a.strategy, a.papers)
+    try:
+        run(a.topic, a.strategy, a.papers)
+    except llm.LLMUnavailable as e:
+        raise SystemExit(f"\nÇalıştırma durduruldu: {e}\n"
+                         f"Bu çalıştırmada Google'a giden istek: {llm.STATS['calls']} "
+                         f"(tekrar denemeler: {llm.STATS['retries']})")

@@ -337,8 +337,8 @@ def main():
             j = judge(md.stem, md.read_text(encoding="utf-8"), meta, a.force)
         except Exception as e:
             print(f"  ! değerlendirilemedi: {str(e)[:200]}")
-            if "RESOURCE_EXHAUSTED" in str(e):
-                print("  Günlük kota doldu; kalan raporlar yarın (kaydedilenler tekrar istek atmaz).")
+            if isinstance(e, llm.LLMUnavailable):
+                print("  Kalan raporlar sonra değerlendirilir (kaydedilen kararlar tekrar istek atmaz).")
                 break
             continue
         judgments.append(j)
