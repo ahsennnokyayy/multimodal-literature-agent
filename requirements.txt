@@ -3,6 +3,7 @@ langchain>=0.3
 langchain-google-genai>=2.0
 # Diğer sağlayıcılar için (istersen): langchain-openai, langchain-anthropic
 chromadb>=0.5
+tokenizers<1.0  # tokenizers 1.0, chromadb'nin gömme modelini bozuyor (enable_truncation hatası)
 pymupdf>=1.24
 arxiv>=2.1
 requests>=2.31

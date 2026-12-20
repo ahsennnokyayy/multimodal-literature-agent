@@ -11,7 +11,7 @@ truststore.inject_into_ssl()
 ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(ROOT / ".env")
 
-LLM_MODEL = os.getenv("LLM_MODEL", "google_genai:gemini-2.5-flash")
+LLM_MODEL = os.getenv("LLM_MODEL", "google_genai:gemini-3.5-flash")
 
 DATA_DIR = ROOT / "data"
 PDF_DIR = DATA_DIR / "pdfs"

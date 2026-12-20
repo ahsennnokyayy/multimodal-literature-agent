@@ -14,7 +14,7 @@ def read_visuals(paper) -> list[VisualElement]:
     if cached is not None:
         return [VisualElement(**v) for v in cached]
 
-    visuals = []
+    visuals, failed = [], 0
     captions = pdf_tool.pick_visuals(pdf_tool.find_captions(paper.pdf_path), MAX_VISUALS_PER_PAPER)
     for cap in captions:
         png = pdf_tool.render_page_png(paper.pdf_path, cap.page)
@@ -29,11 +29,15 @@ def read_visuals(paper) -> list[VisualElement]:
             r: VisualReading = llm.structured_with_image(VisualReading, prompts.VISION_SYSTEM, user, png)
             content = r.content + (f"\n(Unclear values: {', '.join(r.unclear_values)})" if r.unclear_values else "")
         except Exception as e:
-            print(f"[Vision] {paper.paper_id} {cap.kind} {cap.number} okunamadı: {e}")
+            print(f"[Vision] {paper.paper_id} {cap.kind} {cap.number} okunamadı: {str(e)[:200]}")
+            if "RESOURCE_EXHAUSTED" in str(e):  # kota bitti: kalan tabloları denemenin anlamı yok
+                raise
+            failed += 1
             continue
         visuals.append(VisualElement(paper_id=paper.paper_id, kind=cap.kind, page=cap.page,
                                      caption=cap.text, content=content))
-    cache.save(key, [v.model_dump() for v in visuals])
+    if not failed:  # eksik okuma cache'lenmesin; yoksa sonraki çalıştırmalar eksik veriyle devam eder
+        cache.save(key, [v.model_dump() for v in visuals])
     return visuals
 
 
@@ -75,6 +79,9 @@ def document_node(state: dict) -> dict:
             papers.append(p)
             print(f"[Vision] {p.paper_id}: {len(pages)} sayfa, {len(visuals)} tablo/şekil")
         except Exception as e:  # bozuk/taranmış PDF: işaretle ve devam et
-            print(f"[Vision] {p.paper_id} işlenemedi, atlanıyor: {e}")
+            print(f"[Vision] {p.paper_id} işlenemedi, atlanıyor: {str(e)[:200]}")
+            if "RESOURCE_EXHAUSTED" in str(e):
+                raise RuntimeError("Günlük LLM kotası doldu; yarın veya başka bir anahtarla tekrar çalıştırın "
+                                   "(şimdiye kadar okunanlar cache'te, tekrar harcanmaz).") from e
     return {"papers": papers, "visuals": all_visuals, "extractions": extractions,
             "timings": {"document": round(time.time() - t0, 1)}}
