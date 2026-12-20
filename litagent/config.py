@@ -26,7 +26,9 @@ for d in (PDF_DIR, CACHE_DIR, CHROMA_DIR, OUTPUT_DIR):
     d.mkdir(parents=True, exist_ok=True)
 
 # Maliyet / hız sınırları
-MAX_VISUALS_PER_PAPER = 4      # makale başına vision modeline gönderilecek en fazla tablo/şekil
+MAX_TABLES_PER_PAPER = None    # makale başına okunacak en fazla tablo; None = makaledeki tüm tablolar
+MAX_FIGURES_PER_PAPER = 1      # makale başına okunacak şekil (yöntem şeması); sonuçlar zaten tablolarda
+VISION_BATCH_SIZE = 5          # tek vision isteğinde okunacak en fazla tablo/şekil (çok büyük istekler bozuk cevap döner)
 MAX_REVISIONS = 2              # Critic -> Synthesizer reflection döngüsü üst sınırı
 CHUNK_SIZE = 1200
 CHUNK_OVERLAP = 200

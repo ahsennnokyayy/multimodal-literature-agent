@@ -1,6 +1,7 @@
 """API anahtarı GEREKTİRMEYEN test: arXiv arama, PDF indirme, tablo/şekil bulma, ChromaDB.
     python smoke_test.py
 """
+from litagent.config import MAX_FIGURES_PER_PAPER, MAX_TABLES_PER_PAPER
 from litagent.tools import pdf_tool, rag_store
 from litagent.tools.arxiv_tool import download_pdf, search_arxiv
 
@@ -14,7 +15,7 @@ for p in papers:
     rag_store.index_chunks(p.paper_id, chunks)
     print(f"\n[{p.paper_id}] {p.title}\n  {len(pages)} sayfa, {len(chunks)} parça, "
           f"{sum(c.kind == 'table' for c in caps)} tablo, {sum(c.kind == 'figure' for c in caps)} şekil")
-    for c in pdf_tool.pick_visuals(caps, 4):
+    for c in pdf_tool.pick_visuals(caps, MAX_TABLES_PER_PAPER, MAX_FIGURES_PER_PAPER):
         print(f"  seçilen: {c.kind} {c.number} (s.{c.page}) {c.text[:70]}")
     t = [c for c in caps if c.kind == "table"]
     if t:

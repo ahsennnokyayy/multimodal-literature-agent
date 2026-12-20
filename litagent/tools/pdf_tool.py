@@ -96,18 +96,17 @@ def _score(c: Caption, good: dict[str, int]) -> int:
     return sum(p for w, p in good.items() if w in t) - sum(w in t for w in LOW_VALUE_WORDS)
 
 
-def pick_visuals(captions: list[Caption], limit: int) -> list[Caption]:
-    """En fazla `limit` görsel seçer: önce sonuç tabloları, sonra yöntemi anlatan bir şekil.
+def pick_visuals(captions: list[Caption], max_tables: int | None, max_figures: int) -> list[Caption]:
+    """Okunacak tablo ve şekilleri seçer.
 
-    Literatür taraması için en değerli bilgi "hangi yöntem ne kadar başarılı" olduğundan,
-    başlığı sonuç/karşılaştırma anlatan tablolar, veri seti istatistiği veya prompt örneği
-    tablolarının önüne alınır. Eşit puanda makaledeki sıra korunur.
+    max_tables=None ise makaledeki TÜM tablolar alınır. Bir sınır verilirse, literatür taraması için
+    en değerli bilgi "hangi yöntem ne kadar başarılı" olduğundan, başlığı sonuç/karşılaştırma anlatan
+    tablolar veri seti istatistiği veya prompt örneği tablolarının önüne alınır (eşit puanda sıra korunur).
+    Şekillerden yöntemi anlatan (overview/pipeline/architecture) en fazla `max_figures` tanesi alınır.
     """
     tables = [c for c in captions if c.kind == "table"]
     figures = [c for c in captions if c.kind == "figure"]
-    tables.sort(key=lambda c: -_score(c, RESULT_WORDS))          # sort kararlı: eşitlikte sıra korunur
-    figures.sort(key=lambda c: -_score(c, OVERVIEW_WORDS))  # sonuçlar zaten tablolarda; şekilden yöntem şeması
-    picked = tables[: max(1, limit - 1)] if figures else tables[:limit]
-    picked += figures[: limit - len(picked)]
-    picked += [c for c in tables if c not in picked][: limit - len(picked)]  # şekil yoksa boşluğu tablolar doldurur
-    return sorted(picked, key=lambda c: (c.page, c.kind, c.number))
+    if max_tables is not None:
+        tables = sorted(tables, key=lambda c: -_score(c, RESULT_WORDS))[:max_tables]  # sort kararlı
+    figures = sorted(figures, key=lambda c: -_score(c, OVERVIEW_WORDS))[:max_figures]
+    return sorted(tables + figures, key=lambda c: (c.page, c.kind, c.number))

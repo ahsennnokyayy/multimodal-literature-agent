@@ -3,7 +3,7 @@ her makale için yapılandırılmış özet (PaperExtraction) çıkarır."""
 import time
 
 from litagent import cache, llm, prompts
-from litagent.config import MAX_VISUALS_PER_PAPER
+from litagent.config import MAX_FIGURES_PER_PAPER, MAX_TABLES_PER_PAPER, VISION_BATCH_SIZE
 from litagent.schemas import PaperExtraction, VisualElement, VisualReading, VisualReadings
 from litagent.tools import pdf_tool, rag_store
 
@@ -51,26 +51,29 @@ def read_visuals(paper) -> list[VisualElement]:
     if cached is not None:
         return [VisualElement(**v) for v in cached]
 
-    captions = pdf_tool.pick_visuals(pdf_tool.find_captions(paper.pdf_path), MAX_VISUALS_PER_PAPER)
+    captions = pdf_tool.pick_visuals(pdf_tool.find_captions(paper.pdf_path),
+                                     MAX_TABLES_PER_PAPER, MAX_FIGURES_PER_PAPER)
     contents: dict[int, str] = {}
-    if captions:
+    # Hedefler VISION_BATCH_SIZE'lık gruplar hâlinde okunur: 13 tablolu bir makale = 3 istek.
+    for start in range(0, len(captions), VISION_BATCH_SIZE):
+        group = captions[start:start + VISION_BATCH_SIZE]
         try:
-            contents = _read_batch(paper, captions)
+            contents.update({start + i: c for i, c in _read_batch(paper, group).items()})
         except Exception as e:
             if isinstance(e, llm.LLMUnavailable):  # kota bitti / model yoğun: tek tek denemek sadece kota harcar
                 raise
             print(f"[Vision] {paper.paper_id} toplu okuma başarısız, tek tek okunacak: {str(e)[:200]}")
-        missing = [i for i in range(1, len(captions) + 1) if i not in contents]
-        if missing and contents:
-            print(f"[Vision] {paper.paper_id}: {len(missing)} hedef toplu cevapta yok, tek tek okunuyor")
-        for i in missing:  # yedek yol: sadece eksik kalanlar için ek istek
-            cap = captions[i - 1]
-            try:
-                contents[i] = _read_one(paper, cap)
-            except Exception as e:
-                print(f"[Vision] {paper.paper_id} {cap.kind} {cap.number} okunamadı: {str(e)[:200]}")
-                if isinstance(e, llm.LLMUnavailable):
-                    raise
+    missing = [i for i in range(1, len(captions) + 1) if i not in contents]
+    if missing and contents:
+        print(f"[Vision] {paper.paper_id}: {len(missing)} hedef toplu cevapta yok, tek tek okunuyor")
+    for i in missing:  # yedek yol: sadece eksik kalanlar için ek istek
+        cap = captions[i - 1]
+        try:
+            contents[i] = _read_one(paper, cap)
+        except Exception as e:
+            print(f"[Vision] {paper.paper_id} {cap.kind} {cap.number} okunamadı: {str(e)[:200]}")
+            if isinstance(e, llm.LLMUnavailable):
+                raise
 
     visuals = [VisualElement(paper_id=paper.paper_id, kind=c.kind, page=c.page, caption=c.text, content=contents[i])
                for i, c in enumerate(captions, start=1) if i in contents]
