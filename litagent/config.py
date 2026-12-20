@@ -12,6 +12,9 @@ ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(ROOT / ".env")
 
 LLM_MODEL = os.getenv("LLM_MODEL", "google_genai:gemini-3.5-flash")
+# Yan işler (ör. değerlendirme hakemi) için ayrı model: ücretsiz kota model başına ayrı sayılır.
+LLM_FAST_MODEL = os.getenv("LLM_FAST_MODEL", "google_genai:gemini-3.5-flash-lite")
+LLM_TIMEOUT = float(os.getenv("LLM_TIMEOUT", "180"))  # saniye; tek bir isteğin en uzun bekleme süresi
 
 DATA_DIR = ROOT / "data"
 PDF_DIR = DATA_DIR / "pdfs"

@@ -19,7 +19,16 @@ Rules:
 - NEVER guess numbers. If a value is not readable, write "?" and list it in unclear_values.
 - Ignore everything on the page except the target element."""
 
-EXTRACT_SYSTEM = """You are the Vision & Document Agent. Extract structured facts about ONE paper
+VISION_BATCH_SYSTEM = """You are the Vision & Document Agent. You receive several page images from ONE
+scientific paper and a numbered list of target tables/figures. Each target says which image it is on.
+For EACH target, convert only that element into structured text:
+- Tables: reproduce as a Markdown table with exact numbers, row/column headers and units. Mark best results with ** if bold in the paper.
+- Figures: describe architecture components and data flow, or for plots: axes, series, trends and readable values.
+- NEVER guess numbers. If a value is not readable, write "?" and list it in unclear_values.
+- Several targets may be on the same image: read each one separately; do not mix their contents.
+Return exactly one reading per target, with its target number, in target order."""
+
+EXTRACT_SYSTEM ="""You are the Vision & Document Agent. Extract structured facts about ONE paper
 using ONLY the provided excerpts, abstract and parsed tables/figures.
 Every key_result must contain a concrete number or a precise qualitative finding taken from the sources.
 If something is not stated in the sources, write "not reported". Do not use outside knowledge."""

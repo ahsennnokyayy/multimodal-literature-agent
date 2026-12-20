@@ -38,6 +38,15 @@ class VisualReading(BaseModel):
     unclear_values: list[str] = Field(default_factory=list, description="Emin olunamayan değerler")
 
 
+class TargetReading(VisualReading):
+    target: int = Field(description="The target number this reading belongs to (from the target list)")
+
+
+class VisualReadings(BaseModel):
+    """Bir makalenin tüm hedef tablo/şekilleri tek istekte okunur (kota tasarrufu)."""
+    readings: list[TargetReading] = Field(description="Exactly one reading per target, in target order")
+
+
 class PaperExtraction(BaseModel):
     paper_id: str
     title: str

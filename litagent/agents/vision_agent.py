@@ -4,8 +4,45 @@ import time
 
 from litagent import cache, llm, prompts
 from litagent.config import MAX_VISUALS_PER_PAPER
-from litagent.schemas import PaperExtraction, VisualElement, VisualReading
+from litagent.schemas import PaperExtraction, VisualElement, VisualReading, VisualReadings
 from litagent.tools import pdf_tool, rag_store
+
+
+def _table_hint(paper, cap) -> str:
+    """PyMuPDF'in kural tabanlı tablo çıktısı: vision modeline ipucu (yanlış olabilir)."""
+    if cap.kind != "table":
+        return ""
+    tables = pdf_tool.extract_tables_markdown(paper.pdf_path, cap.page)
+    if not tables:
+        return ""
+    return "\nRule-based parser output for this page (may be wrong or incomplete):\n" + "\n\n".join(tables)[:2000]
+
+
+def _with_unclear(r: VisualReading) -> str:
+    return r.content + (f"\n(Unclear values: {', '.join(r.unclear_values)})" if r.unclear_values else "")
+
+
+def _read_batch(paper, captions) -> dict[int, str]:
+    """Tüm hedefleri TEK istekte okur. Sonuç: {hedef_sırası: içerik}."""
+    pages = sorted({c.page for c in captions})
+    image_no = {p: i for i, p in enumerate(pages, start=1)}
+    targets = "\n\n".join(
+        f"Target {i}: {c.kind} {c.number} — on Image {image_no[c.page]} (page {c.page})\n"
+        f"Caption: {c.text}{_table_hint(paper, c)}"
+        for i, c in enumerate(captions, start=1))
+    user = (f"Paper: {paper.title}\nImages: {len(pages)} page images, in order "
+            f"({', '.join(f'Image {image_no[p]} = page {p}' for p in pages)}).\n\n{targets}")
+    pngs = [pdf_tool.render_page_png(paper.pdf_path, p) for p in pages]
+    r: VisualReadings = llm.structured_with_images(VisualReadings, prompts.VISION_BATCH_SYSTEM, user, pngs)
+    return {x.target: _with_unclear(x) for x in r.readings if 1 <= x.target <= len(captions)}
+
+
+def _read_one(paper, cap) -> str:
+    """Yedek yol: tek hedefi tek istekte okur (toplu okuma bozuk cevap dönerse)."""
+    user = (f"Target element: {cap.kind} {cap.number}\nCaption: {cap.text}\n"
+            f"Convert this {cap.kind} into structured text.{_table_hint(paper, cap)}")
+    png = pdf_tool.render_page_png(paper.pdf_path, cap.page)
+    return _with_unclear(llm.structured_with_image(VisualReading, prompts.VISION_SYSTEM, user, png))
 
 
 def read_visuals(paper) -> list[VisualElement]:
@@ -14,29 +51,30 @@ def read_visuals(paper) -> list[VisualElement]:
     if cached is not None:
         return [VisualElement(**v) for v in cached]
 
-    visuals, failed = [], 0
     captions = pdf_tool.pick_visuals(pdf_tool.find_captions(paper.pdf_path), MAX_VISUALS_PER_PAPER)
-    for cap in captions:
-        png = pdf_tool.render_page_png(paper.pdf_path, cap.page)
-        hint = ""
-        if cap.kind == "table":
-            tables = pdf_tool.extract_tables_markdown(paper.pdf_path, cap.page)
-            if tables:
-                hint = "\n\nRule-based parser output for this page (may be wrong or incomplete):\n" + "\n\n".join(tables)[:3000]
-        user = (f"Target element: {cap.kind} {cap.number}\nCaption: {cap.text}\n"
-                f"Convert this {cap.kind} into structured text.{hint}")
+    contents: dict[int, str] = {}
+    if captions:
         try:
-            r: VisualReading = llm.structured_with_image(VisualReading, prompts.VISION_SYSTEM, user, png)
-            content = r.content + (f"\n(Unclear values: {', '.join(r.unclear_values)})" if r.unclear_values else "")
+            contents = _read_batch(paper, captions)
         except Exception as e:
-            print(f"[Vision] {paper.paper_id} {cap.kind} {cap.number} okunamadı: {str(e)[:200]}")
-            if "RESOURCE_EXHAUSTED" in str(e):  # kota bitti: kalan tabloları denemenin anlamı yok
+            print(f"[Vision] {paper.paper_id} toplu okuma başarısız: {str(e)[:200]}")
+            if "RESOURCE_EXHAUSTED" in str(e):  # kota bitti: tek tek denemenin anlamı yok
                 raise
-            failed += 1
-            continue
-        visuals.append(VisualElement(paper_id=paper.paper_id, kind=cap.kind, page=cap.page,
-                                     caption=cap.text, content=content))
-    if not failed:  # eksik okuma cache'lenmesin; yoksa sonraki çalıştırmalar eksik veriyle devam eder
+        missing = [i for i in range(1, len(captions) + 1) if i not in contents]
+        if missing and contents:
+            print(f"[Vision] {paper.paper_id}: {len(missing)} hedef toplu cevapta yok, tek tek okunuyor")
+        for i in missing:  # yedek yol: sadece eksik kalanlar için ek istek
+            cap = captions[i - 1]
+            try:
+                contents[i] = _read_one(paper, cap)
+            except Exception as e:
+                print(f"[Vision] {paper.paper_id} {cap.kind} {cap.number} okunamadı: {str(e)[:200]}")
+                if "RESOURCE_EXHAUSTED" in str(e):
+                    raise
+
+    visuals = [VisualElement(paper_id=paper.paper_id, kind=c.kind, page=c.page, caption=c.text, content=contents[i])
+               for i, c in enumerate(captions, start=1) if i in contents]
+    if len(visuals) == len(captions):  # eksik okuma cache'lenmesin; yoksa sonraki çalıştırmalar eksik veriyle devam eder
         cache.save(key, [v.model_dump() for v in visuals])
     return visuals
 
