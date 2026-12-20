@@ -11,4 +11,5 @@ pydantic>=2.7
 python-dotenv>=1.0
 truststore>=0.9
 gradio>=4.0
+openpyxl  # scripts/table_review.py (tablo kontrolü Excel dosyası)
 grandalf  # graph diyagramını terminalde çizmek için

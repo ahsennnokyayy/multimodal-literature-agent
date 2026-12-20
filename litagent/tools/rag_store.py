@@ -18,8 +18,21 @@ def index_chunks(paper_id: str, chunks: list[tuple[int, str]], kind: str = "text
     )
 
 
-def retrieve(query: str, paper_id: str | None = None, k: int = 6) -> list[dict]:
-    where = {"paper_id": paper_id} if paper_id else None
+def has_paper(paper_id: str, kind: str = "text") -> bool:
+    return bool(_col.get(where={"$and": [{"paper_id": paper_id}, {"kind": kind}]}, limit=1, include=[])["ids"])
+
+
+def retrieve(query: str, paper_id: str | None = None, k: int = 6,
+             paper_ids: list[str] | None = None, kind: str | None = None) -> list[dict]:
+    """paper_id: tek makale; paper_ids: makale listesi; kind: "text" (PDF metni) veya "visual" (vision çıktısı)."""
+    conds = []
+    if paper_id:
+        conds.append({"paper_id": paper_id})
+    elif paper_ids:
+        conds.append({"paper_id": {"$in": list(paper_ids)}})
+    if kind:
+        conds.append({"kind": kind})
+    where = None if not conds else conds[0] if len(conds) == 1 else {"$and": conds}
     res = _col.query(query_texts=[query], n_results=k, where=where)
     return [
         {"text": doc, **meta}
