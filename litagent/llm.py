@@ -57,8 +57,10 @@ def _throttle(fast: bool = False):
 
 
 def _classify(e: Exception) -> tuple[str, float]:
-    """Hatayı sınıflar: ("daily", 0) | ("minute", bekleme_sn) | ("overload", 0) | ("other", 0)."""
+    """Hatayı sınıflar: ("credits", 0) | ("daily", 0) | ("minute", bekleme_sn) | ("overload", 0) | ("other", 0)."""
     msg = str(e)
+    if re.search(r"\b402\b|prepayment credits", msg):  # ön ödemeli bakiye bitti (bu da RESOURCE_EXHAUSTED der)
+        return "credits", 0
     if "RESOURCE_EXHAUSTED" in msg or " 429" in msg or "(429)" in msg:
         if "PerDay" in msg or "per day" in msg.lower():
             return "daily", 0
@@ -82,6 +84,10 @@ def _call(fn, fast: bool = False):
             return fn()
         except Exception as e:
             kind, wait = _classify(e)
+            if kind == "credits":
+                raise QuotaExhausted("Ön ödemeli Gemini bakiyesi bitmiş (veya yeni yükleme henüz yansımamış). "
+                                     "Kontrol: https://aistudio.google.com/billing ; okunanlar cache'te. "
+                                     f"[{str(e)[:150]}]") from e
             if kind == "daily":
                 raise QuotaExhausted(f"Günlük ücretsiz kota doldu ({'hızlı' if fast else 'ana'} model). "
                                      f"Yarın veya başka bir anahtarla devam edin; okunanlar cache'te. "
