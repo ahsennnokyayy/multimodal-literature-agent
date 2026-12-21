@@ -8,11 +8,13 @@ from litagent import llm, prompts
 from litagent.schemas import Critique
 from litagent.tools import rag_store
 
+VISUAL_CHARS = 8000  # rapora/Critic'e verilen tablo başına en fazla karakter (1500 iken uzun tabloların sonu kesiliyordu)
+
 
 def _evidence(state: dict) -> str:
     papers = "\n".join(f"- [{p.paper_id}] {p.title} ({p.year})" for p in state["papers"])
     ex = json.dumps([e.model_dump() for e in state["extractions"]], ensure_ascii=False, indent=1)
-    vis = "\n\n".join(f"[{v.paper_id}] {v.kind.upper()} p.{v.page}: {v.caption[:150]}\n{v.content[:1500]}"
+    vis = "\n\n".join(f"[{v.paper_id}] {v.kind.upper()} p.{v.page}: {v.caption[:150]}\n{v.content[:VISUAL_CHARS]}"
                       for v in state.get("visuals", []))
     return (f"Topic: {state['topic']}\n\nAllowed paper_ids:\n{papers}\n\n"
             f"Paper extractions (JSON):\n{ex}\n\nParsed tables/figures:\n{vis or 'none'}")

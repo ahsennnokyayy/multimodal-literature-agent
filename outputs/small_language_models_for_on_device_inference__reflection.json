@@ -10,13 +10,13 @@
   ],
   "visuals": 43,
   "revisions": 1,
-  "llm_calls": 19,
+  "llm_calls": 2,
   "llm_retries": 0,
-  "latency_s": 512.1,
+  "latency_s": 84.1,
   "timings": {
-    "search": 31.1,
-    "document": 415.3,
-    "synthesize": 45.0,
-    "critic": 20.7
+    "search": 0.0,
+    "document": 13.1,
+    "synthesize": 53.3,
+    "critic": 17.6
   }
 }
