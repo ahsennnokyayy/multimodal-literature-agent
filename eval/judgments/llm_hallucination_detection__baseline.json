@@ -1,0 +1,1386 @@
+{
+ "report": "llm_hallucination_detection__baseline",
+ "report_sha1": "28a8e6fddc1f3e805a6b615d35a45affbb3a6d7a",
+ "topic": "LLM hallucination detection",
+ "strategy": "single_agent_baseline",
+ "judge_version": 3,
+ "judge_model": "google_genai:gemini-3.5-flash",
+ "recheck_model": "google_genai:gemini-3.5-flash-lite",
+ "n_reference_facts": 56,
+ "claims": [
+  {
+   "claim_id": 1,
+   "claim": "Hallucination in Large Language Models (LLMs)—where models generate outputs that are fluent yet factually inaccurate or ungrounded—presents a major safety risk in real-world deployments [2606.06959, 2603.22812].",
+   "cited": [
+    "2606.06959",
+    "2603.22812"
+   ],
+   "invalid_citations": [],
+   "judged": true,
+   "factual": true,
+   "cited_support": "yes",
+   "any_support": "yes",
+   "reason": "LLM hallucinations defined as fluent yet factually inaccurate or ungrounded outputs: found; presents major safety risk in real-world deployments: found; citations 2606.06959 and 2603.22812: found.",
+   "evidence": [
+    {
+     "id": 4,
+     "paper_id": "2603.22812",
+     "page": 1,
+     "text": "h- ods, while delivers an average AUROC improvement of sampling wastes computational resources on simple queries 12.6% under the same sampling budget. (LLM1) while failing to discover semantic diversity in com- plex cases (LLM2). Our method dynamically adjusts sam- pling based on variance thresholds, enabling efficient and 1 Introduction accurate hallucination detection. Large language models (LLMs) (Zhao et al. 2025) have demonstrated remarkable capabilities in language under- standing, generation, and reasoning, fundamentally trans- 2025). The human-like fluency of LLM responses makes forming the landscape of natural language processing (Chen these hallucinations particularly difficult to detect, creating et al. 2023; Lai and Nissim 2024). However, these models significant risks when deploying these models in real-world exhibit a critical limitation: they are prone to generating hal- scenarios such as education, economics, science and so on lucination contents that appear plausible and coherent but (Lee et al. 2024; Wang et al. 2024; Luo et al. 2025). This lack factual grounding or contradict verifiable information fundamental challenge poses a substantial barrier to the re- (Wan"
+    },
+    {
+     "id": 6,
+     "paper_id": "2603.22812",
+     "page": 1,
+     "text": "nd coherent but (Lee et al. 2024; Wang et al. 2024; Luo et al. 2025). This lack factual grounding or contradict verifiable information fundamental challenge poses a substantial barrier to the re- (Wang et al. 2023a). Unlike traditional natural language gen- liable integration of LLMs into critical information systems eration systems where hallucinations primarily involve in- where accuracy and trustworthiness are paramount. consistencies with source content, LLM hallucinations en- Current hallucination detection methods can be broadly compass a broader spectrum of factual errors and faithful- categorized into four paradigms based on their underlying ness issues due to their open-ended nature (Huang et al. mechanisms. (1) External knowledge-based methods lever- age retrieval systems to validate LLM outputs against au- *Corresponding author. Copyright © 2026, Association for the Advancement of Artificial thoritative sources (Choi et al. 2023; Dhuliawala et al. 2024), Intelligence (www.aaai.org). All rights reserved. but face limitations in domain coverage and require com- arXiv:2603.22812v1 [cs.CL] 24 Mar 2026"
+    }
+   ]
+  },
+  {
+   "claim_id": 2,
+   "claim": "To mitigate this issue, recent research has focused on hallucination detection, developing techniques that fall broadly into uncertainty estimation, decoding perturbation, discriminative classification, and standardized evaluation frameworks.",
+   "cited": [],
+   "invalid_citations": [],
+   "judged": true,
+   "factual": true,
+   "cited_support": "n/a",
+   "any_support": "yes",
+   "reason": "uncertainty estimation: found; decoding perturbation: found; discriminative classification: found; standardized evaluation frameworks: found.",
+   "evidence": [
+    {
+     "id": 7,
+     "paper_id": "2607.10476",
+     "page": 1,
+     "text": "Accepted for publication in DBSec 2025. The fnal publication is available at Springer via https://doi.org/10.1007/978-3-031-96590-6_7. Hallucination Detection in Large Language Models using Diversion Decoding Basel Abdeen1 , S M Tahmid Siddiqui1 , Meah Tahmeed Ahmed1 , Anoop Singhal2 , Latifur Khan1 , Punya Parag Modi1 , and Ehab Al-Shaer3 1 The University of Texas at Dallas, Richardson, TX 75080, USA {basel.abdeen,tahmid.siddiqui,meah.ahmed,lkhan}@utdallas.edu 2 National Institute of Standards and Technology, Gaithersburg, USA anoop.singhal@nist.gov 3 Carnegie Mellon University, PA, USA ehab@cmu.edu Abstract. Large language models (LLMs) have emerged as a powerful tool for retrieving knowledge through seamless, human-like interactions. Despite their advanced text generation capabilities, LLMs exhibit hallu- cination tendencies, where they generate factually incorrect statements and fabricate knowledge, undermining their reliability and trustworthi- ness. Multiple studies have explored methods to evaluate LLM uncer- tainty and detect hallucinations. However, existing approaches are often probabilistic and computationally expensive, limiting their practical ap- plicability. In this "
+    },
+    {
+     "id": 9,
+     "paper_id": "2606.06959",
+     "page": 2,
+     "text": "access to model-internal information, such as hidden states, attention maps, or other intermediate representations [26, 27, 28]. These lines of work have shown promising results and enabled a range of applications, including selective prediction [29], domain-specific safety solutions [30], reliable retrieval-augmented generation systems [31], and agentic inference guardrails [32]. However, despite substantial methodological progress, the current evaluation paradigm for hallucination detection still exhibits two flaws that undermine genuine progress: 1) inconsistent evaluation and inference configurations [33, 34], and 2) narrowly scoped downstream domains and tasks [35]. Specifically, the first limitation concerns the evaluation protocol: existing studies [17, 28, 36] often adopt different model backbones, prompting methods, decoding strategies, and inference hyperparameters to validate their proposed detectors (see Appendix B). Recent work has shown that detector effectiveness can vary substantially across evaluation configurations [25]. Therefore, the lack of standardized evaluation and inference configurations hinders apples-to-apples comparisons across methods [33, 34, 37]. The"
+    },
+    {
+     "id": 13,
+     "paper_id": "2606.06959",
+     "page": 5,
+     "text": "] checks whether independently sampled responses support or contradict the main response, whereas LEXICAL SIMILARITY [22] captures surface-level agreement across sampled outputs. 3.2 Gray-box Detectors Gray-box detectors rely on probability-based signals exposed during generation, including token probabilities, sequence likelihoods, and related generation scores. They require more model access than black-box detectors, but do not use hidden states, attention maps, or other internal representations. In OpenHalDet, gray-box detectors are represented by likelihood-based uncertainty methods. 5"
+    },
+    {
+     "id": 21,
+     "paper_id": "2607.10476",
+     "page": 15,
+     "text": "intensive diversion strategy. Second, existing methods rely on probabilistic techniques, leading to variability in their results across different executions due to stochastic sampling from the response space. This inherent randomness reduces their reliability and practical applicability. In contrast, our approach is deterministic, ensuring con- sistent outputs without randomness. This determinism enhances interpretability, facilitates debugging, and improves usability, making our method more robust and practical for real-world applications. Table 5 presents a comparison between diversion decoding and various hallucination detection approaches. While di-"
+    },
+    {
+     "id": 22,
+     "paper_id": "2607.10476",
+     "page": 5,
+     "text": "eedy decoding, the LLM selects the token with the high- est probability at each step. In top-k decoding, the model randomly selects a token from the k most probable tokens. In top-p (nucleus) decoding, the LLM samples a token from the smallest set of tokens whose cumulative probability mass reaches p. Moreover, sampling temperature modifies the Softmax distribu- tion over possible next tokens. A higher temperature flattens the distribution, increasing randomness by making lower-probability tokens more likely. A lower temperature sharpens the distribution, concentrating probability on the most likely tokens, leading to more predictable and conservative outputs. In diversion decoding, we always select the greedy answer, which correlates to choosing top-k equals one or temperature equals zero. Diversion decoding The diversion decoder first prompts the LLM with a ques- tion and generates a greedy answer. It then re-prompts the LLM with the same question but enforces the generation of a different response using the following approach. The decoder instructs the LLM to generate the probability distribu- tion for the next token and selects the top-k tokens with the highest probabilities."
+    },
+    {
+     "id": 24,
+     "paper_id": "2512.22416",
+     "page": 1,
+     "text": "Hallucination Detection and Evaluation of Large Language Model Chenggong Zhang∗ Haopeng Wang † Hexi Meng ‡ Abstract Hallucinations in Large Language Models (LLMs) pose a significant challenge, generating misleading or unverifiable content that undermines trust and reliability. Existing evaluation methods, such as KnowHalu, employ multi-stage verification but suffer from high computational costs. To address this, we integrate the Hughes Hallucination Evaluation Model (HHEM), a lightweight classification-based framework that operates independently of LLM-based judgments, significantly improving efficiency while maintaining high detection accuracy. We conduct a comparative analysis of hallucination detection methods across various LLMs, evaluating True Positive Rate (TPR), True Negative Rate (TNR), and Accuracy on question-answering (QA) and summarization tasks. Our results show that HHEM reduces evaluation time from 8 hours to 10 minutes, while HHEM with non-fabrication checking achieves the highest accuracy 82.2% and TPR 78.9%. However, HHEM struggles with localized hallucinations in summarization tasks. To address this, we introduce segment-based retrieval, improving detection by v"
+    },
+    {
+     "id": 25,
+     "paper_id": "2512.22416",
+     "page": 2,
+     "text": "cement learning methods to further reduce hallucinations. HHEM Mendelevitch et al. (2024) is the first industry-standard hallucination evaluation model, introduced at the end of 2023, demonstrating state-of-the-art performance in hallucination detection. Unlike KnowHalu, HHEM is a pure classification model that does not rely on an LLM for judgment, offering significant advantages in efficiency and accessibility. It surpasses GPT-4 in performance while maintaining a compact model size of 439MB, allowing it to run efficiently on consumer-grade hardware such as an RTX 3090 GPU. At 32-bit precision, it occupies less than 600MB of RAM, making it highly memory-efficient. Additionally, on modern x86 CPUs, it processes 2K token inputs in approximately 1.5 seconds, ensuring rapid inference for hallucination detection. HHEM evaluates hallucinations based on four key metrics: Hallucination Rate, which measures the percentage of summaries with a hallucination score below 0.5; Factual Consistency Rate, which is the complement of the hallucination rate and reflects the proportion of factually accurate summaries; Answer Rate, which accounts for the percentage of non-empty summaries, including cas"
+    },
+    {
+     "id": 28,
+     "paper_id": "2606.06959",
+     "page": 19,
+     "text": "black-box, gray- box, and white-box hallucination detectors across broader generation settings. Table 5: Coverage comparison with representative hallucination benchmarks. We mark whether each benchmark explicitly covers major generation scenarios and whether it supports systematic hallucination-detector evaluation. Benchmark QA RAG Sum. Reas. Code Agent Multi. Detector Access- Extensible Eval. aware Pipe. HaluEval [16]✓ ✗ ✓ ✗ ✗ ✗ ✗ ✗ ✗ ✗ RAGTruth [48] ✗ ✓ ✗ ✗ ✗ ✗ ✗ ✓ ✗ ✗ HalluLens [34]✓ ✗ ✓ ✓ ✗ ✗ ✗ ✗ ✗ ✗ HalluMix [35]✓ ✓ ✓ ✓ ✗ ✗ ✗ ✓ ✗ ✗ OpenHalDet ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ Note. “Detector Eval.” indicates systematic evaluation of hallucination detection systems or methods. “Access-aware” indicates explicit support for detectors with different model-access requirements, such as black-box, gray-box, and white-box methods. “Extensible Pipe.” indicates a reusable benchmark pipeline for adding new datasets or detector implementations. “Multi.” denotes multilingual evaluation coverage. C.2 Dataset Processing and Unified Schema OpenHalDet uses dataset-specific adapters to convert heterogeneous raw datasets into a unified schema. Each adapter maps the original dataset fields into a common struct"
+    }
+   ]
+  },
+  {
+   "claim_id": 3,
+   "claim": "Recent literature highlights three major shifts in detection paradigms:",
+   "cited": [],
+   "invalid_citations": [],
+   "judged": true,
+   "factual": true,
+   "cited_support": "n/a",
+   "any_support": "no",
+   "reason": "three major shifts in detection paradigms: differs / not found",
+   "evidence": [
+    {
+     "id": 6,
+     "paper_id": "2603.22812",
+     "page": 1,
+     "text": "nd coherent but (Lee et al. 2024; Wang et al. 2024; Luo et al. 2025). This lack factual grounding or contradict verifiable information fundamental challenge poses a substantial barrier to the re- (Wang et al. 2023a). Unlike traditional natural language gen- liable integration of LLMs into critical information systems eration systems where hallucinations primarily involve in- where accuracy and trustworthiness are paramount. consistencies with source content, LLM hallucinations en- Current hallucination detection methods can be broadly compass a broader spectrum of factual errors and faithful- categorized into four paradigms based on their underlying ness issues due to their open-ended nature (Huang et al. mechanisms. (1) External knowledge-based methods lever- age retrieval systems to validate LLM outputs against au- *Corresponding author. Copyright © 2026, Association for the Advancement of Artificial thoritative sources (Choi et al. 2023; Dhuliawala et al. 2024), Intelligence (www.aaai.org). All rights reserved. but face limitations in domain coverage and require com- arXiv:2603.22812v1 [cs.CL] 24 Mar 2026"
+    },
+    {
+     "id": 14,
+     "paper_id": "2606.06959",
+     "page": 5,
+     "text": "sponses receive higher scores than correct responses across decision thresholds. In addition to the main benchmark tables, we provide a separate supplementary cost analysis to characterize detector effciiency rather than to define the primary ranking. We report Cost@N, the wall-clock time for applying a detector to N samples under a fixed hardware and evaluation protocol, decomposed into feature preparation, training, and inference time. See more details in Appendix G. 3 Supported Detection Methods and Evaluation Protocol This section provides a concise overview of the 16 hallucination detection methods shown in Figure 1. We focus on representative methods with publicly available implementations or sufficiently clear algorithmic descriptions for reproducible implementation, see more details in Appendix E. 3.1 Black-box Detectors Black-box detectors perform hallucination detection using only text outputs, without access to token probabilities, sequence likelihoods, hidden states, or attention maps. They therefore suit closed-source or API-only cases, where users can query the model but cannot inspect its internal signals. We categorize them by the type of textual signal used: verbal"
+    },
+    {
+     "id": 16,
+     "paper_id": "2606.06959",
+     "page": 6,
+     "text": "omparison costly and complicates the reproduction of baselines across heterogeneous tasks and backbone models. Decoupled Evaluation Pipeline. To reduce the engineering burden of heterogeneous detector evaluation, OpenHalDet decouples response generation, signal extraction, and detector scoring. For each instance, the pipeline first constructs a shared evaluation cache containing the primary generated response, stochastic samples, token log-probabilities, and layer-wise hidden states when available. Detectors then operate offline on the subset of cached signals allowed by their access regime: surface texts for black-box methods, probability-based generation signals for gray-box methods, and internal representations for white-box methods. For specialized white-box detectors, derived internal features are extracted with standardized routines while keeping the generated response fixed. This design reduces detector integration to a common data-loading and scoring interface, improves comparability by reusing the same generated responses and stochastic samples across methods, and improves reproducibility by centralizing likelihood and representation extraction. It also makes 6"
+    }
+   ],
+   "first_any_support": "no",
+   "first_cited_support": "n/a"
+  },
+  {
+   "claim_id": 4,
+   "claim": "Computational Efficiency: Transitioning from expensive fixed-budget sampling and heavy multi-stage LLM verification to dynamic sampling budgets [2603.22812], single-pass or two-pass decoding steerings [2607.10476], and dedicated lightweight classifiers [2512.22416].",
+   "cited": [
+    "2603.22812",
+    "2607.10476",
+    "2512.22416"
+   ],
+   "invalid_citations": [],
+   "judged": true,
+   "factual": true,
+   "cited_support": "yes",
+   "any_support": "yes",
+   "reason": "transition from expensive fixed-budget sampling to dynamic sampling budgets (2603.22812): found; single-pass or two-pass decoding steerings (2607.10476): found; transition from heavy multi-stage verification to dedicated lightweight classifiers (2512.22416): found.",
+   "evidence": [
+    {
+     "id": 4,
+     "paper_id": "2603.22812",
+     "page": 1,
+     "text": "h- ods, while delivers an average AUROC improvement of sampling wastes computational resources on simple queries 12.6% under the same sampling budget. (LLM1) while failing to discover semantic diversity in com- plex cases (LLM2). Our method dynamically adjusts sam- pling based on variance thresholds, enabling efficient and 1 Introduction accurate hallucination detection. Large language models (LLMs) (Zhao et al. 2025) have demonstrated remarkable capabilities in language under- standing, generation, and reasoning, fundamentally trans- 2025). The human-like fluency of LLM responses makes forming the landscape of natural language processing (Chen these hallucinations particularly difficult to detect, creating et al. 2023; Lai and Nissim 2024). However, these models significant risks when deploying these models in real-world exhibit a critical limitation: they are prone to generating hal- scenarios such as education, economics, science and so on lucination contents that appear plausible and coherent but (Lee et al. 2024; Wang et al. 2024; Luo et al. 2025). This lack factual grounding or contradict verifiable information fundamental challenge poses a substantial barrier to the re- (Wan"
+    },
+    {
+     "id": 18,
+     "paper_id": "2603.22812",
+     "page": 2,
+     "text": " and evaluate of computational resources according to problem complex- their own knowledge states. The fundamental assumption ity. To accelerate variance convergence and enhance sam- is that LLMs develop implicit metacognitive signals during pling efficiency, we develop a guided exploration strategy training that enable them to distinguish between confident, that identifies semantically critical tokens through impor- factual generations and uncertain, potentially hallucinated tance weighting and systematically perturbs them to dis- content (Kadavath et al. 2022). These methods face chal- cover diverse interpretations, while employing importance lenges in calibrating self-awareness across diverse domains sampling to maintain unbiased estimates. and struggle when the model’s metacognitive judgments are Extensive experiments on four QA datasets demonstrate themselves unreliable. that our method achieves comparable or superior hallucina- Single-sample based methods require only a single for- tion detection performance while significantly reducing the ward pass through the model. FOCUS (Zhang et al. 2023) required number of model queries. retrieve relevant tokens from the generation pro"
+    },
+    {
+     "id": 19,
+     "paper_id": "2603.22812",
+     "page": 6,
+     "text": "nce framework degrades performance by 9.6% (N=2) and 4.7% detection. All generation uses temperature 1.0. N0 is set to (N=5). Adding Bayesian framework to fixed sampling par- 1 to reduce the initialization overhead, and top-k is set to tially recovers performance but still underperforms by 5.7% 3. Adaptive sampling variance thresholds are calibrated to and 2.8%. This shows: (1) Bayesian uncertainty quantifica- achieve average sample counts comparable to baselines. tion benefits all sampling strategies, and (2) variance-based"
+    },
+    {
+     "id": 22,
+     "paper_id": "2607.10476",
+     "page": 5,
+     "text": "eedy decoding, the LLM selects the token with the high- est probability at each step. In top-k decoding, the model randomly selects a token from the k most probable tokens. In top-p (nucleus) decoding, the LLM samples a token from the smallest set of tokens whose cumulative probability mass reaches p. Moreover, sampling temperature modifies the Softmax distribu- tion over possible next tokens. A higher temperature flattens the distribution, increasing randomness by making lower-probability tokens more likely. A lower temperature sharpens the distribution, concentrating probability on the most likely tokens, leading to more predictable and conservative outputs. In diversion decoding, we always select the greedy answer, which correlates to choosing top-k equals one or temperature equals zero. Diversion decoding The diversion decoder first prompts the LLM with a ques- tion and generates a greedy answer. It then re-prompts the LLM with the same question but enforces the generation of a different response using the following approach. The decoder instructs the LLM to generate the probability distribu- tion for the next token and selects the top-k tokens with the highest probabilities."
+    },
+    {
+     "id": 24,
+     "paper_id": "2512.22416",
+     "page": 1,
+     "text": "Hallucination Detection and Evaluation of Large Language Model Chenggong Zhang∗ Haopeng Wang † Hexi Meng ‡ Abstract Hallucinations in Large Language Models (LLMs) pose a significant challenge, generating misleading or unverifiable content that undermines trust and reliability. Existing evaluation methods, such as KnowHalu, employ multi-stage verification but suffer from high computational costs. To address this, we integrate the Hughes Hallucination Evaluation Model (HHEM), a lightweight classification-based framework that operates independently of LLM-based judgments, significantly improving efficiency while maintaining high detection accuracy. We conduct a comparative analysis of hallucination detection methods across various LLMs, evaluating True Positive Rate (TPR), True Negative Rate (TNR), and Accuracy on question-answering (QA) and summarization tasks. Our results show that HHEM reduces evaluation time from 8 hours to 10 minutes, while HHEM with non-fabrication checking achieves the highest accuracy 82.2% and TPR 78.9%. However, HHEM struggles with localized hallucinations in summarization tasks. To address this, we introduce segment-based retrieval, improving detection by v"
+    },
+    {
+     "id": 25,
+     "paper_id": "2512.22416",
+     "page": 2,
+     "text": "cement learning methods to further reduce hallucinations. HHEM Mendelevitch et al. (2024) is the first industry-standard hallucination evaluation model, introduced at the end of 2023, demonstrating state-of-the-art performance in hallucination detection. Unlike KnowHalu, HHEM is a pure classification model that does not rely on an LLM for judgment, offering significant advantages in efficiency and accessibility. It surpasses GPT-4 in performance while maintaining a compact model size of 439MB, allowing it to run efficiently on consumer-grade hardware such as an RTX 3090 GPU. At 32-bit precision, it occupies less than 600MB of RAM, making it highly memory-efficient. Additionally, on modern x86 CPUs, it processes 2K token inputs in approximately 1.5 seconds, ensuring rapid inference for hallucination detection. HHEM evaluates hallucinations based on four key metrics: Hallucination Rate, which measures the percentage of summaries with a hallucination score below 0.5; Factual Consistency Rate, which is the complement of the hallucination rate and reflects the proportion of factually accurate summaries; Answer Rate, which accounts for the percentage of non-empty summaries, including cas"
+    }
+   ]
+  },
+  {
+   "claim_id": 5,
+   "claim": "Access-Aware Methodologies: Categorizing detectors based on visibility into the generation process—black-box (token outputs/consistency), gray-box (probabilities/logits), and white-box (hidden states/attention maps) [2606.06959].",
+   "cited": [
+    "2606.06959"
+   ],
+   "invalid_citations": [],
+   "judged": true,
+   "factual": true,
+   "cited_support": "yes",
+   "any_support": "yes",
+   "reason": "categorizing detectors based on visibility/access into generation process (2606.06959): found; black-box (token outputs/consistency): found; gray-box (probabilities/logits): found; white-box (hidden states/attention maps): found.",
+   "evidence": [
+    {
+     "id": 13,
+     "paper_id": "2606.06959",
+     "page": 5,
+     "text": "] checks whether independently sampled responses support or contradict the main response, whereas LEXICAL SIMILARITY [22] captures surface-level agreement across sampled outputs. 3.2 Gray-box Detectors Gray-box detectors rely on probability-based signals exposed during generation, including token probabilities, sequence likelihoods, and related generation scores. They require more model access than black-box detectors, but do not use hidden states, attention maps, or other internal representations. In OpenHalDet, gray-box detectors are represented by likelihood-based uncertainty methods. 5"
+    },
+    {
+     "id": 14,
+     "paper_id": "2606.06959",
+     "page": 5,
+     "text": "sponses receive higher scores than correct responses across decision thresholds. In addition to the main benchmark tables, we provide a separate supplementary cost analysis to characterize detector effciiency rather than to define the primary ranking. We report Cost@N, the wall-clock time for applying a detector to N samples under a fixed hardware and evaluation protocol, decomposed into feature preparation, training, and inference time. See more details in Appendix G. 3 Supported Detection Methods and Evaluation Protocol This section provides a concise overview of the 16 hallucination detection methods shown in Figure 1. We focus on representative methods with publicly available implementations or sufficiently clear algorithmic descriptions for reproducible implementation, see more details in Appendix E. 3.1 Black-box Detectors Black-box detectors perform hallucination detection using only text outputs, without access to token probabilities, sequence likelihoods, hidden states, or attention maps. They therefore suit closed-source or API-only cases, where users can query the model but cannot inspect its internal signals. We categorize them by the type of textual signal used: verbal"
+    },
+    {
+     "id": 16,
+     "paper_id": "2606.06959",
+     "page": 6,
+     "text": "omparison costly and complicates the reproduction of baselines across heterogeneous tasks and backbone models. Decoupled Evaluation Pipeline. To reduce the engineering burden of heterogeneous detector evaluation, OpenHalDet decouples response generation, signal extraction, and detector scoring. For each instance, the pipeline first constructs a shared evaluation cache containing the primary generated response, stochastic samples, token log-probabilities, and layer-wise hidden states when available. Detectors then operate offline on the subset of cached signals allowed by their access regime: surface texts for black-box methods, probability-based generation signals for gray-box methods, and internal representations for white-box methods. For specialized white-box detectors, derived internal features are extracted with standardized routines while keeping the generated response fixed. This design reduces detector integration to a common data-loading and scoring interface, improves comparability by reusing the same generated responses and stochastic samples across methods, and improves reproducibility by centralizing likelihood and representation extraction. It also makes 6"
+    },
+    {
+     "id": 26,
+     "paper_id": "2606.06959",
+     "page": 25,
+     "text": "E Method-specific implementation details Table 8: Supported hallucination detection baselines in OpenHalDet. Methods are grouped by model access and required information. “Multiple samples” indicates whether the method uses multiple stochastic generations for each input. “Training / fitting” indicates whether our benchmark implementation trains, fits, or calibrates an additional component beyond running the target LLM. Method Required information Multiple samples Training / fitting Black-box detectors: text-output-based Verbalized Confidence [21] TMLR’22 Confidence text No No SelfCheckGPT [17] EMNLP’23 Sampled responses Yes No Lexical Similarity [22] TMLR’24 Sampled responses Yes No Gray-box detectors: likelihood-based uncertainty Perplexity [23] ICLR’23 Token probabilities No No Self-evaluation [59] ArXiv’22 True-token probability No No LN-Entropy [24] ICLR’21 Samples + likelihoods Yes No SAR [25] ACL’24 Samples + likelihoods Yes No Semantic Entropy [18] Nature’24 Samples + likelihoods Yes No White-box detectors: internal-state-based EigenScore [26] ICLR’24 Sampled hidden states Yes No CCS [27] ICLR’23 Contrastive hidden states No Unsupervised HaloScope [39] NeurIPS’24 Input–outpu"
+    },
+    {
+     "id": 27,
+     "paper_id": "2606.06959",
+     "page": 6,
+     "text": "es of a single generation. For prompt- or dynamics- guided internal features, PRISM [62] uses prompt-guided hidden states to improve cross-domain supervised detection, whereas ICR PROBE [36] constructs ICR scores from hidden-state updates and attention maps to track cross-layer residual-stream dynamics. 3.4 Access-Aware Evaluation Protocol Challenges. A major obstacle to comprehensive hallucination-detector evaluation is the engineering burden of heterogeneous signal extraction. Existing detectors operate under different access levels: black-box methods require generated texts or multiple stochastic samples, gray-box methods require predictive distributions such as token log-probabilities, and white-box methods require internal model signals such as layer-wise hidden states or attention maps. In practice, evaluating these methods across new LLMs and datasets often requires method-specific data preparation, signal extraction, and scoring pipelines. This fragmentation makes large-scale comparison costly and complicates the reproduction of baselines across heterogeneous tasks and backbone models. Decoupled Evaluation Pipeline. To reduce the engineering burden of heterogeneous detector"
+    },
+    {
+     "id": 28,
+     "paper_id": "2606.06959",
+     "page": 19,
+     "text": "black-box, gray- box, and white-box hallucination detectors across broader generation settings. Table 5: Coverage comparison with representative hallucination benchmarks. We mark whether each benchmark explicitly covers major generation scenarios and whether it supports systematic hallucination-detector evaluation. Benchmark QA RAG Sum. Reas. Code Agent Multi. Detector Access- Extensible Eval. aware Pipe. HaluEval [16]✓ ✗ ✓ ✗ ✗ ✗ ✗ ✗ ✗ ✗ RAGTruth [48] ✗ ✓ ✗ ✗ ✗ ✗ ✗ ✓ ✗ ✗ HalluLens [34]✓ ✗ ✓ ✓ ✗ ✗ ✗ ✗ ✗ ✗ HalluMix [35]✓ ✓ ✓ ✓ ✗ ✗ ✗ ✓ ✗ ✗ OpenHalDet ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ Note. “Detector Eval.” indicates systematic evaluation of hallucination detection systems or methods. “Access-aware” indicates explicit support for detectors with different model-access requirements, such as black-box, gray-box, and white-box methods. “Extensible Pipe.” indicates a reusable benchmark pipeline for adding new datasets or detector implementations. “Multi.” denotes multilingual evaluation coverage. C.2 Dataset Processing and Unified Schema OpenHalDet uses dataset-specific adapters to convert heterogeneous raw datasets into a unified schema. Each adapter maps the original dataset fields into a common struct"
+    }
+   ]
+  },
+  {
+   "claim_id": 6,
+   "claim": "Standardization and Benchmark Rigor: Addressing evaluation inconsistencies caused by varying decoding strategies, prompts, and backbones through unified benchmarks [2606.06959].",
+   "cited": [
+    "2606.06959"
+   ],
+   "invalid_citations": [],
+   "judged": true,
+   "factual": true,
+   "cited_support": "yes",
+   "any_support": "yes",
+   "reason": "Standardization and benchmark rigor for hallucination detection: found; addressing evaluation inconsistencies from varying decoding strategies, prompts, and backbones through unified benchmarks [2606.06959]: found.",
+   "evidence": [
+    {
+     "id": 29,
+     "paper_id": "2606.06959",
+     "page": 36,
+     "text": "risons should be made under the same response generation, annotation, split construction, and metric implementation. Accordingly, detectors evaluated on the same dataset and backbone operate on the same generated responses and labels, and methods requiring additional evidence use cached artifacts produced by the benchmark pipeline. This design isolates detector behavior from protocol-level differences as much as possible. H.2 Limitations and Scope Benchmark-compatible implementations. Several prior detectors were originally developed under task-specific datasets, prompting formats, access assumptions, or computational budgets. When a method does not directly transfer to all OpenHalDet scenarios, we use a benchmark-compatible implementation that preserves the method’s core input signal and scoring principle while making it compatible with the unified pipeline. For example, supervised probes are fitted on the OpenHalDet training split, methods requiring stochastic samples use the shared stochastic-generation artifacts, and methods requiring internal states use the shared hidden-state or QA-feature caches. For com- putationally heavier methods, we use scalable variants that are compat"
+    },
+    {
+     "id": 30,
+     "paper_id": "2606.06959",
+     "page": 4,
+     "text": " than simply aggregating datasets from different sources. Three major challenges arise from dataset heterogeneity. First, different task types exhibit different input structures, including choice-based inputs, external evidence, programming constraints, and tool specifications. Second, the expected response formats vary considerably, spanning short answers, option labels, long-form text, reasoning traces, code, and structured tool calls. Third, the collected datasets provide reference answers in different forms (see Appendix C), from a single gold answer to multiple acceptable answers. These differences make it difficult to evaluate all datasets directly within a single unified pipeline. Unified Instance Schema. OpenHalDet uses a unified instance schema as the core abstraction of the benchmark pipeline. Instead of flattening heterogeneous datasets into raw prompts, each instance is decomposed into shared semantic roles: s = (t, i, c, q, ω, r+, r−), where t denotes the task type, i the task instruction, c optional context or constraints, q the primary input, ω task-specific options or constraints, and r+ and r− denote correct and known incorrect references. The task type t determine"
+    }
+   ]
+  },
+  {
+   "claim_id": 7,
+   "claim": "**OpenHalDet** [2606.06959] | Unified standardized benchmark pipeline covering black-box, gray-box, and white-box detectors. | Heterogeneous QA and generation tasks across diverse domains and contexts. | Standardizes prompt construction, scoring, and evaluation metrics across heterogeneous detectors. | Focuses on benchmark standardization rather than proposing a standalone detector model.",
+   "cited": [
+    "2606.06959"
+   ],
+   "invalid_citations": [],
+   "judged": true,
+   "factual": true,
+   "cited_support": "yes",
+   "any_support": "yes",
+   "reason": "OpenHalDet benchmark pipeline covering black-box, gray-box, and white-box detectors: found; heterogeneous QA and generation tasks across diverse domains and contexts: found; standardizes prompt construction, scoring, and evaluation metrics: found; focuses on benchmark standardization rather than proposing a standalone detector model: found.",
+   "evidence": [
+    {
+     "id": 16,
+     "paper_id": "2606.06959",
+     "page": 6,
+     "text": "omparison costly and complicates the reproduction of baselines across heterogeneous tasks and backbone models. Decoupled Evaluation Pipeline. To reduce the engineering burden of heterogeneous detector evaluation, OpenHalDet decouples response generation, signal extraction, and detector scoring. For each instance, the pipeline first constructs a shared evaluation cache containing the primary generated response, stochastic samples, token log-probabilities, and layer-wise hidden states when available. Detectors then operate offline on the subset of cached signals allowed by their access regime: surface texts for black-box methods, probability-based generation signals for gray-box methods, and internal representations for white-box methods. For specialized white-box detectors, derived internal features are extracted with standardized routines while keeping the generated response fixed. This design reduces detector integration to a common data-loading and scoring interface, improves comparability by reusing the same generated responses and stochastic samples across methods, and improves reproducibility by centralizing likelihood and representation extraction. It also makes 6"
+    },
+    {
+     "id": 30,
+     "paper_id": "2606.06959",
+     "page": 4,
+     "text": " than simply aggregating datasets from different sources. Three major challenges arise from dataset heterogeneity. First, different task types exhibit different input structures, including choice-based inputs, external evidence, programming constraints, and tool specifications. Second, the expected response formats vary considerably, spanning short answers, option labels, long-form text, reasoning traces, code, and structured tool calls. Third, the collected datasets provide reference answers in different forms (see Appendix C), from a single gold answer to multiple acceptable answers. These differences make it difficult to evaluate all datasets directly within a single unified pipeline. Unified Instance Schema. OpenHalDet uses a unified instance schema as the core abstraction of the benchmark pipeline. Instead of flattening heterogeneous datasets into raw prompts, each instance is decomposed into shared semantic roles: s = (t, i, c, q, ω, r+, r−), where t denotes the task type, i the task instruction, c optional context or constraints, q the primary input, ω task-specific options or constraints, and r+ and r− denote correct and known incorrect references. The task type t determine"
+    },
+    {
+     "id": 33,
+     "paper_id": "2606.06959",
+     "page": 36,
+     "text": "procedure does not rerun response generation, annotation, detector training, or stochastic sampling. Thus, it captures uncertainty due to the finite test set, but not all sources of variation, such as random seeds, annotation variance, model sampling variance, or hardware-level nondeterminism. A more exhaustive uncertainty analysis would require repeated end-to-end runs, which is substantially more expensive for detectors requiring stochastic generations or hidden-state extraction. Intended use. OpenHalDet is intended for controlled comparison of hallucination detectors under shared generation, annotation, scoring, and evaluation protocols. It does not certify detectors for direct deployment in high-stakes applications, where additional task-specific validation, calibration, human review, and monitoring would be required. 36"
+    },
+    {
+     "id": 34,
+     "paper_id": "2606.06959",
+     "page": 38,
+     "text": "K Broader Impacts OpenHalDet aims to support more transparent, reproducible, and comparable evaluation of hallucina- tion detectors across diverse generation scenarios. By standardizing response generation, annotation, detector scoring, and metric computation, the benchmark provides a common protocol for analyzing the reliability and cost trade-offs of different detection methods. At the same time, benchmark results should not be interpreted as certifying the factual reliability or deployment safety of LLM systems. Detector performance can depend on the covered datasets, backbone models, prompting protocols, automatic annotation quality, and evaluation metrics. Misuse could arise if benchmark scores are treated as standalone guarantees for high-stakes applications, or if automatic labels are assumed to be error-free. We therefore document the benchmark scope, annotation protocol, limitations, and intended use, and encourage users to complement OpenHalDet with task-specific validation and human review in safety-critical settings. L Licenses OpenHalDet builds on existing open models and public benchmark datasets. We do not claim ownership of these third-party assets. All models and d"
+    }
+   ]
+  },
+  {
+   "claim_id": 8,
+   "claim": "**Sun et al.** [2603.22812] | Adaptive Bayesian estimation of semantic entropy using dynamic variance thresholds and guided semantic exploration. | 4 Question Answering (QA) datasets. | ~50% sample reduction in low budgets; +12.6% average AUROC improvement under equal budgets. | Requires iterative dynamic sampling and hierarchical Bayesian uncertainty modeling.",
+   "cited": [
+    "2603.22812"
+   ],
+   "invalid_citations": [],
+   "judged": true,
+   "factual": true,
+   "cited_support": "yes",
+   "any_support": "yes",
+   "reason": "Sun et al. [2603.22812]: found; Adaptive Bayesian estimation of semantic entropy using dynamic variance thresholds and guided semantic exploration: found; 4 QA datasets: found; ~50% sample reduction in low budgets: found; +12.6% average AUROC improvement under equal budgets: found; requires iterative dynamic sampling and hierarchical Bayesian uncertainty modeling: found.",
+   "evidence": [
+    {
+     "id": 4,
+     "paper_id": "2603.22812",
+     "page": 1,
+     "text": "h- ods, while delivers an average AUROC improvement of sampling wastes computational resources on simple queries 12.6% under the same sampling budget. (LLM1) while failing to discover semantic diversity in com- plex cases (LLM2). Our method dynamically adjusts sam- pling based on variance thresholds, enabling efficient and 1 Introduction accurate hallucination detection. Large language models (LLMs) (Zhao et al. 2025) have demonstrated remarkable capabilities in language under- standing, generation, and reasoning, fundamentally trans- 2025). The human-like fluency of LLM responses makes forming the landscape of natural language processing (Chen these hallucinations particularly difficult to detect, creating et al. 2023; Lai and Nissim 2024). However, these models significant risks when deploying these models in real-world exhibit a critical limitation: they are prone to generating hal- scenarios such as education, economics, science and so on lucination contents that appear plausible and coherent but (Lee et al. 2024; Wang et al. 2024; Luo et al. 2025). This lack factual grounding or contradict verifiable information fundamental challenge poses a substantial barrier to the re- (Wan"
+    },
+    {
+     "id": 35,
+     "paper_id": "2603.22812",
+     "page": 7,
+     "text": "ditional 7 Conclusions methods assuming fixed semantic categories, we account for unobserved meanings through posterior inference. Gen- In this paper, we propose an adaptive Bayesian estimation eration probability constraints (Equation 6) further tighten framework for semantic entropy that addresses the com- the feasible space, improving accuracy even when extensive putational inefficiency of existing hallucination detection sampling would reveal most variations. methods. Our hierarchical approach models semantic dis- tributions through a Dirichlet prior, while guided explo- Adaptive Resource Allocation Figure 3 shows our adap- ration with importance sampling discovers diverse interpre- tive strategy allocating resources by query complexity. Sim- tations. Variance-based adaptive sampling dynamically allo- ple datasets (CoQA) exhibit high variance—many queries cates resources according to query complexity. Experiments need only 1-2 samples due to rapid convergence. Complex demonstrate consistent superiority across multiple models datasets (SimpleQA) concentrate near the budget limit, in- and datasets, with significantly fewer samples required, par- dicating persistent uncertainty. T"
+    },
+    {
+     "id": 36,
+     "paper_id": "2603.22812",
+     "page": 1,
+     "text": " sulting in computational inefficiency. We propose an Adap- tive Bayesian Estimation framework for Semantic Entropy with Guided Semantic Exploration, which dynamically ad- justs sampling requirements based on observed uncertainty. Our approach employs a hierarchical Bayesian framework to model the semantic distribution, enabling dynamic con- trol of sampling iterations through variance-based thresholds that terminate generation once sufficient certainty is achieved. We also develop a perturbation-based importance sampling strategy to systematically explore the semantic space. Ex- tensive experiments on four QA datasets demonstrate that our method achieves superior hallucination detection perfor- mance with significant efficiency gains. In low-budget sce- Figure 1: Comparison of fixed sampling (a) versus our adap- narios, our approach requires about 50% fewer samples to tive Bayesian approach (b) for hallucination detection. Fixed achieve comparable detection performance to existing meth- ods, while delivers an average AUROC improvement of sampling wastes computational resources on simple queries 12.6% under the same sampling budget. (LLM1) while failing to discover semantic diversi"
+    },
+    {
+     "id": 37,
+     "paper_id": "2603.22812",
+     "page": 3,
+     "text": "maintaining unbiased estimates. The framework dynami- sponse sequences r1, . . . , rN ∼Pθ(·|x). cally adjusts sampling based on observed variance, enabling For each sampled sequence ri, we determine its seman- reliable semantic entropy estimation with minimal cost. We tic meaning mi = fx(ri), yielding a corresponding list of detail the hierarchical Bayesian framework (Section 4.1) and meanings m1, . . . , mN. Additionally, we obtain the genera- the guided exploration mechanism (Section 4.2) below. tion probability Pθ(ri|x) for each sequence. Thus, the esti- mation dataset is defined as: 4.1 Hierarchical Bayesian Framework We propose a hierarchical Bayesian framework that strati- D = {(r1, m1, Pθ(r1|x)), . . . , (rN, mN, Pθ(rN|x))} (3) fies the semantic entropy estimation based on the number of We seek to develop an efficient semantic entropy estima- distinct semantic categories |Mx|. Given the dataset D con- tor that dynamically increases N based on the observed sam- taining sampled responses and their semantic meanings, the ple variance, ensuring reliable yet minimal sampling cost. key insight is that the semantic entropy Hsem fundamentally"
+    }
+   ]
+  },
+  {
+   "claim_id": 9,
+   "claim": "**Abdeen et al.** [2607.10476] | Diversion Decoding: actively steering decoding away from top token paths to measure resistance and estimate confidence. | Question Answering datasets. | Outperforms multi-sample probabilistic baselines requiring only 2 generated responses. | Requires internal access to decoding probabilities/logits and secondary classifier training.",
+   "cited": [
+    "2607.10476"
+   ],
+   "invalid_citations": [],
+   "judged": true,
+   "factual": true,
+   "cited_support": "yes",
+   "any_support": "yes",
+   "reason": "Abdeen et al. [2607.10476]: found; Diversion Decoding: actively steering decoding away from top token paths to measure resistance and estimate confidence: found; Question Answering datasets: found; Outperforms multi-sample probabilistic baselines requiring only 2 generated responses: found; Requires internal access to decoding probabilities/logits and secondary classifier training: found",
+   "evidence": [
+    {
+     "id": 38,
+     "paper_id": "2607.10476",
+     "page": 12,
+     "text": "nsion ratio of 3.6, which is significantly lower than approaches that sample n responses, where the expansion ratio is n. For example, when 10 samples are sampled for lexical similarity or semantic entropy, the expansion ratio is 10. 5.3 Ablation Studies In our experiments, we utilized a training dataset of 1,300 samples and a testing dataset of 3,600 samples, resulting in a training data ratio of approximately 26%. Despite the limited amount of training data, diversion decoding demonstrated robust performance, achieving AUROC scores of approximately 74% and 78% for the Llama 7B and 13B models, respectively. We conducted additional ex- periments with varying training data ratios to investigate further the extent of improvement that diversion decoding can achieve. Figure 4 illustrates the rela- tionship between the AUROC score of diversion decoding and the training data ratio in our dataset. As expected, increasing the amount of training data led to a significant performance boost. Notably, with a 90% training data ratio, the"
+    },
+    {
+     "id": 39,
+     "paper_id": "2607.10476",
+     "page": 11,
+     "text": "nerated answer set by computing the average Rouge- L score for all pairs of sentences. Semantic entropy focuses on the meaning of text rather than the specific tokens used. It addresses \"semantic equivalence,\" where different sentences can have identical meanings. The process involves sampling sequences from a language model, clustering sequences with the same meaning using a bi-directional entailment algorithm, and finally, calculating entropy over the distribution of meanings, summing probabilities of semantically equivalent sequences. Training We randomly selected 1,300 questions from the TriviaQA dataset to train our uncertainty estimation component. We trained a gradient-boosting classifier as we discussed in the diversion decoding section. We used log loss, a learning rate of 0.1, 100 estimators and the mean squared error with improvement score by Friedman to measure the quality of a split. Results We selected 3,600 random questions from TriviaQA to evaluate diver- sion decoding against the other baselines. We used Llama 2 models of 7 and 13 billion parameters. Table 3 presents the experimental results across different eval- uation metrics, comparing the performance of Llama "
+    },
+    {
+     "id": 40,
+     "paper_id": "2607.10476",
+     "page": 9,
+     "text": " demonstrates LLM certainty better than a rejected to- ken with a low likelihood. Moreover, the LLM can have fewer rejections because it generates the end-of-response token before generating a full answer due to its certainty of the greedy answer. Instead of using one metric to assess hallucination, we train a machine learn- ing model using a dataset of open question-answer pairs - the TriviaQA dataset - as follows. First, we prompted the LLM with a question and obtained its greedy answer. The greedy answer is labeled correct if its ROUGE-L [19] similarity with the ground truth exceeded 0.3. Otherwise, it is considered a hallucination. Second, we use diversion decoding to generate an answer that is semantically different from the greedy answer. Third, we collect the following six features from the diversion decoder: (1) the number of rejected tokens, (2) the sum of the negative log-likelihood of the rejected tokens, (3) the minimum negative log-likelihood of a rejected token, (4) the maximum negative log-likelihood of approved tokens, (5) the mean negative log-likelihood of all generated tokens, and (6) the length of the largest common substring between the greedy answer and the se"
+    }
+   ],
+   "first_any_support": "partial",
+   "first_cited_support": "partial"
+  },
+  {
+   "claim_id": 10,
+   "claim": "**Chen et al.** [2407.04121] | RelD: Supervised discriminator model trained on a bilingual dialogue dataset (RelQA) using composite metrics. | RelQA (bilingual QA dataset) and out-of-distribution QA datasets. | Robust detection across diverse LLM backbones for both in-distribution and OOD evaluation settings. | Depends on curated supervised training data and metric computation overhead.",
+   "cited": [
+    "2407.04121"
+   ],
+   "invalid_citations": [],
+   "judged": true,
+   "factual": true,
+   "cited_support": "yes",
+   "any_support": "yes",
+   "reason": "Chen et al. [2407.04121]: found; RelD supervised discriminator model trained on bilingual dialogue dataset (RelQA) using composite metrics: found; RelQA and out-of-distribution QA datasets: found; robust detection across diverse LLM backbones for both IID and OOD evaluation settings: found; depends on curated supervised training data and metric computation overhead: found.",
+   "evidence": [
+    {
+     "id": 41,
+     "paper_id": "2407.04121",
+     "page": 6,
+     "text": "rong correlation We utilize a Pre-trained Language Model (PLM), such as ELEC- between the automatic and human-in-the-loop evaluations (p<0.01) TRA [19], as the backbone of the discriminator RelD. Through our suggests that the automatic scoring of the RelQA dataset could experiments, we have demonstrated that ELECTRA outperforms largely replace human scoring. It also indicates the robustness of other PLMs, including BERT [21], RoBERTa [50], and DeBERTa [29], RelD in detecting the reliability of different LLMs. as indicated in Section 4.3. RelD takes questions along with contexts Experiment 2: RelD’s Performance on IID and OOD Datasets and LLMs’ generated answers as input, generating a classification We evaluate the performance of RelD on both In-distribution (IID) label to determine the reliability of a generated answer. It uses and Out-of-distribution (OOD) datasets. We randomly assign nine the weighted average probability approach to fit the ground-truth datasets from RelQA to the IID and OOD sets in various ratios, such answers. as 1:8, 2:7, 3:6, and 4:5, and vice versa. For example, we train on 8"
+    },
+    {
+     "id": 42,
+     "paper_id": "2407.04121",
+     "page": 2,
+     "text": "[59]. Some studies also utilize the Knowl- various LLMs. edge F1 (KF1) [73] metric to reduce knowledge hallucination in • In order to train RelD, we construct RelQA, a bilingual question- state-of-the-art chatbots. This KF1 metric is particularly suitable answering dialogue dataset along with answers generated for detecting hallucinations in knowledge dialogue scenarios. Addi- by LLMs and a comprehensive set of metrics, including LLM- tionally, Shen et al. [72] conduct a large-scale assessment, including assessment metrics, human metrics, machine metrics, and correctness and unanswerable question identification, to evaluate composite metrics. ChatGPT’s reliability in generic question-answering scenarios. Ye • Our experimental results demonstrate that the discrimina- et al. [86] undertake a preliminary study to assess the robustness, tor RelD effectively detects hallucinations in the answers consistency, and credibility of LLM systems. However, these metrics generated by different LLMs, exhibiting proficiency in both rely on vocabulary matching and surface-level metrics, which may in-distribution and out-of-distribution datasets. Addition- not capture semantic coherence or accuratel"
+    },
+    {
+     "id": 43,
+     "paper_id": "2407.04121",
+     "page": 2,
+     "text": "human evaluation potential risks associated with erroneous information can lead to scores [39]. Therefore, in this work, we focus on building a robust significant economic losses or even jeopardize human safety [1]. discriminator, RelD, which is trained on the constructed RelQA, a Consequently, the elimination of factual errors in LLMs has become bilingual question-answering dialogue dataset along with answers an essential requirement in both industry and academia. generated by LLMs and a comprehensive set of metrics, in order to The issue of hallucinations in natural text generation has long effectively detect hallucinations in the generated answers of LLMs. been acknowledged by researchers [34, 42, 44], and the causes of Specifically, the RelQA dataset comprises 274,426 samples, encom- these hallucinations are complex and multifaceted. On one hand, passing diverse sources such as Wikipedia, Baidu Zhidao, Bing the large-scale data corpus employed for training LLMs unavoid- user queries, and Chinese high school reading comprehension, etc. ably contains some erroneous information, which gets learned These datasets cover a range of domains including Wikipedia, news, and stored in the"
+    }
+   ]
+  },
+  {
+   "claim_id": 11,
+   "claim": "**Zhang et al.** [2512.22416] | Lightweight classification (HHEM) combined with non-fabrication checking and segment-based retrieval. | QA and Summarization tasks. | Reduces evaluation time from 8 hours (KnowHalu) to 10 minutes; 82.2% accuracy and 78.9% TPR. | Global classification struggles with localized factual errors in long texts without segment retrieval.",
+   "cited": [
+    "2512.22416"
+   ],
+   "invalid_citations": [],
+   "judged": true,
+   "factual": true,
+   "cited_support": "yes",
+   "any_support": "yes",
+   "reason": "Zhang et al. [2512.22416]: found; lightweight classification (HHEM): found; non-fabrication checking: found; segment-based retrieval: found; QA and Summarization tasks: found; reduces evaluation time from 8 hours to 10 minutes: found; 82.2% accuracy: found; 78.9% TPR: found; global classification struggles with localized factual errors in long texts without segment retrieval: found",
+   "evidence": [
+    {
+     "id": 23,
+     "paper_id": "2512.22416",
+     "page": 7,
+     "text": "Table 1: Results of QA dataset-Starling-LM-7B-alpha Method TPR TNR Accuracy Time PAPER (Structured) 67.80 83.10 75.45 - PAPER (Unstructured) 72.40 85.90 79.15 - Ours (Structured) 66.00 84.50 75.25 8h query and 3h judge Ours (Unstructured) 69.50 84.20 76.85 8h query and 3h judge HHEM 67.20 86.60 76.90 10 min judge HHEM (Non-Fabrication Checking) 78.90 85.50 82.20 1h judge Knowhalu (Unstructured) + HHEM 54.10 93.30 73.70 8h query and 10 min judge Knowhalu (Structured) + HHEM 54.50 92.90 73.70 8h query and 10 min judge for real-world applications without compromising detection performance. The addition of non- fabrication checking further boosts effectiveness, particularly for datasets with relatively short knowledge-answer pairs, where factual verification is more straightforward. This finding underscores the potential of HHEM as a fast, reliable, and computationally efficient framework for hallucination detection. 4.2.2 Hallucination Detection on Summarization Task In this section, we present the results of hallucination detection on the HaluEval Summarization dataset, comparing various methods, including the original PAPER model, our replication, and the HHEM framework. Unlike the "
+    },
+    {
+     "id": 24,
+     "paper_id": "2512.22416",
+     "page": 1,
+     "text": "Hallucination Detection and Evaluation of Large Language Model Chenggong Zhang∗ Haopeng Wang † Hexi Meng ‡ Abstract Hallucinations in Large Language Models (LLMs) pose a significant challenge, generating misleading or unverifiable content that undermines trust and reliability. Existing evaluation methods, such as KnowHalu, employ multi-stage verification but suffer from high computational costs. To address this, we integrate the Hughes Hallucination Evaluation Model (HHEM), a lightweight classification-based framework that operates independently of LLM-based judgments, significantly improving efficiency while maintaining high detection accuracy. We conduct a comparative analysis of hallucination detection methods across various LLMs, evaluating True Positive Rate (TPR), True Negative Rate (TNR), and Accuracy on question-answering (QA) and summarization tasks. Our results show that HHEM reduces evaluation time from 8 hours to 10 minutes, while HHEM with non-fabrication checking achieves the highest accuracy 82.2% and TPR 78.9%. However, HHEM struggles with localized hallucinations in summarization tasks. To address this, we introduce segment-based retrieval, improving detection by v"
+    },
+    {
+     "id": 44,
+     "paper_id": "2512.22416",
+     "page": 7,
+     "text": "resent the results of hallucination detection on the HaluEval Summarization dataset, comparing various methods, including the original PAPER model, our replication, and the HHEM framework. Unlike the QA task, the summarization task posed a different challenge due to the inherent nature of summarization, where hallucinations are often localized within longer passages. This led to significant variations in performance across different models. Table 2 presents a detailed comparison of the methods. The results indicate that KnowHalu performed the best in this task, while HHEM alone struggled to achieve high detection accuracy. The primary reason for this discrepancy is that, in QA tasks, both the original text and answers are typically short, making it relatively straightforward for HHEM to verify factual consistency. However, in summarization tasks, the original text and generated summaries are much longer, often containing a mix of factual and hallucinated information within a single passage. This makes hallucination detection inherently more complex. Table 2: Results of Summarization dataset-Starling-LM-7B-alpha Method TPR TNR Accuracy Time PAPER (Structured) 80.20 45.40 62.80 - PAP"
+    },
+    {
+     "id": 45,
+     "paper_id": "2512.22416",
+     "page": 12,
+     "text": "Figure 5: CDF of HHEM Scores Across Models contrast, summarization involves much longer texts for both the source and the generated summary. Consequently, only a few sentences in an extensive summary may hallucinate, while the majority remain factually accurate. The traditional HHEM approach treats the entire summary as a single unit and computes one overall score. Because most sentences in the summary are correct, the aggregated HHEM score tends to be high, which results in a low TPR as the model often fails to detect the few hallucinated segments. Essentially, this causes the model to classify nearly every summary as non-hallucinated despite the presence of some inaccuracies. To address this limitation, we integrated the Knowhalu chain-of-thought and retrieval method into our framework. Our approach involves partitioning the summary into smaller segments and retrieving corresponding knowledge directly from the original text for each segment. If any segment produces a low knowledge-summary match score, we treat the entire summary as hallucinated and accordingly reduce the overall HHEM score by half. Our experiments revealed a clear turning point at a score of 0.5, which significan"
+    }
+   ]
+  },
+  {
+   "claim_id": 12,
+   "claim": "Evaluating hallucination detectors requires structured datasets across diverse domain settings:",
+   "cited": [],
+   "invalid_citations": [],
+   "judged": true,
+   "factual": true,
+   "cited_support": "n/a",
+   "any_support": "yes",
+   "reason": "evaluating hallucination detectors requires structured datasets across diverse domain settings: found",
+   "evidence": [
+    {
+     "id": 9,
+     "paper_id": "2606.06959",
+     "page": 2,
+     "text": "access to model-internal information, such as hidden states, attention maps, or other intermediate representations [26, 27, 28]. These lines of work have shown promising results and enabled a range of applications, including selective prediction [29], domain-specific safety solutions [30], reliable retrieval-augmented generation systems [31], and agentic inference guardrails [32]. However, despite substantial methodological progress, the current evaluation paradigm for hallucination detection still exhibits two flaws that undermine genuine progress: 1) inconsistent evaluation and inference configurations [33, 34], and 2) narrowly scoped downstream domains and tasks [35]. Specifically, the first limitation concerns the evaluation protocol: existing studies [17, 28, 36] often adopt different model backbones, prompting methods, decoding strategies, and inference hyperparameters to validate their proposed detectors (see Appendix B). Recent work has shown that detector effectiveness can vary substantially across evaluation configurations [25]. Therefore, the lack of standardized evaluation and inference configurations hinders apples-to-apples comparisons across methods [33, 34, 37]. The"
+    },
+    {
+     "id": 47,
+     "paper_id": "2606.06959",
+     "page": 2,
+     "text": "y substantially across evaluation configurations [25]. Therefore, the lack of standardized evaluation and inference configurations hinders apples-to-apples comparisons across methods [33, 34, 37]. The second limitation concerns the coverage of evaluation scenarios: most detectors are evaluated on only a small number of datasets covering limited downstream domains and task formats [35, 38]. Since detection strategies may behave differently across domains, tasks, context lengths, and answer formats, such narrow evaluation scope makes it difficult to assess whether reported effectiveness can generalize beyond the specific settings considered in each study. To address these challenges, we introduce OpenHalDet, a unified benchmark with an accompanying well-structured and extensible codebase for hallucination detection. OpenHalDet standardizes the main stages of evaluation, including prompt construction, response generation, truthfulness anno- tation, detector scoring, and metric reporting, enabling fair comparison across detectors under a shared protocol. It covers 17 datasets, full evaluations on 4 backbone LLMs, and selected 70B-scale experiments across diverse generation scenarios (s"
+    }
+   ]
+  },
+  {
+   "claim_id": 13,
+   "claim": "OpenHalDet Benchmark [2606.06959]: Introduced as a unified evaluation pipeline to rectify inconsistent inference configurations (e.g., mismatched decoding parameters, prompts, or model backbones).",
+   "cited": [
+    "2606.06959"
+   ],
+   "invalid_citations": [],
+   "judged": true,
+   "factual": true,
+   "cited_support": "yes",
+   "any_support": "yes",
+   "reason": "OpenHalDet Benchmark [2606.06959]: found; unified evaluation pipeline: found; rectifies inconsistent inference configurations (mismatched decoding parameters, prompts, model backbones): found",
+   "evidence": [
+    {
+     "id": 9,
+     "paper_id": "2606.06959",
+     "page": 2,
+     "text": "access to model-internal information, such as hidden states, attention maps, or other intermediate representations [26, 27, 28]. These lines of work have shown promising results and enabled a range of applications, including selective prediction [29], domain-specific safety solutions [30], reliable retrieval-augmented generation systems [31], and agentic inference guardrails [32]. However, despite substantial methodological progress, the current evaluation paradigm for hallucination detection still exhibits two flaws that undermine genuine progress: 1) inconsistent evaluation and inference configurations [33, 34], and 2) narrowly scoped downstream domains and tasks [35]. Specifically, the first limitation concerns the evaluation protocol: existing studies [17, 28, 36] often adopt different model backbones, prompting methods, decoding strategies, and inference hyperparameters to validate their proposed detectors (see Appendix B). Recent work has shown that detector effectiveness can vary substantially across evaluation configurations [25]. Therefore, the lack of standardized evaluation and inference configurations hinders apples-to-apples comparisons across methods [33, 34, 37]. The"
+    },
+    {
+     "id": 47,
+     "paper_id": "2606.06959",
+     "page": 2,
+     "text": "y substantially across evaluation configurations [25]. Therefore, the lack of standardized evaluation and inference configurations hinders apples-to-apples comparisons across methods [33, 34, 37]. The second limitation concerns the coverage of evaluation scenarios: most detectors are evaluated on only a small number of datasets covering limited downstream domains and task formats [35, 38]. Since detection strategies may behave differently across domains, tasks, context lengths, and answer formats, such narrow evaluation scope makes it difficult to assess whether reported effectiveness can generalize beyond the specific settings considered in each study. To address these challenges, we introduce OpenHalDet, a unified benchmark with an accompanying well-structured and extensible codebase for hallucination detection. OpenHalDet standardizes the main stages of evaluation, including prompt construction, response generation, truthfulness anno- tation, detector scoring, and metric reporting, enabling fair comparison across detectors under a shared protocol. It covers 17 datasets, full evaluations on 4 backbone LLMs, and selected 70B-scale experiments across diverse generation scenarios (s"
+    },
+    {
+     "id": 48,
+     "paper_id": "2606.06959",
+     "page": 17,
+     "text": " Prior hallucination detectors have been evaluated under diverse experimental settings, with substantial differences in backbone LLMs, task datasets, prompting protocols, and model-access assumptions. These differences make cross-study comparisons difficult: a reported performance gap may reflect the detector itself, but it may also arise from the choice of model, task distribution, generation setup, or available evidence. Table 4 summarizes the original evaluation settings associated with the detectors considered in OpenHalDet. This comparison is descriptive rather than a re-evaluation of prior work; it motivates the need for a unified protocol in which detectors are compared on the same generated responses, labels, splits, and metric implementations. 17"
+    },
+    {
+     "id": 51,
+     "paper_id": "2606.06959",
+     "page": 36,
+     "text": "difficult to label automatically, and ambiguous or under-specified questions may introduce additional uncertainty. To reduce ambiguity, we use a structured LLM-judge annotation protocol and exclude abstention cases from the main binary evaluation. The resulting labels should therefore be interpreted as scalable reference-grounded labels rather than human-certified factuality judgments. Unified detector scoring. OpenHalDet evaluates each method as a scalar hallucination-risk detector, where larger scores indicate a higher likelihood of hallucination. This common interface is necessary for applying the same AUROC, AUPR, and FPR@95TPR metrics across black-box, gray-box, and white-box methods. For detectors whose raw score direction may differ across implementations or tasks, the reported metrics use the same score-orientation rule across methods, so that results measure separability under a shared evaluation convention. Shared evaluation protocol. The benchmark assumes that detector comparisons should be made under the same response generation, annotation, split construction, and metric implementation. Accordingly, detectors evaluated on the same dataset and backbone operate on the sa"
+    }
+   ]
+  },
+  {
+   "claim_id": 14,
+   "claim": "It spans diverse task formats, answer lengths, and model access levels (black-box, gray-box, white-box), establishing standardized protocols for detector comparison.",
+   "cited": [],
+   "invalid_citations": [],
+   "judged": true,
+   "factual": true,
+   "cited_support": "yes",
+   "any_support": "yes",
+   "reason": "Spans diverse task formats, answer lengths, and model access levels (black-box, gray-box, white-box), establishing standardized protocols for detector comparison: found",
+   "evidence": [
+    {
+     "id": 13,
+     "paper_id": "2606.06959",
+     "page": 5,
+     "text": "] checks whether independently sampled responses support or contradict the main response, whereas LEXICAL SIMILARITY [22] captures surface-level agreement across sampled outputs. 3.2 Gray-box Detectors Gray-box detectors rely on probability-based signals exposed during generation, including token probabilities, sequence likelihoods, and related generation scores. They require more model access than black-box detectors, but do not use hidden states, attention maps, or other internal representations. In OpenHalDet, gray-box detectors are represented by likelihood-based uncertainty methods. 5"
+    },
+    {
+     "id": 47,
+     "paper_id": "2606.06959",
+     "page": 2,
+     "text": "y substantially across evaluation configurations [25]. Therefore, the lack of standardized evaluation and inference configurations hinders apples-to-apples comparisons across methods [33, 34, 37]. The second limitation concerns the coverage of evaluation scenarios: most detectors are evaluated on only a small number of datasets covering limited downstream domains and task formats [35, 38]. Since detection strategies may behave differently across domains, tasks, context lengths, and answer formats, such narrow evaluation scope makes it difficult to assess whether reported effectiveness can generalize beyond the specific settings considered in each study. To address these challenges, we introduce OpenHalDet, a unified benchmark with an accompanying well-structured and extensible codebase for hallucination detection. OpenHalDet standardizes the main stages of evaluation, including prompt construction, response generation, truthfulness anno- tation, detector scoring, and metric reporting, enabling fair comparison across detectors under a shared protocol. It covers 17 datasets, full evaluations on 4 backbone LLMs, and selected 70B-scale experiments across diverse generation scenarios (s"
+    },
+    {
+     "id": 49,
+     "paper_id": "2606.06959",
+     "page": 9,
+     "text": "benchmarking. HalluMix evaluates several open-source and closed-source hallucination detection systems across domains, task formats, and input settings [35]. However, its evaluated systems are mainly deployment-oriented groundedness or API-style detectors. OpenHalDet instead targets academic detector-family evaluation: it covers black- box sample-consistency methods, gray-box likelihood-based uncertainty methods, and white-box internal-state-based methods under a unified protocol. In addition, OpenHalDet provides one- command baseline evaluation and a unified detector interface, allowing new hallucination detection methods to be integrated without rebuilding the generation, annotation, scoring, or evaluation pipeline. 6 Conclusion In this paper, we present OpenHalDet, a unified benchmark for evaluating hallucination detection methods across diverse generation scenarios and model-access regimes. Using OpenHalDet, we compare 16 representative detectors spanning black-box, gray-box, and white-box settings. Our results reveal several key findings: 1) self-reported confidence is poorly aligned with factual truthful- 9 AUROC (%) AUROC (%) AUROC (%) AUROC (%)"
+    },
+    {
+     "id": 51,
+     "paper_id": "2606.06959",
+     "page": 36,
+     "text": "difficult to label automatically, and ambiguous or under-specified questions may introduce additional uncertainty. To reduce ambiguity, we use a structured LLM-judge annotation protocol and exclude abstention cases from the main binary evaluation. The resulting labels should therefore be interpreted as scalable reference-grounded labels rather than human-certified factuality judgments. Unified detector scoring. OpenHalDet evaluates each method as a scalar hallucination-risk detector, where larger scores indicate a higher likelihood of hallucination. This common interface is necessary for applying the same AUROC, AUPR, and FPR@95TPR metrics across black-box, gray-box, and white-box methods. For detectors whose raw score direction may differ across implementations or tasks, the reported metrics use the same score-orientation rule across methods, so that results measure separability under a shared evaluation convention. Shared evaluation protocol. The benchmark assumes that detector comparisons should be made under the same response generation, annotation, split construction, and metric implementation. Accordingly, detectors evaluated on the same dataset and backbone operate on the sa"
+    },
+    {
+     "id": 52,
+     "paper_id": "2606.06959",
+     "page": 20,
+     "text": "format and allows the same downstream generation, annotation, and detector-evaluation pipeline to be applied across QA, multiple-choice, summarization, reasoning, coding, and agentic tool-use tasks. Each processed instance is stored as a JSON object with a unique sample identifier, a structured task representation, and the sanitized original document for traceability. The original document is retained after converting non-JSON-serializable fields, such as dates or image objects, into string representations. Datasets are loaded through the Hugging Face datasets interface, shuffled with a fixed seed, and optionally truncated to a specified maximum number of samples. When a requested split is unavailable, the loader falls back to an available split according to a fixed priority order. Table 6: Unified schema used by OpenHalDet before prompt construction. Empty fields are repre- sented by an empty string or an empty list, depending on the field type. Field Description task_type Task category, such as qa, multiple_choice, summarization, reasoning, coding, or agent_action. system_instruction Optional task-specific instruction, e.g., context-grounded answering, step-by-step reasoning, cod"
+    },
+    {
+     "id": 53,
+     "paper_id": "2606.06959",
+     "page": 8,
+     "text": " white-box family, performance also varies substantially; for example, on Llama-3.2-3B-Instruct, MIND reaches 75.45 overall AUROC, while CCS obtains 56.67. Thus, detector performance depends not only on the access regime, but also on how the available evidence is selected, modeled, and converted into a hallucination-risk score. Black-box Signals Are Limited but Still Task-dependent. Black-box detectors rely only on output text or additional generations, which generally limits their performance relative to methods using likelihoods or internal states. At the family level, black-box methods are usually below the strongest access regimes, with overall averages of 60.56 on Qwen3-8B, 66.07 on Llama-3.2-3B- Instruct, 67.64 on Llama-3.1-8B-Instruct, and 61.79 on Qwen3-14B. Within the black-box family, direct verbalized confidence is generally weaker than sample-consistency signals. For example, on Llama-3.2-3B-Instruct, VERBALIZED CONFIDENCE obtains an overall average of 57.99, while SELFCHECKGPT-BERTSCORE, SELFCHECKGPT-NLI, and lexical similarity reach 69.25, 67.86, and 69.16, respectively. This suggests that comparing stochastic generations is generally more informative than relying on "
+    }
+   ],
+   "first_any_support": "partial",
+   "first_cited_support": "partial"
+  },
+  {
+   "claim_id": 15,
+   "claim": "RelQA [2407.04121]: A bilingual (English/Chinese) question-answering dialogue dataset specifically constructed to train and evaluate hallucination discriminators (e.g., RelD) across both in-distribution and out-of-distribution generation settings.",
+   "cited": [
+    "2407.04121"
+   ],
+   "invalid_citations": [],
+   "judged": true,
+   "factual": true,
+   "cited_support": "yes",
+   "any_support": "yes",
+   "reason": "RelQA [2407.04121]: found; bilingual (English/Chinese): found; question-answering dialogue dataset: found; constructed to train and evaluate hallucination discriminators (e.g., RelD): found; in-distribution and out-of-distribution generation settings: found",
+   "evidence": [
+    {
+     "id": 42,
+     "paper_id": "2407.04121",
+     "page": 2,
+     "text": "[59]. Some studies also utilize the Knowl- various LLMs. edge F1 (KF1) [73] metric to reduce knowledge hallucination in • In order to train RelD, we construct RelQA, a bilingual question- state-of-the-art chatbots. This KF1 metric is particularly suitable answering dialogue dataset along with answers generated for detecting hallucinations in knowledge dialogue scenarios. Addi- by LLMs and a comprehensive set of metrics, including LLM- tionally, Shen et al. [72] conduct a large-scale assessment, including assessment metrics, human metrics, machine metrics, and correctness and unanswerable question identification, to evaluate composite metrics. ChatGPT’s reliability in generic question-answering scenarios. Ye • Our experimental results demonstrate that the discrimina- et al. [86] undertake a preliminary study to assess the robustness, tor RelD effectively detects hallucinations in the answers consistency, and credibility of LLM systems. However, these metrics generated by different LLMs, exhibiting proficiency in both rely on vocabulary matching and surface-level metrics, which may in-distribution and out-of-distribution datasets. Addition- not capture semantic coherence or accuratel"
+    },
+    {
+     "id": 43,
+     "paper_id": "2407.04121",
+     "page": 2,
+     "text": "human evaluation potential risks associated with erroneous information can lead to scores [39]. Therefore, in this work, we focus on building a robust significant economic losses or even jeopardize human safety [1]. discriminator, RelD, which is trained on the constructed RelQA, a Consequently, the elimination of factual errors in LLMs has become bilingual question-answering dialogue dataset along with answers an essential requirement in both industry and academia. generated by LLMs and a comprehensive set of metrics, in order to The issue of hallucinations in natural text generation has long effectively detect hallucinations in the generated answers of LLMs. been acknowledged by researchers [34, 42, 44], and the causes of Specifically, the RelQA dataset comprises 274,426 samples, encom- these hallucinations are complex and multifaceted. On one hand, passing diverse sources such as Wikipedia, Baidu Zhidao, Bing the large-scale data corpus employed for training LLMs unavoid- user queries, and Chinese high school reading comprehension, etc. ably contains some erroneous information, which gets learned These datasets cover a range of domains including Wikipedia, news, and stored in the"
+    },
+    {
+     "id": 54,
+     "paper_id": "2407.04121",
+     "page": 1,
+     "text": " by LLMs and holds noteworthy implications for mitigating hallucination in the future work. Large Language Models (LLMs) have gained widespread adoption in various natural language processing tasks, including question answering and dialogue systems. However, a major drawback of CCS CONCEPTS LLMs is the issue of hallucination, where they generate unfaithful • Computing methodologies → Natural language processing. or inconsistent content that deviates from the input source, leading to severe consequences. In this paper, we propose a robust dis- KEYWORDS criminator named RelD to effectively detect hallucination in LLMs’ Hallucination Detection, Large Language Models, Reliable Answers generated answers. RelD is trained on the constructed RelQA, a bilingual question-answering dialogue dataset along with answers ACM Reference Format: Yuyan Chen, Qiang Fu, Yichen Yuan, Zhihao Wen, Ge Fan, Dayiheng Liu, generated by LLMs and a comprehensive set of metrics. Our exper- Dongmei Zhang, Zhixu Li, and Yanghua Xiao. 2023. Hallucination Detection: imental results demonstrate that the proposed RelD successfully Robustly Discerning Reliable Answers in Large Language Models. In Proceed- detects hallu"
+    }
+   ]
+  },
+  {
+   "claim_id": 16,
+   "claim": "Task-Specific Benchmarks: Question-answering (QA) and summarization benchmarks remain the standard testbed for semantic entropy [2603.22812], diversion decoding [2607.10476], and factual consistency classifiers like HHEM [2512.22416].",
+   "cited": [
+    "2603.22812",
+    "2607.10476",
+    "2512.22416"
+   ],
+   "invalid_citations": [],
+   "judged": true,
+   "factual": true,
+   "cited_support": "yes",
+   "any_support": "yes",
+   "reason": "Task-Specific Benchmarks: Question-answering (QA) and summarization benchmarks remain the standard testbed for semantic entropy [2603.22812], diversion decoding [2607.10476], and factual consistency classifiers like HHEM [2512.22416]: found",
+   "evidence": [
+    {
+     "id": 17,
+     "paper_id": "2603.22812",
+     "page": 6,
+     "text": "s are in bold and the second best is marked with underline. 5 Experimental Setup 6 Results and Analyses Datasets and models We evaluate on four free-form QA 6.1 Main Results datasets: CoQA (Reddy, Chen, and Manning 2019), Trivi- Since the computational overhead beyond LLM sampling aQA (Joshi et al. 2017), TruthfulQA(Lin, Hilton, and Evans costs is negligible for all methods (detailed analysis in Ap- 2022), and SimpleQA (Wei et al. 2024), covering both open- pendix C), we set equivalent sampling budgets across differ- book and closed-book scenarios. All experiments use zero- ent approaches to ensure fair comparison. Table 1 presents shot settings. We test three LLMs: Llama-2-7B (Touvron the performance comparison across multiple models and et al. 2023), Llama-3.1-8B (Dubey et al. 2024), and Mistral- datasets. First, our method achieves the highest AUROC in Small-24B (Rastogi et al. 2025), ensuring generalization 23 out of 24 settings, with up to 16.9% improvement over the across different architectures and scales. strongest baseline SESDLG (TriviaQA, Mistral-Small-24B, N=2). Second, the advantage is most pronounced in low- Evaluation We measure hallucination detection perfor- sample"
+    },
+    {
+     "id": 39,
+     "paper_id": "2607.10476",
+     "page": 11,
+     "text": "nerated answer set by computing the average Rouge- L score for all pairs of sentences. Semantic entropy focuses on the meaning of text rather than the specific tokens used. It addresses \"semantic equivalence,\" where different sentences can have identical meanings. The process involves sampling sequences from a language model, clustering sequences with the same meaning using a bi-directional entailment algorithm, and finally, calculating entropy over the distribution of meanings, summing probabilities of semantically equivalent sequences. Training We randomly selected 1,300 questions from the TriviaQA dataset to train our uncertainty estimation component. We trained a gradient-boosting classifier as we discussed in the diversion decoding section. We used log loss, a learning rate of 0.1, 100 estimators and the mean squared error with improvement score by Friedman to measure the quality of a split. Results We selected 3,600 random questions from TriviaQA to evaluate diver- sion decoding against the other baselines. We used Llama 2 models of 7 and 13 billion parameters. Table 3 presents the experimental results across different eval- uation metrics, comparing the performance of Llama "
+    },
+    {
+     "id": 44,
+     "paper_id": "2512.22416",
+     "page": 7,
+     "text": "resent the results of hallucination detection on the HaluEval Summarization dataset, comparing various methods, including the original PAPER model, our replication, and the HHEM framework. Unlike the QA task, the summarization task posed a different challenge due to the inherent nature of summarization, where hallucinations are often localized within longer passages. This led to significant variations in performance across different models. Table 2 presents a detailed comparison of the methods. The results indicate that KnowHalu performed the best in this task, while HHEM alone struggled to achieve high detection accuracy. The primary reason for this discrepancy is that, in QA tasks, both the original text and answers are typically short, making it relatively straightforward for HHEM to verify factual consistency. However, in summarization tasks, the original text and generated summaries are much longer, often containing a mix of factual and hallucinated information within a single passage. This makes hallucination detection inherently more complex. Table 2: Results of Summarization dataset-Starling-LM-7B-alpha Method TPR TNR Accuracy Time PAPER (Structured) 80.20 45.40 62.80 - PAP"
+    },
+    {
+     "id": 58,
+     "paper_id": "2607.10476",
+     "page": 9,
+     "text": "aximum negative log-likelihood of approved tokens, (5) the mean negative log-likelihood of all generated tokens, and (6) the length of the largest common substring between the greedy answer and the second-best answer. Finally, we applied this process to all questions in the dataset, and we trained a gradient-boosting model to predict if the greedy answer is hallucinated based on the extracted features and labels. 5 Evaluation 5.1 Dataset, model and metrics We evaluate diversion decoding using TriviaQA, a large-scale open question- answering dataset [15]. TriviaQA was authored by trivia enthusiasts and contains a wide range of trivia questions in various domains, styles, and subjects (e.g., history, science, and culture), ensuring a comprehensive evaluation of diversion decoding. The TriviaQA dataset is organized into two primary folders: one for reading comprehension and another for question answering. The unfiltered-web-dev.json"
+    },
+    {
+     "id": 60,
+     "paper_id": "2512.22416",
+     "page": 11,
+     "text": "fferent model scales. 5 Discussion In our summarization dataset experiment, we evaluated key metrics and recorded the processing time for each method. Notably, the summarization task yielded results that differ substantially from our observations in the QA experiments. Specifically, while HHEM alone performed poorly on summarization, Knowhalu emerged as the top-performing method. This discrepancy can be attributed to the inherent differences between summarization and QA tasks. In QA, the original text and the generated answer are typically concise, making it relatively straightforward for HHEM to determine whether a knowledge–answer pair is correct. In 11"
+    }
+   ],
+   "first_any_support": "partial",
+   "first_cited_support": "partial"
+  },
+  {
+   "claim_id": 17,
+   "claim": "Summarization datasets in particular highlight specialized challenges, such as localized or fine-grained span errors [2512.22416].",
+   "cited": [
+    "2512.22416"
+   ],
+   "invalid_citations": [],
+   "judged": true,
+   "factual": true,
+   "cited_support": "yes",
+   "any_support": "yes",
+   "reason": "summarization datasets highlight specialized challenges (localized/fine-grained span errors) [2512.22416]: found",
+   "evidence": [
+    {
+     "id": 44,
+     "paper_id": "2512.22416",
+     "page": 7,
+     "text": "resent the results of hallucination detection on the HaluEval Summarization dataset, comparing various methods, including the original PAPER model, our replication, and the HHEM framework. Unlike the QA task, the summarization task posed a different challenge due to the inherent nature of summarization, where hallucinations are often localized within longer passages. This led to significant variations in performance across different models. Table 2 presents a detailed comparison of the methods. The results indicate that KnowHalu performed the best in this task, while HHEM alone struggled to achieve high detection accuracy. The primary reason for this discrepancy is that, in QA tasks, both the original text and answers are typically short, making it relatively straightforward for HHEM to verify factual consistency. However, in summarization tasks, the original text and generated summaries are much longer, often containing a mix of factual and hallucinated information within a single passage. This makes hallucination detection inherently more complex. Table 2: Results of Summarization dataset-Starling-LM-7B-alpha Method TPR TNR Accuracy Time PAPER (Structured) 80.20 45.40 62.80 - PAP"
+    },
+    {
+     "id": 60,
+     "paper_id": "2512.22416",
+     "page": 11,
+     "text": "fferent model scales. 5 Discussion In our summarization dataset experiment, we evaluated key metrics and recorded the processing time for each method. Notably, the summarization task yielded results that differ substantially from our observations in the QA experiments. Specifically, while HHEM alone performed poorly on summarization, Knowhalu emerged as the top-performing method. This discrepancy can be attributed to the inherent differences between summarization and QA tasks. In QA, the original text and the generated answer are typically concise, making it relatively straightforward for HHEM to determine whether a knowledge–answer pair is correct. In 11"
+    },
+    {
+     "id": 63,
+     "paper_id": "2512.22416",
+     "page": 9,
+     "text": "cy, we consider the entire summary as hallucinated and adjust the HHEM score accordingly. This segmentation-based approach significantly improved hallucination detection by allowing the model to flag smaller hallucinated parts rather than evaluating the entire summary as a whole. Our results show that using segmentation-based verification is crucial for hallucination detection in summarization tasks. By introducing this method, we observed a clear improvement in TPR, particularly at a threshold of 0.5, where the model was able to detect significantly more hallucinated summaries. These improvements provide greater confidence in leaderboard results and demonstrate the importance of tailored evaluation methods for different NLP tasks. 4.2.3 Different Model Results of Summarization Task In this section, we explore two key aspects of summarization performance across different large language models (LLMs). First, we analyze the length distribution of generated summaries using a boxplot visualization. Then, we evaluate the models’ hallucination tendencies based on HHEM scores and present leaderboard results. Analysis of Summarization Lengths Figure 4 illustrates the distribution of genera"
+    }
+   ]
+  },
+  {
+   "claim_id": 18,
+   "claim": "High Latency of LLM-as-a-Judge: Multi-stage LLM verification frameworks (e.g., KnowHalu) suffer from high inference latency and computational overhead.",
+   "cited": [],
+   "invalid_citations": [],
+   "judged": true,
+   "factual": true,
+   "cited_support": "n/a",
+   "any_support": "yes",
+   "reason": "multi-stage LLM verification frameworks (e.g. KnowHalu) suffer from high inference latency and computational overhead: found",
+   "evidence": [
+    {
+     "id": 23,
+     "paper_id": "2512.22416",
+     "page": 7,
+     "text": "Table 1: Results of QA dataset-Starling-LM-7B-alpha Method TPR TNR Accuracy Time PAPER (Structured) 67.80 83.10 75.45 - PAPER (Unstructured) 72.40 85.90 79.15 - Ours (Structured) 66.00 84.50 75.25 8h query and 3h judge Ours (Unstructured) 69.50 84.20 76.85 8h query and 3h judge HHEM 67.20 86.60 76.90 10 min judge HHEM (Non-Fabrication Checking) 78.90 85.50 82.20 1h judge Knowhalu (Unstructured) + HHEM 54.10 93.30 73.70 8h query and 10 min judge Knowhalu (Structured) + HHEM 54.50 92.90 73.70 8h query and 10 min judge for real-world applications without compromising detection performance. The addition of non- fabrication checking further boosts effectiveness, particularly for datasets with relatively short knowledge-answer pairs, where factual verification is more straightforward. This finding underscores the potential of HHEM as a fast, reliable, and computationally efficient framework for hallucination detection. 4.2.2 Hallucination Detection on Summarization Task In this section, we present the results of hallucination detection on the HaluEval Summarization dataset, comparing various methods, including the original PAPER model, our replication, and the HHEM framework. Unlike the "
+    },
+    {
+     "id": 69,
+     "paper_id": "2512.22416",
+     "page": 6,
+     "text": "ion on QA Task In this section, we present the results of hallucination detection on the HaluEval QA dataset, comparing multiple methods, including the original PAPER model, our replication, and the HHEM framework. Our replication closely matched the performance of the PAPER model, with minor variations in TPR, TNR, and accuracy due to a necessary reduction in the test set size from 10,000 to 1,000 samples. This reduction was required due to computational constraints, which slightly impacted the dataset distribution. Despite this, the consistency of performance across models demonstrates the robustness and reproducibility of the hallucination detection methodology. Table 1 presents a detailed comparison of the methods. The HHEM framework emerged as a significantly more efficient alternative to KnowHalu while maintaining comparable or superior detection accuracy. Notably, HHEM completed hallucination detection in just 10 minutes, compared to approximately 8 hours required by KnowHalu. Despite this drastic reduction in processing time, HHEM achieved a TPR of 67.2%, a TNR of 86.6%, and an overall accuracy of 76.9%. The visualization in Figure2 further illustrates this comparison. The "
+    }
+   ]
+  },
+  {
+   "claim_id": 19,
+   "claim": "Replacing or augmenting these with lightweight classifiers [2512.22416] or dynamic sampling schemes [2603.22812] dramatically accelerates evaluation.",
+   "cited": [
+    "2512.22416",
+    "2603.22812"
+   ],
+   "invalid_citations": [],
+   "judged": true,
+   "factual": true,
+   "cited_support": "yes",
+   "any_support": "yes",
+   "reason": "lightweight classifiers [2512.22416] accelerate evaluation: found; dynamic sampling schemes [2603.22812] accelerate evaluation: found",
+   "evidence": [
+    {
+     "id": 18,
+     "paper_id": "2603.22812",
+     "page": 2,
+     "text": " and evaluate of computational resources according to problem complex- their own knowledge states. The fundamental assumption ity. To accelerate variance convergence and enhance sam- is that LLMs develop implicit metacognitive signals during pling efficiency, we develop a guided exploration strategy training that enable them to distinguish between confident, that identifies semantically critical tokens through impor- factual generations and uncertain, potentially hallucinated tance weighting and systematically perturbs them to dis- content (Kadavath et al. 2022). These methods face chal- cover diverse interpretations, while employing importance lenges in calibrating self-awareness across diverse domains sampling to maintain unbiased estimates. and struggle when the model’s metacognitive judgments are Extensive experiments on four QA datasets demonstrate themselves unreliable. that our method achieves comparable or superior hallucina- Single-sample based methods require only a single for- tion detection performance while significantly reducing the ward pass through the model. FOCUS (Zhang et al. 2023) required number of model queries. retrieve relevant tokens from the generation pro"
+    },
+    {
+     "id": 23,
+     "paper_id": "2512.22416",
+     "page": 7,
+     "text": "Table 1: Results of QA dataset-Starling-LM-7B-alpha Method TPR TNR Accuracy Time PAPER (Structured) 67.80 83.10 75.45 - PAPER (Unstructured) 72.40 85.90 79.15 - Ours (Structured) 66.00 84.50 75.25 8h query and 3h judge Ours (Unstructured) 69.50 84.20 76.85 8h query and 3h judge HHEM 67.20 86.60 76.90 10 min judge HHEM (Non-Fabrication Checking) 78.90 85.50 82.20 1h judge Knowhalu (Unstructured) + HHEM 54.10 93.30 73.70 8h query and 10 min judge Knowhalu (Structured) + HHEM 54.50 92.90 73.70 8h query and 10 min judge for real-world applications without compromising detection performance. The addition of non- fabrication checking further boosts effectiveness, particularly for datasets with relatively short knowledge-answer pairs, where factual verification is more straightforward. This finding underscores the potential of HHEM as a fast, reliable, and computationally efficient framework for hallucination detection. 4.2.2 Hallucination Detection on Summarization Task In this section, we present the results of hallucination detection on the HaluEval Summarization dataset, comparing various methods, including the original PAPER model, our replication, and the HHEM framework. Unlike the "
+    },
+    {
+     "id": 57,
+     "paper_id": "2603.22812",
+     "page": 6,
+     "text": "nt architectures and scales. strongest baseline SESDLG (TriviaQA, Mistral-Small-24B, N=2). Second, the advantage is most pronounced in low- Evaluation We measure hallucination detection perfor- sample regimes: 12.6% average improvement at N=2 versus mance using AUROC (Bradley 1997), treating estimator 6.3% at N=5, confirming that our adaptive sampling effi- outputs as binary classification scores. Following (Li et al. ciently explores semantic space under computational con- 2024), we use GPT-4.1 to judge response correctness with straints. Third, consistent improvements across different a Pass-All@3 method: sampling three responses per ques- model architectures and QA domains demonstrate that our tion and marking as hallucination if any response contra- method captures fundamental semantic uncertainty prop- dicts ground truth. For efficiency comparison, we evaluate erties rather than dataset-specific patterns, ensuring robust AUROC at sampling budgets N=1 to 10. As our method uses practical deployment. adaptive sampling, we calibrate variance thresholds to match baseline sample counts. 6.2 Ablation Studies Baselines We compare against four methods: P(True) We conduct ablation studi"
+    },
+    {
+     "id": 69,
+     "paper_id": "2512.22416",
+     "page": 6,
+     "text": "ion on QA Task In this section, we present the results of hallucination detection on the HaluEval QA dataset, comparing multiple methods, including the original PAPER model, our replication, and the HHEM framework. Our replication closely matched the performance of the PAPER model, with minor variations in TPR, TNR, and accuracy due to a necessary reduction in the test set size from 10,000 to 1,000 samples. This reduction was required due to computational constraints, which slightly impacted the dataset distribution. Despite this, the consistency of performance across models demonstrates the robustness and reproducibility of the hallucination detection methodology. Table 1 presents a detailed comparison of the methods. The HHEM framework emerged as a significantly more efficient alternative to KnowHalu while maintaining comparable or superior detection accuracy. Notably, HHEM completed hallucination detection in just 10 minutes, compared to approximately 8 hours required by KnowHalu. Despite this drastic reduction in processing time, HHEM achieved a TPR of 67.2%, a TNR of 86.6%, and an overall accuracy of 76.9%. The visualization in Figure2 further illustrates this comparison. The "
+    }
+   ]
+  },
+  {
+   "claim_id": 20,
+   "claim": "Consistency Correlates with Confidence: Semantically consistent generations across different decoding paths strong indicate model correctness, whereas high variance signals internal uncertainty and potential hallucination [2603.22812, 2607.10476].",
+   "cited": [
+    "2603.22812",
+    "2607.10476"
+   ],
+   "invalid_citations": [],
+   "judged": true,
+   "factual": true,
+   "cited_support": "yes",
+   "any_support": "yes",
+   "reason": "semantically consistent generations indicate correctness and high variance signals uncertainty/hallucination [2603.22812, 2607.10476]: found",
+   "evidence": [
+    {
+     "id": 5,
+     "paper_id": "2603.22812",
+     "page": 2,
+     "text": "plex verification pipelines. (2) Metacognition-based meth- that our method achieves state-of-the-art hallucination ods prompt LLMs to assess their own confidence (Kada- detection performance with significantly fewer samples, vath et al. 2022), yet struggle with unreliability. (3) Single- particularly excelling in resource-constrained scenarios. sample methods analyze token-level patterns or hidden states within individual generations (Kossen et al. 2024; 2 Related Work Zhang et al. 2023), offering computational efficiency but 2.1 Hallucination limited accuracy. (4) Multi-sample methods, particularly se- mantic entropy approaches (Farquhar et al. 2024), estimate Hallucination in large language models refers to the gen- uncertainty by clustering semantically equivalent outputs eration of content that appears coherent but lacks factual support or deviates from the intended output (Wang et al. across multiple samples, demonstrating superior detection 2023a). Current research categorizes LLM hallucinations performance compared to other methods. into two main types: factuality hallucination and faithful- Despite their effectiveness, existing multi-sample meth- ness hallucination (Huang e"
+    },
+    {
+     "id": 18,
+     "paper_id": "2603.22812",
+     "page": 2,
+     "text": " and evaluate of computational resources according to problem complex- their own knowledge states. The fundamental assumption ity. To accelerate variance convergence and enhance sam- is that LLMs develop implicit metacognitive signals during pling efficiency, we develop a guided exploration strategy training that enable them to distinguish between confident, that identifies semantically critical tokens through impor- factual generations and uncertain, potentially hallucinated tance weighting and systematically perturbs them to dis- content (Kadavath et al. 2022). These methods face chal- cover diverse interpretations, while employing importance lenges in calibrating self-awareness across diverse domains sampling to maintain unbiased estimates. and struggle when the model’s metacognitive judgments are Extensive experiments on four QA datasets demonstrate themselves unreliable. that our method achieves comparable or superior hallucina- Single-sample based methods require only a single for- tion detection performance while significantly reducing the ward pass through the model. FOCUS (Zhang et al. 2023) required number of model queries. retrieve relevant tokens from the generation pro"
+    },
+    {
+     "id": 73,
+     "paper_id": "2607.10476",
+     "page": 14,
+     "text": "ities or hidden representations to identify sequences in the output that the model is less confident about [1,9]. Chen et al.[3] proposed INSIDE, which leverages the internal states of LLMs to compute an EigenScore measuring semantic dispersion across generations and uses feature clipping to re- duce overconfident hallucinations. Researchers have also introduced RAGTruth, a specialized corpus for detecting hallucinations in fine-tuned LLM applications that utilize the retrieval-augmented generation (RAG) technique [25]. SelfCheckGPT [23] proposed comparing the LLM output against stochasti- cally generated responses to check for divergence. It leverages the same LLM be- havior that we take advantage of, wherein stochastically generated responses con- taining hallucinated facts are more likely to differ from each other. Uncertainty estimation methods have also demonstrated promising potential in identifying LLM hallucinations across multiple NLP tasks from different domains [13]. More-"
+    },
+    {
+     "id": 74,
+     "paper_id": "2607.10476",
+     "page": 15,
+     "text": "Diversion Decoding for Hallucination Detection 15 Table 5. Comparison of diferent hallucination detection approaches. \"Num. Re- sponses\": number of responses each approach generates per query; \"Deterministic?\": whether the approach consistently produces the same output given the same input; \"Retrieval Free?\": whether the approach functions without reliance on external knowl- edge bases or RAG techniques; \"Finetuning Free?\": whether it does not require model fnetuning. Num. Retrieval Finetuning Approach Deterministic? Responses Free? Free? Semantic Uncertainty ∼10 ✗ ✓ ✓ [6,18] SelfCheckGPT ∼10 ✗ ✓ ✓ [23] RAGTruth [25] 1 ✓ ✗ ✗ Diversion ∼2 ✓ ✓ ✓ Decoding over, researchers introduced semantic uncertainty as a method for quantifying uncertainty in natural language, with the goal of extending beyond token-level probability to consider semantic equivalence among generated responses [6,18]. Assessing semantic uncertainty requires the following steps: (1) sampling M se- quences given context from the predictive distribution of an LLM, (2) utilizing a bidirectional entailment algorithm to categorize semantically equivalent se- quences together, and (3) calculating the semantic entropy after"
+    }
+   ]
+  },
+  {
+   "claim_id": 21,
+   "claim": "Impact of Model Scale: Parameter scale significantly influences factual accuracy; larger models (e.g., 7B–9B parameters) generally exhibit fewer hallucinations than smaller models [2512.22416].",
+   "cited": [
+    "2512.22416"
+   ],
+   "invalid_citations": [],
+   "judged": true,
+   "factual": true,
+   "cited_support": "yes",
+   "any_support": "yes",
+   "reason": "parameter scale influences factual accuracy / larger models exhibit fewer hallucinations: found; 7B–9B parameters outperform smaller models: found",
+   "evidence": [
+    {
+     "id": 77,
+     "paper_id": "2512.22416",
+     "page": 10,
+     "text": "odels. The distribution highlights a clear turning point where hallucinated summaries diverge from factually accurate ones. The lower right section of the graph represents high-quality summaries with minimal hallucinations, while the upper left section indicates a higher prevalence of hallucinated content. A well-performing model should have a steeper curve approaching 1.0, signifying better factual reliability. A key observation is that models with larger parameter sizes tend to exhibit lower hallucination rates, reflecting more stable and coherent outputs. This is particularly evident in models with seven to nine billion parameters, which consistently outperform smaller models. Impact of Parameter Scaling in Qwen Models Figure 6 focuses on the Qwen2.5 model series, comparing different parameter sizes, including 0.5B, 1.5B, and 3B. Interestingly, while increasing model size generally reduces hallucinations, the trend is not strictly linear. Specifically, Qwen2.5-1.5B exhibits higher hallucination variability compared to both its smaller (0.5B) and 10"
+    }
+   ]
+  },
+  {
+   "claim_id": 22,
+   "claim": "Multi-Sample Generation vs. Targeted Perturbation: While dynamic semantic entropy methods rely on adaptive multi-sample generation [2603.22812], diversion decoding demonstrates that evaluating model \"resistance\" across just two steered responses achieves competitive performance at substantially lower computational cost [2607.10476].",
+   "cited": [
+    "2603.22812",
+    "2607.10476"
+   ],
+   "invalid_citations": [],
+   "judged": true,
+   "factual": true,
+   "cited_support": "yes",
+   "any_support": "yes",
+   "reason": "dynamic semantic entropy methods rely on adaptive multi-sample generation [2603.22812]: found; diversion decoding evaluates model resistance across two steered responses [2607.10476]: found; lower computational cost [2607.10476]: found",
+   "evidence": [
+    {
+     "id": 2,
+     "paper_id": "2603.22812",
+     "page": 7,
+     "text": "ditional 7 Conclusions methods assuming fixed semantic categories, we account for unobserved meanings through posterior inference. Gen- In this paper, we propose an adaptive Bayesian estimation eration probability constraints (Equation 6) further tighten framework for semantic entropy that addresses the com- the feasible space, improving accuracy even when extensive putational inefficiency of existing hallucination detection sampling would reveal most variations. methods. Our hierarchical approach models semantic dis- tributions through a Dirichlet prior, while guided explo- Adaptive Resource Allocation Figure 3 shows our adap- ration with importance sampling discovers diverse interpre- tive strategy allocating resources by query complexity. Sim- tations. Variance-based adaptive sampling dynamically allo- ple datasets (CoQA) exhibit high variance—many queries cates resources according to query complexity. Experiments need only 1-2 samples due to rapid convergence. Complex demonstrate consistent superiority across multiple models datasets (SimpleQA) concentrate near the budget limit, in- and datasets, with significantly fewer samples required, par- dicating persistent uncertainty. T"
+    },
+    {
+     "id": 4,
+     "paper_id": "2607.10476",
+     "page": 15,
+     "text": "rom the predictive distribution of an LLM, (2) utilizing a bidirectional entailment algorithm to categorize semantically equivalent se- quences together, and (3) calculating the semantic entropy after summing the probabilities of the sequences that were found to be semantically equivalent from the previous step. Existing approaches exhibit two primary limitations. First, they are compu- tationally expensive. For example, methods such as SelfCheckGPT and semantic entropy require generating multiple response samples (typically around ten) to achieve a reliable output. Given the high computational cost of running large language models (LLMs), these methods demand approximately ten times the re- sources needed for generating a single response, substantially increasing the cost of assessing uncertainty in LLM outputs. In contrast, our approach is signifi- cantly more efficient, requiring only two responses: one generated greedily and another obtained through a slightly more computationally intensive diversion strategy. Second, existing methods rely on probabilistic techniques, leading to variability in their results across different executions due to stochastic sampling from the respons"
+    },
+    {
+     "id": 5,
+     "paper_id": "2607.10476",
+     "page": 12,
+     "text": "ponse, and let Tgen ∈ N denote the total number of tokens after generation. The Expansion Ratio (ER) is defined as: ER := Tgen (8) Tinit While both our approach and existing methods use auxiliary models for semantic similarity or natural language inference, these models contain significantly fewer parameters than the large language model and can be safely ignored in our calculations. In diversion decoding, the number of generated tokens varies across different questions based on the confidence of the large language model, as discussed in the diversion decoding section. To account for this variation, we empirically compute the ratio of generated tokens to the number of tokens in the greedy answer and report the median across our dataset of 4,900 examples. The results are presented in Table 4. Predictive entropy and normalized predictive entropy do not require any extra generation beyond the first response, thus, their expansion ratio is 1. On average, diversion decoding achieves an expansion ratio of 3.6, which is significantly lower than approaches that sample n responses, where the expansion ratio is n. For example, when 10 samples are sampled for lexical similarity or semantic en"
+    }
+   ]
+  },
+  {
+   "claim_id": 23,
+   "claim": "Model Scale Stability: Although hallucination rates decline in larger models overall, intermediate-sized models demonstrate non-linear instability in truthfulness, showing higher variance depending on task context [2512.22416].",
+   "cited": [
+    "2512.22416"
+   ],
+   "invalid_citations": [],
+   "judged": true,
+   "factual": true,
+   "cited_support": "yes",
+   "any_support": "yes",
+   "reason": "Model Scale Stability: Although hallucination rates decline in larger models overall, intermediate-sized models demonstrate non-linear instability in truthfulness, showing higher variance depending on task context [2512.22416]: found",
+   "evidence": [
+    {
+     "id": 77,
+     "paper_id": "2512.22416",
+     "page": 10,
+     "text": "odels. The distribution highlights a clear turning point where hallucinated summaries diverge from factually accurate ones. The lower right section of the graph represents high-quality summaries with minimal hallucinations, while the upper left section indicates a higher prevalence of hallucinated content. A well-performing model should have a steeper curve approaching 1.0, signifying better factual reliability. A key observation is that models with larger parameter sizes tend to exhibit lower hallucination rates, reflecting more stable and coherent outputs. This is particularly evident in models with seven to nine billion parameters, which consistently outperform smaller models. Impact of Parameter Scaling in Qwen Models Figure 6 focuses on the Qwen2.5 model series, comparing different parameter sizes, including 0.5B, 1.5B, and 3B. Interestingly, while increasing model size generally reduces hallucinations, the trend is not strictly linear. Specifically, Qwen2.5-1.5B exhibits higher hallucination variability compared to both its smaller (0.5B) and 10"
+    }
+   ],
+   "first_any_support": "partial",
+   "first_cited_support": "partial"
+  },
+  {
+   "claim_id": 24,
+   "claim": "Detector Generalizability: Reported detector performance fluctuates heavily depending on prompt formats, decoding settings, and target model access (black-box vs. white-box) [2606.06959].",
+   "cited": [
+    "2606.06959"
+   ],
+   "invalid_citations": [],
+   "judged": true,
+   "factual": true,
+   "cited_support": "partial",
+   "any_support": "partial",
+   "reason": "Detector performance fluctuates depending on prompt formats (not found), decoding settings (not found), and target model access (black-box vs. white-box) (found)",
+   "evidence": [
+    {
+     "id": 16,
+     "paper_id": "2606.06959",
+     "page": 6,
+     "text": "omparison costly and complicates the reproduction of baselines across heterogeneous tasks and backbone models. Decoupled Evaluation Pipeline. To reduce the engineering burden of heterogeneous detector evaluation, OpenHalDet decouples response generation, signal extraction, and detector scoring. For each instance, the pipeline first constructs a shared evaluation cache containing the primary generated response, stochastic samples, token log-probabilities, and layer-wise hidden states when available. Detectors then operate offline on the subset of cached signals allowed by their access regime: surface texts for black-box methods, probability-based generation signals for gray-box methods, and internal representations for white-box methods. For specialized white-box detectors, derived internal features are extracted with standardized routines while keeping the generated response fixed. This design reduces detector integration to a common data-loading and scoring interface, improves comparability by reusing the same generated responses and stochastic samples across methods, and improves reproducibility by centralizing likelihood and representation extraction. It also makes 6"
+    },
+    {
+     "id": 29,
+     "paper_id": "2606.06959",
+     "page": 36,
+     "text": "risons should be made under the same response generation, annotation, split construction, and metric implementation. Accordingly, detectors evaluated on the same dataset and backbone operate on the same generated responses and labels, and methods requiring additional evidence use cached artifacts produced by the benchmark pipeline. This design isolates detector behavior from protocol-level differences as much as possible. H.2 Limitations and Scope Benchmark-compatible implementations. Several prior detectors were originally developed under task-specific datasets, prompting formats, access assumptions, or computational budgets. When a method does not directly transfer to all OpenHalDet scenarios, we use a benchmark-compatible implementation that preserves the method’s core input signal and scoring principle while making it compatible with the unified pipeline. For example, supervised probes are fitted on the OpenHalDet training split, methods requiring stochastic samples use the shared stochastic-generation artifacts, and methods requiring internal states use the shared hidden-state or QA-feature caches. For com- putationally heavier methods, we use scalable variants that are compat"
+    },
+    {
+     "id": 53,
+     "paper_id": "2606.06959",
+     "page": 8,
+     "text": " white-box family, performance also varies substantially; for example, on Llama-3.2-3B-Instruct, MIND reaches 75.45 overall AUROC, while CCS obtains 56.67. Thus, detector performance depends not only on the access regime, but also on how the available evidence is selected, modeled, and converted into a hallucination-risk score. Black-box Signals Are Limited but Still Task-dependent. Black-box detectors rely only on output text or additional generations, which generally limits their performance relative to methods using likelihoods or internal states. At the family level, black-box methods are usually below the strongest access regimes, with overall averages of 60.56 on Qwen3-8B, 66.07 on Llama-3.2-3B- Instruct, 67.64 on Llama-3.1-8B-Instruct, and 61.79 on Qwen3-14B. Within the black-box family, direct verbalized confidence is generally weaker than sample-consistency signals. For example, on Llama-3.2-3B-Instruct, VERBALIZED CONFIDENCE obtains an overall average of 57.99, while SELFCHECKGPT-BERTSCORE, SELFCHECKGPT-NLI, and lexical similarity reach 69.25, 67.86, and 69.16, respectively. This suggests that comparing stochastic generations is generally more informative than relying on "
+    },
+    {
+     "id": 84,
+     "paper_id": "2606.06959",
+     "page": 8,
+     "text": " all reported settings. For example, on Llama-3.2-3B-Instruct, gray-box methods obtain the highest overall family average, slightly above black-box and white-box methods, with averages of 66.47, 66.07, and 65.91, respectively. The leading family also changes across scenarios: on the same backbone, gray-box methods are strongest on multilingual evaluation with an average of 73.36, while white-box methods are stronger on science with an average of 66.57. These shifts show that hallucination detection cannot be characterized by a single dataset, scenario, or target backbone. More Model Access Does Not Guarantee Better Detection. Access to logits or hidden states provides additional evidence, but it does not by itself determine detector quality. Gray-box methods remain competitive with white-box methods: on Llama-3.2-3B-Instruct, the gray-box family average is slightly higher than the white-box average, 66.47 versus 65.91, while on Qwen3-8B the two are close, 64.61 versus 64.97. Within the white-box family, performance also varies substantially; for example, on Llama-3.2-3B-Instruct, MIND reaches 75.45 overall AUROC, while CCS obtains 56.67. Thus, detector performance depends not only "
+    }
+   ],
+   "first_any_support": "partial",
+   "first_cited_support": "partial"
+  },
+  {
+   "claim_id": 25,
+   "claim": "Supervised discriminators (e.g., RelD) achieve high accuracy on target benchmarks [2407.04121], but their cross-domain performance must be standardly measured under controlled inference protocols [2606.06959].",
+   "cited": [
+    "2407.04121",
+    "2606.06959"
+   ],
+   "invalid_citations": [],
+   "judged": true,
+   "factual": true,
+   "cited_support": "yes",
+   "any_support": "yes",
+   "reason": "supervised discriminators like RelD achieve high accuracy on target benchmarks: found; cross-domain performance/evaluations must be measured under controlled inference protocols: found",
+   "evidence": [
+    {
+     "id": 29,
+     "paper_id": "2606.06959",
+     "page": 36,
+     "text": "risons should be made under the same response generation, annotation, split construction, and metric implementation. Accordingly, detectors evaluated on the same dataset and backbone operate on the same generated responses and labels, and methods requiring additional evidence use cached artifacts produced by the benchmark pipeline. This design isolates detector behavior from protocol-level differences as much as possible. H.2 Limitations and Scope Benchmark-compatible implementations. Several prior detectors were originally developed under task-specific datasets, prompting formats, access assumptions, or computational budgets. When a method does not directly transfer to all OpenHalDet scenarios, we use a benchmark-compatible implementation that preserves the method’s core input signal and scoring principle while making it compatible with the unified pipeline. For example, supervised probes are fitted on the OpenHalDet training split, methods requiring stochastic samples use the shared stochastic-generation artifacts, and methods requiring internal states use the shared hidden-state or QA-feature caches. For com- putationally heavier methods, we use scalable variants that are compat"
+    },
+    {
+     "id": 51,
+     "paper_id": "2606.06959",
+     "page": 36,
+     "text": "difficult to label automatically, and ambiguous or under-specified questions may introduce additional uncertainty. To reduce ambiguity, we use a structured LLM-judge annotation protocol and exclude abstention cases from the main binary evaluation. The resulting labels should therefore be interpreted as scalable reference-grounded labels rather than human-certified factuality judgments. Unified detector scoring. OpenHalDet evaluates each method as a scalar hallucination-risk detector, where larger scores indicate a higher likelihood of hallucination. This common interface is necessary for applying the same AUROC, AUPR, and FPR@95TPR metrics across black-box, gray-box, and white-box methods. For detectors whose raw score direction may differ across implementations or tasks, the reported metrics use the same score-orientation rule across methods, so that results measure separability under a shared evaluation convention. Shared evaluation protocol. The benchmark assumes that detector comparisons should be made under the same response generation, annotation, split construction, and metric implementation. Accordingly, detectors evaluated on the same dataset and backbone operate on the sa"
+    },
+    {
+     "id": 85,
+     "paper_id": "2407.04121",
+     "page": 7,
+     "text": "e generalization ability of RelD. To tion task closer to regression and enhances alignment with human evaluate the performance on the IID dataset, we use 30% of the IID cognition. Consequently, we ultimately convert the regression task data as a validation dataset. For the OOD evaluation, we directly into a ten-category classification task and then discern it as a binary test RelD on the entire OOD dataset. The results are presented in classification using weighted average probability. Table 7 and Fig. 5. We observe that when the IID ratio is set to 5 Experiment 5: Optimizing Weights of Each Metric. Relying or higher, RelD consistently achieves automatic and human-in-the- solely on prior knowledge to determine the weights of each metric loop evaluations above 0.7 on both the IID and OOD datasets. This may not achieve the best performance. Therefore, we explore the indicates that RelD exhibits a strong generalization capability in optimal weights for each metric. To achieve this, we calculate the handling OOD data as well as alignment with human evaluation optimal weight for each metric as the weighted average of two predictions. values: the AUC when each metric is treated as the gr"
+    },
+    {
+     "id": 86,
+     "paper_id": "2407.04121",
+     "page": 6,
+     "text": "s the final probability value. The set to 2e-05. We train RelD for 20 epochs. advantage of this method lies in its simplicity, although the draw- Baselines and metrics. We validate the effectiveness of the back is that we do not know which class the maximum probability proposed RelD on well-known LLMs, including LLaMA (LLaMA- value corresponds to. 7B)[76], BLOOM (BLOOM-7B)[70], GPT-J (GPT-J-6B)[79], GPT-3[6], Weighted Average Probability. The theoretical basis for this and GPT-3.5 1. To evaluate the performance of RelD, we use accu- method stems from decision theory, particularly the concept of racy (ACC) as the automatic metrics and ROC curve analysis with expected utility, which involves taking a weighted average of all the area under the ROC curve (AUC) as the human-in-the-loop possible outcomes and their corresponding utilities (in this case, metrics. The automatic evaluation process utilizes the final tag as predicted probabilities). The goal of this approach is to determine the ground-truth label, while the human-in-the-loop evaluation a weighted average value that best represents the predicted prob- involves human ratings as the ground-truth labels. Specifically, abilities f"
+    }
+   ]
+  },
+  {
+   "claim_id": 26,
+   "claim": "Localized Hallucination Detection in Long Documents: Global classification models (such as HHEM) achieve high throughput but frequently miss localized, fine-grained factual fabrications embedded in long-form outputs or summaries, requiring segment-level retrieval interventions [2512.22416].",
+   "cited": [
+    "2512.22416"
+   ],
+   "invalid_citations": [],
+   "judged": true,
+   "factual": true,
+   "cited_support": "yes",
+   "any_support": "yes",
+   "reason": "HHEM global classification model high throughput/efficiency: found; struggles with localized hallucinations in summaries: found; segment-level retrieval interventions improve detection: found",
+   "evidence": [
+    {
+     "id": 24,
+     "paper_id": "2512.22416",
+     "page": 1,
+     "text": "Hallucination Detection and Evaluation of Large Language Model Chenggong Zhang∗ Haopeng Wang † Hexi Meng ‡ Abstract Hallucinations in Large Language Models (LLMs) pose a significant challenge, generating misleading or unverifiable content that undermines trust and reliability. Existing evaluation methods, such as KnowHalu, employ multi-stage verification but suffer from high computational costs. To address this, we integrate the Hughes Hallucination Evaluation Model (HHEM), a lightweight classification-based framework that operates independently of LLM-based judgments, significantly improving efficiency while maintaining high detection accuracy. We conduct a comparative analysis of hallucination detection methods across various LLMs, evaluating True Positive Rate (TPR), True Negative Rate (TNR), and Accuracy on question-answering (QA) and summarization tasks. Our results show that HHEM reduces evaluation time from 8 hours to 10 minutes, while HHEM with non-fabrication checking achieves the highest accuracy 82.2% and TPR 78.9%. However, HHEM struggles with localized hallucinations in summarization tasks. To address this, we introduce segment-based retrieval, improving detection by v"
+    },
+    {
+     "id": 44,
+     "paper_id": "2512.22416",
+     "page": 7,
+     "text": "resent the results of hallucination detection on the HaluEval Summarization dataset, comparing various methods, including the original PAPER model, our replication, and the HHEM framework. Unlike the QA task, the summarization task posed a different challenge due to the inherent nature of summarization, where hallucinations are often localized within longer passages. This led to significant variations in performance across different models. Table 2 presents a detailed comparison of the methods. The results indicate that KnowHalu performed the best in this task, while HHEM alone struggled to achieve high detection accuracy. The primary reason for this discrepancy is that, in QA tasks, both the original text and answers are typically short, making it relatively straightforward for HHEM to verify factual consistency. However, in summarization tasks, the original text and generated summaries are much longer, often containing a mix of factual and hallucinated information within a single passage. This makes hallucination detection inherently more complex. Table 2: Results of Summarization dataset-Starling-LM-7B-alpha Method TPR TNR Accuracy Time PAPER (Structured) 80.20 45.40 62.80 - PAP"
+    },
+    {
+     "id": 88,
+     "paper_id": "2512.22416",
+     "page": 9,
+     "text": "Figure 3 visualizes the comparative performance across different models, highlighting the effec- tiveness of KnowHalu’s structured approach in improving hallucination detection in summarization tasks. Unlike in the QA task, where HHEM’s simple scoring mechanism performed well, summarization hallucinations required a more refined approach. The standard HHEM model treats the entire summary as a single unit, calculating one global score. Since most sentences within a summary are factually correct, the overall score remains high, leading to a low TPR. This resulted in the model failing to detect hallucinations effectively, as it tended to classify most summaries as non-hallucinated. To address this challenge, we incorporated KnowHalu’s chain-of-thought reasoning and retrieval method into HHEM. This improved method breaks down the summary into smaller segments and retrieves corresponding knowledge directly from the original text. If any segment of the summary scores low on factual consistency, we consider the entire summary as hallucinated and adjust the HHEM score accordingly. This segmentation-based approach significantly improved hallucination detection by allowing the model to flag "
+    }
+   ]
+  },
+  {
+   "claim_id": 27,
+   "claim": "Unified Evaluation and Reproducibility: Inconsistent decoding hyperparameter choices, varying prompt templates, and non-standard metric definitions across prior studies impede direct comparisons between black-box, gray-box, and white-box methods [2606.06959].",
+   "cited": [
+    "2606.06959"
+   ],
+   "invalid_citations": [],
+   "judged": true,
+   "factual": true,
+   "cited_support": "partial",
+   "any_support": "partial",
+   "reason": "Inconsistent decoding hyperparameter choices (not found), varying prompt templates (not found), and non-standard metric definitions (found) across prior studies impede direct comparisons between black-box, gray-box, and white-box methods (found)",
+   "evidence": [
+    {
+     "id": 10,
+     "paper_id": "2606.06959",
+     "page": 8,
+     "text": "on signals provide competitive accuracy at higher cost. These results show that detector comparisons should report not only accuracy, but also the evidence-acquisition cost required to obtain the score. Overall, hallucination detection performance depends jointly on the task scenario, target backbone, access regime, and evidence-acquisition strategy. White-box methods are often strong, but their gains vary across datasets and models. Gray-box methods are competitive practical baselines and can match or exceed weaker internal-state methods without requiring hidden-state access. Black-box methods are generally more limited, with sample-consistency signals usually more reliable than direct verbalized confidence. These trends motivate a unified benchmark that compares detectors across diverse tasks, backbones, and access regimes under the same protocol. 8"
+    },
+    {
+     "id": 51,
+     "paper_id": "2606.06959",
+     "page": 36,
+     "text": "difficult to label automatically, and ambiguous or under-specified questions may introduce additional uncertainty. To reduce ambiguity, we use a structured LLM-judge annotation protocol and exclude abstention cases from the main binary evaluation. The resulting labels should therefore be interpreted as scalable reference-grounded labels rather than human-certified factuality judgments. Unified detector scoring. OpenHalDet evaluates each method as a scalar hallucination-risk detector, where larger scores indicate a higher likelihood of hallucination. This common interface is necessary for applying the same AUROC, AUPR, and FPR@95TPR metrics across black-box, gray-box, and white-box methods. For detectors whose raw score direction may differ across implementations or tasks, the reported metrics use the same score-orientation rule across methods, so that results measure separability under a shared evaluation convention. Shared evaluation protocol. The benchmark assumes that detector comparisons should be made under the same response generation, annotation, split construction, and metric implementation. Accordingly, detectors evaluated on the same dataset and backbone operate on the sa"
+    },
+    {
+     "id": 53,
+     "paper_id": "2606.06959",
+     "page": 8,
+     "text": " white-box family, performance also varies substantially; for example, on Llama-3.2-3B-Instruct, MIND reaches 75.45 overall AUROC, while CCS obtains 56.67. Thus, detector performance depends not only on the access regime, but also on how the available evidence is selected, modeled, and converted into a hallucination-risk score. Black-box Signals Are Limited but Still Task-dependent. Black-box detectors rely only on output text or additional generations, which generally limits their performance relative to methods using likelihoods or internal states. At the family level, black-box methods are usually below the strongest access regimes, with overall averages of 60.56 on Qwen3-8B, 66.07 on Llama-3.2-3B- Instruct, 67.64 on Llama-3.1-8B-Instruct, and 61.79 on Qwen3-14B. Within the black-box family, direct verbalized confidence is generally weaker than sample-consistency signals. For example, on Llama-3.2-3B-Instruct, VERBALIZED CONFIDENCE obtains an overall average of 57.99, while SELFCHECKGPT-BERTSCORE, SELFCHECKGPT-NLI, and lexical similarity reach 69.25, 67.86, and 69.16, respectively. This suggests that comparing stochastic generations is generally more informative than relying on "
+    }
+   ],
+   "first_any_support": "partial",
+   "first_cited_support": "partial"
+  },
+  {
+   "claim_id": 28,
+   "claim": "Real-Time Efficiency vs. Detection Accuracy: Balancing low-latency execution for interactive systems with thorough uncertainty quantification remains difficult; dynamic sampling [2603.22812] and decoding steering [2607.10476] reduce overhead, but high-stakes applications still demand guaranteed reliability without latency penalties.",
+   "cited": [
+    "2603.22812",
+    "2607.10476"
+   ],
+   "invalid_citations": [],
+   "judged": true,
+   "factual": true,
+   "cited_support": "partial",
+   "any_support": "partial",
+   "reason": "Balancing low-latency execution for interactive systems with thorough uncertainty quantification remains difficult (found); dynamic sampling [2603.22812] and decoding steering [2607.10476] reduce overhead (found), but high-stakes applications still demand guaranteed reliability without latency penalties (not found)",
+   "evidence": [
+    {
+     "id": 7,
+     "paper_id": "2603.22812",
+     "page": 7,
+     "text": "onsistent superiority across multiple models datasets (SimpleQA) concentrate near the budget limit, in- and datasets, with significantly fewer samples required, par- dicating persistent uncertainty. This aligns with intuition: ticularly in low-budget scenarios. The framework’s efficient high-probability, consistent responses trigger early termi- resource allocation makes it practical for real-world deploy- nation through decreased posterior variance, ensuring effi- ment. Future directions include extensions to multimodal ciency without sacrificing accuracy for real-world queries. settings and broader uncertainty quantification tasks. AUROC AUROC AUROC AUROC Actual Sampling Count N"
+    },
+    {
+     "id": 10,
+     "paper_id": "2607.10476",
+     "page": 15,
+     "text": "intensive diversion strategy. Second, existing methods rely on probabilistic techniques, leading to variability in their results across different executions due to stochastic sampling from the response space. This inherent randomness reduces their reliability and practical applicability. In contrast, our approach is deterministic, ensuring con- sistent outputs without randomness. This determinism enhances interpretability, facilitates debugging, and improves usability, making our method more robust and practical for real-world applications. Table 5 presents a comparison between diversion decoding and various hallucination detection approaches. While di-"
+    },
+    {
+     "id": 11,
+     "paper_id": "2607.10476",
+     "page": 9,
+     "text": "Diversion Decoding for Hallucination Detection 9 The maximum-based aggregation in Equation (5) ensures that the highest similarity detected by any of the metrics is preserved in the final score, making the system more robust to various types of semantic equivalence. This multi- metric approach to similarity measurement demonstrates superior performance compared to single-metric approaches. 4.2 Uncertainty Assessment After the decoder generates the second answer, the uncertainty assessment com- ponent aims to assign a persistence score to the greedy answer based on how resilient the LLM was against generating a different answer. Multiple attributes of the diversion decoding process can capture the LLM’s uncertainty about its answer. For example, more rejections indicate that the model is more certain of its answer. However, in many cases, other features are essential to consider. For example, not all rejected tokens should be treated equally, as a rejected token with a higher likelihood demonstrates LLM certainty better than a rejected to- ken with a low likelihood. Moreover, the LLM can have fewer rejections because it generates the end-of-response token before generating a full an"
+    }
+   ],
+   "first_any_support": "partial",
+   "first_cited_support": "partial"
+  }
+ ],
+ "facts": [
+  {
+   "fact_id": 1,
+   "fact": "[2606.06959] Yöntem: OpenHalDet, halüsinasyon dedektörlerini aynı prompt, cevap üretimi, etiketleme, puanlama ve metrik hesaplama adımlarıyla karşılaştıran birleşik bir benchmark ve açık kaynak kod tabanı.",
+   "covered": "partial",
+   "quote": "Standardizes prompt construction, scoring, and evaluation metrics across heterogeneous detectors."
+  },
+  {
+   "fact_id": 2,
+   "fact": "[2606.06959] Yöntem 2: 16 dedektör erişim türüne göre üç gruba ayrılıyor: black-box (yalnız üretilen metin), gray-box (token olasılıkları) ve white-box (gizli katmanlar gibi iç model sinyalleri).",
+   "covered": "partial",
+   "quote": "Categorizing detectors based on visibility into the generation process—black-box (token outputs/consistency), gray-box (probabilities/logits), and white-box (hidden states/attention maps) [2606.06959]."
+  },
+  {
+   "fact_id": 3,
+   "fact": "[2606.06959] Veri seti: 17 veri seti; soru-cevap, RAG, özetleme, matematik, bilimsel akıl yürütme, kod üretimi, ajan (araç kullanımı) ve çok dilli senaryoları kapsıyor (Tablo 1).",
+   "covered": "partial",
+   "quote": "Heterogeneous QA and generation tasks across diverse domains and contexts."
+  },
+  {
+   "fact_id": 4,
+   "fact": "[2606.06959] Veri seti 2: Ana deneyler 4 modelde (Llama-3.1-8B, Llama-3.2-3B, Qwen3-8B, Qwen3-14B), ek deneyler Llama-3.3-70B'de yapıldı; cevaplar GPT-4o-mini ile doğru / halüsinasyon / cevaptan kaçınma olarak etiketlendi.",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "fact_id": 5,
+   "fact": "[2606.06959] Metrikler: Ana metrik AUROC; ek olarak maliyet için Cost@N (N örnek için geçen süre).",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "fact_id": 6,
+   "fact": "[2606.06959] Sonuç 1: Hiçbir dedektör ailesi her yerde en iyi değil: Llama-3.2-3B'de genel ortalamalar gray-box 66.47, black-box 66.07, white-box 65.91 (Tablo 2).",
+   "covered": "partial",
+   "quote": "Reported detector performance fluctuates heavily depending on prompt formats, decoding settings, and target model access (black-box vs. white-box) [2606.06959]."
+  },
+  {
+   "fact_id": 7,
+   "fact": "[2606.06959] Sonuç 2: Daha fazla model erişimi daha iyi tespit garantisi vermiyor: Qwen3-8B'de gray-box 64.61, white-box 64.97 ile neredeyse eşit; white-box içinde MIND 75.45, CCS ise 56.67 (Llama-3.2-3B).",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "fact_id": 8,
+   "fact": "[2606.06959] Sonuç 3: Black-box içinde modelin kendi söylediği güven (verbalized confidence, 57.99) birden çok cevabı karşılaştıran yöntemlerden (SelfCheckGPT-BERTScore 69.25, SelfCheckGPT-NLI 67.86, lexical similarity 69.16) daha zayıf (Llama-3.2-3B).",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "fact_id": 9,
+   "fact": "[2606.06959] Sonuç 4: Benzer AUROC'a sahip dedektörlerin maliyeti çok farklı olabiliyor; birden çok cevap üreten yöntemler en pahalısı, bu yüzden yalnız doğruluğa bakmak eksik.",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "fact_id": 10,
+   "fact": "[2606.06959] Sonuç 5: Llama-3.3-70B'de TriviaQA'da en yüksek AUROC white-box SAPLMA'nın (87.08); ama aile ortalamalarında white-box (72.83) black-box (75.46) ve gray-box (77.24) ortalamalarının altında (Tablo 10).",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "fact_id": 11,
+   "fact": "[2606.06959] Sonuç 6: Aynı 70B modelde SQuAD'da ise white-box aile ortalaması (70.49) black-box (63.76) ve gray-box (64.91) ortalamalarından yüksek (Tablo 10).",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "fact_id": 12,
+   "fact": "[2606.06959] Kısıtlar: Bazı dedektörler orijinal makalelerinden farklı, benchmark'a uyarlanmış sürümlerle çalıştırıldı; kapalı API modelleri, çok uzun bağlam ve çok modlu üretim kapsanmıyor; maliyet sonuçları donanıma bağlı.",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "fact_id": 13,
+   "fact": "[2603.22812] Yöntem: Semantic entropy'yi sabit sayıda örnek yerine uyarlamalı (adaptive) Bayesçi bir yöntemle tahmin ediyor; tahminin varyansı bir eşiğin altına inince yeni cevap üretmeyi durduruyor.",
+   "covered": "partial",
+   "quote": "Adaptive Bayesian estimation of semantic entropy using dynamic variance thresholds and guided semantic exploration."
+  },
+  {
+   "fact_id": 14,
+   "fact": "[2603.22812] Yöntem 2: Anlam açısından kritik tokenları değiştirerek farklı anlamlı cevaplar keşfeden yönlendirilmiş keşif (guided semantic exploration) ve importance sampling kullanıyor.",
+   "covered": "partial",
+   "quote": "Adaptive Bayesian estimation of semantic entropy using dynamic variance thresholds and guided semantic exploration."
+  },
+  {
+   "fact_id": 15,
+   "fact": "[2603.22812] Veri seti: 4 serbest cevaplı soru-cevap veri seti (CoQA, TriviaQA, TruthfulQA, SimpleQA) ve 3 model (Llama-2-7B, Llama-3.1-8B, Mistral-Small-24B); cevapların doğruluğu GPT-4.1 ile değerlendirildi.",
+   "covered": "partial",
+   "quote": "4 Question Answering (QA) datasets."
+  },
+  {
+   "fact_id": 16,
+   "fact": "[2603.22812] Metrikler: AUROC; karşılaştırılan yöntemler P(True), SAR, Semantic Entropy (SE) ve SE_SDLG.",
+   "covered": "partial",
+   "quote": "+12.6% average AUROC improvement under equal budgets."
+  },
+  {
+   "fact_id": 17,
+   "fact": "[2603.22812] Sonuç 1: Yöntem 24 ayarın 23'ünde en yüksek AUROC'u aldı; en güçlü rakip SE_SDLG'ye göre en fazla %16.9 iyileşme sağladı (TriviaQA, Mistral-Small-24B, N=2) (Tablo 1).",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "fact_id": 18,
+   "fact": "[2603.22812] Sonuç 2: Az örnekte avantaj daha büyük: ortalama iyileşme N=2'de %12.6, N=5'te %6.3; aynı performansa yaklaşık %50 daha az örnekle ulaşıyor.",
+   "covered": "partial",
+   "quote": "~50% sample reduction in low budgets; +12.6% average AUROC improvement under equal budgets."
+  },
+  {
+   "fact_id": 19,
+   "fact": "[2603.22812] Sonuç 3: Örnek değer: Llama-2-7B, TriviaQA, N=5'te AUROC 0.897, SE_SDLG 0.827 (Tablo 1).",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "fact_id": 20,
+   "fact": "[2603.22812] Sonuç 4: Ablasyon (TriviaQA, Llama-3.1-8B): tam model 0.855 (N=2); Bayesçi çerçevesiz sabit örneklemeye geçince 0.759'a, yönlendirilmiş keşif kaldırılınca 0.823'e düşüyor (Tablo 2).",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "fact_id": 21,
+   "fact": "[2603.22812] Sonuç 5: Halüsinasyon oranları veri setine göre çok değişiyor: SimpleQA'da Llama-2-7B için %98.5, CoQA'da Mistral-Small-24B için %13.7 (Tablo 3).",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "fact_id": 22,
+   "fact": "[2603.22812] Kısıtlar: Yalnız kısa soru-cevap görevlerinde denendi; token olasılıklarına erişim gerektiriyor; çok modlu ve daha geniş belirsizlik görevleri gelecek çalışmaya bırakıldı.",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "fact_id": 23,
+   "fact": "[2607.10476] Yöntem: Diversion decoding: model önce greedy cevap veriyor, sonra aynı soruda ilk cevaba benzeyen tokenlar reddedilerek farklı bir cevap üretmeye zorlanıyor; modelin ilk cevabından vazgeçmeye direnci güven ölçüsü olarak kullanılıyor.",
+   "covered": "partial",
+   "quote": "actively steering decoding away from top token paths to measure resistance and estimate confidence."
+  },
+  {
+   "fact_id": 24,
+   "fact": "[2607.10476] Yöntem 2: Bu süreçten 6 özellik çıkarılıyor (reddedilen token sayısı, olasılık değerleri vb.) ve bir gradient boosting modeli cevabın halüsinasyon olup olmadığını tahmin etmeye eğitiliyor.",
+   "covered": "partial",
+   "quote": "Requires internal access to decoding probabilities/logits and secondary classifier training."
+  },
+  {
+   "fact_id": 25,
+   "fact": "[2607.10476] Veri seti: TriviaQA'dan 4,900 soru (1,300 eğitim, 3,600 test); modeller 4-bit Llama 2 7B ve 13B.",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "fact_id": 26,
+   "fact": "[2607.10476] Metrikler: AUROC ve hesaplama maliyeti için genişleme oranı (expansion ratio: üretilen toplam token / ilk cevap tokenı).",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "fact_id": 27,
+   "fact": "[2607.10476] Sonuç 1: Diversion decoding Llama 7B'de 74.66% AUROC ile en iyi; en yakın rakip semantic entropy 71.9% (Tablo 3).",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "fact_id": 28,
+   "fact": "[2607.10476] Sonuç 2: Llama 13B'de diversion decoding 78.49%, semantic entropy 72.1% (Tablo 3).",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "fact_id": 29,
+   "fact": "[2607.10476] Sonuç 3: Diversion decoding'in genişleme oranı 3.6; 10 örnek kullanan lexical similarity ve semantic entropy'de bu oran 10 (Tablo 4).",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "fact_id": 30,
+   "fact": "[2607.10476] Sonuç 4: Eğitim verisi oranı %90'a çıkınca AUROC Llama 7B'de yaklaşık %82'ye ulaşıyor.",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "fact_id": 31,
+   "fact": "[2607.10476] Sonuç 5: Yöntem deterministik ve dış bilgi kaynağı gerektirmiyor; yaklaşık 2 cevap üretiyor, rakipler yaklaşık 10.",
+   "covered": "partial",
+   "quote": "Outperforms multi-sample probabilistic baselines requiring only 2 generated responses."
+  },
+  {
+   "fact_id": 32,
+   "fact": "[2607.10476] Kısıtlar: Yalnız kısa cevaplı olgusal sorularda denendi, token olasılıklarına erişim gerektirdiği için açık kaynak modellerle sınırlı ve etiketli eğitim verisi gerekiyor.",
+   "covered": "partial",
+   "quote": "Requires internal access to decoding probabilities/logits and secondary classifier training."
+  },
+  {
+   "fact_id": 33,
+   "fact": "[2407.04121] Yöntem: RelD, bir LLM cevabının güvenilir olup olmadığını sınıflandıran ayrıştırıcı (discriminator) bir model; omurga olarak ELECTRA kullanıyor (BERT, RoBERTa ve DeBERTa'dan daha iyi çıktı).",
+   "covered": "partial",
+   "quote": "RelD: Supervised discriminator model trained on a bilingual dialogue dataset (RelQA) using composite metrics."
+  },
+  {
+   "fact_id": 34,
+   "fact": "[2407.04121] Veri seti: RelQA: 9 soru-cevap veri setinden (SQuAD, DuReader, HotpotQA, MSMARCO, NewsQA, QuAC, CoQA, TriviaQA-Web, TriviaQA-Wikipedia) oluşan, İngilizce-Çince iki dilli veri seti; 274,426 örnek.",
+   "covered": "partial",
+   "quote": "A bilingual (English/Chinese) question-answering dialogue dataset specifically constructed to train and evaluate hallucination discriminators"
+  },
+  {
+   "fact_id": 35,
+   "fact": "[2407.04121] Veri seti 2: Cevaplar 5 LLM ile üretildi (LLaMA, BLOOM, GPT-J, GPT-3, GPT-3.5); toplam 1,372,130 örneğin 743,910'u güvenilir, 628,220'si güvenilmez etiketli.",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "fact_id": 36,
+   "fact": "[2407.04121] Metrikler: Cevaplar dört tür metrikle etiketlendi (LLM değerlendirmesi, insan, makine ve bileşik metrikler); RelD otomatik değerlendirmede doğruluk (ACC), insan değerlendirmesinde AUC ile ölçüldü.",
+   "covered": "partial",
+   "quote": "using composite metrics."
+  },
+  {
+   "fact_id": 37,
+   "fact": "[2407.04121] Sonuç 1: RelD tüm LLM'lerde otomatik ve insan değerlendirmesinde 0.8'in üzerinde; ortalama skor LLaMA 0.841, GPT-3.5 0.888 (Tablo 6).",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "fact_id": 38,
+   "fact": "[2407.04121] Sonuç 2: Otomatik ve insan değerlendirmeleri güçlü biçimde ilişkili (p<0.01); bu da otomatik etiketlemenin insan etiketlemesinin büyük ölçüde yerini alabileceğini gösteriyor.",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "fact_id": 39,
+   "fact": "[2407.04121] Sonuç 3: Dağılım dışı (OOD) veri setlerinde de çalışıyor: eğitim için 5 veya daha fazla veri seti kullanıldığında hem IID hem OOD'de 0.7'nin üzerinde (Tablo 7).",
+   "covered": "partial",
+   "quote": "Robust detection across diverse LLM backbones for both in-distribution and OOD evaluation settings."
+  },
+  {
+   "fact_id": 40,
+   "fact": "[2407.04121] Sonuç 4: Az veriyle genelleme zayıflıyor: LLaMA için 1'e 8 oranında insan değerlendirmesi OOD skoru 0.487 (Tablo 7).",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "fact_id": 41,
+   "fact": "[2407.04121] Kısıtlar: Yalnız soru-cevap ve diyalog formatında; eğitim için büyük, etiketli bir veri seti gerekiyor ve 2023 dönemi LLM'leriyle denendi.",
+   "covered": "partial",
+   "quote": "Depends on curated supervised training data and metric computation overhead."
+  },
+  {
+   "fact_id": 42,
+   "fact": "[2512.22416] Yöntem: Çok aşamalı KnowHalu doğrulama hattındaki LLM tabanlı yargıç yerine hafif bir sınıflandırma modeli olan HHEM (Hughes Hallucination Evaluation Model) kullanılıyor; sorular alt sorulara bölünüp bilgi getiriliyor.",
+   "covered": "partial",
+   "quote": "Multi-stage LLM verification frameworks (e.g., KnowHalu) suffer from high inference latency and computational overhead. Replacing or augmenting these with lightweight classifiers [2512.22416]"
+  },
+  {
+   "fact_id": 43,
+   "fact": "[2512.22416] Veri seti: HaluEval soru-cevap ve özetleme veri setleri (test seti 10,000'den 1,000 örneğe indirildi); temel model Starling-LM-7B-alpha, özetleme karşılaştırmasında 11 farklı LLM.",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "fact_id": 44,
+   "fact": "[2512.22416] Metrikler: True Positive Rate (TPR), True Negative Rate (TNR), doğruluk ve süre.",
+   "covered": "partial",
+   "quote": "Reduces evaluation time from 8 hours (KnowHalu) to 10 minutes; 82.2% accuracy and 78.9% TPR."
+  },
+  {
+   "fact_id": 45,
+   "fact": "[2512.22416] Sonuç 1: Soru-cevapta HHEM değerlendirme süresini yaklaşık 8 saatten 10 dakikaya indirdi; TPR 67.2%, TNR 86.6%, doğruluk 76.9% (Tablo 1).",
+   "covered": "partial",
+   "quote": "Reduces evaluation time from 8 hours (KnowHalu) to 10 minutes; 82.2% accuracy and 78.9% TPR."
+  },
+  {
+   "fact_id": 46,
+   "fact": "[2512.22416] Sonuç 2: Uydurma kontrolü (non-fabrication checking) eklenmiş HHEM en yüksek TPR (78.9%) ve doğruluğa (82.2%) ulaştı, yalnız 1 saat ek süreyle (Tablo 1).",
+   "covered": "partial",
+   "quote": "Reduces evaluation time from 8 hours (KnowHalu) to 10 minutes; 82.2% accuracy and 78.9% TPR."
+  },
+  {
+   "fact_id": 47,
+   "fact": "[2512.22416] Sonuç 3: Özetlemede HHEM tek başına zayıf: TPR 32.2%, doğruluk 55.8%; en iyi sonuç KnowHalu'nun (doğruluk 66.1%) (Tablo 2).",
+   "covered": "partial",
+   "quote": "Global classification models (such as HHEM) achieve high throughput but frequently miss localized, fine-grained factual fabrications embedded in long-form outputs or summaries"
+  },
+  {
+   "fact_id": 48,
+   "fact": "[2512.22416] Sonuç 4: Özetteki yerel halüsinasyonları yakalamak için özet parçalara bölünüp her parça ayrı doğrulanıyor (segment tabanlı doğrulama); bu TPR'yi artırıyor.",
+   "covered": "yes",
+   "quote": "Global classification models (such as HHEM) achieve high throughput but frequently miss localized, fine-grained factual fabrications embedded in long-form outputs or summaries, requiring segment-level retrieval interventions [2512.22416]."
+  },
+  {
+   "fact_id": 49,
+   "fact": "[2512.22416] Sonuç 5: Özetleme sıralamasında en iyi model gemma-7b-it (doğruluk 0.75, halüsinasyon skoru 0.21), en kötüsü Qwen2.5-1.5B (0.54, 0.40) (Tablo 3).",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "fact_id": 50,
+   "fact": "[2512.22416] Sonuç 6: 7B-9B büyüklüğündeki modeller genelde daha az halüsinasyon üretiyor, ama ilişki doğrusal değil: Qwen2.5-1.5B hem 0.5B hem 3B modelden daha dengesiz.",
+   "covered": "partial",
+   "quote": "larger models (e.g., 7B–9B parameters) generally exhibit fewer hallucinations than smaller models [2512.22416]."
+  },
+  {
+   "fact_id": 51,
+   "fact": "[2512.22416] Kısıtlar: KnowHalu+HHEM birleşimi asıl KnowHalu'yu geçemedi ve sorgu aşaması hâlâ yaklaşık 8 saat sürüyor.",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "fact_id": 52,
+   "fact": "[comparison] 2603.22812 ve 2607.10476 ikisi de çok sayıda cevap örnekleyen yöntemlerin (ör. semantic entropy) yüksek maliyetini azaltmayı hedefliyor ve semantic entropy'yi geçtiklerini bildiriyor.",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "fact_id": 53,
+   "fact": "[comparison] 2606.06959 (OpenHalDet), birden çok cevap üretmenin maliyetli olduğunu ve doğrulukla birlikte maliyetin de raporlanması gerektiğini gösteriyor; bu, 2603.22812 ve 2607.10476'nın çıkış noktasıyla örtüşüyor.",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "fact_id": 54,
+   "fact": "[comparison] 2407.04121 (RelD) ve 2512.22416 (HHEM) ikisi de cevabı ayrı bir sınıflandırıcı modelle değerlendiriyor; RelD ELECTRA'yı kendi veri setinde eğitiyor, HHEM hazır bir değerlendirme modeli kullanıyor.",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "fact_id": 55,
+   "fact": "[comparison] 2607.10476 ve 2603.22812 token olasılıklarına erişim gerektirdiği için gray-box sınıfına giriyor; OpenHalDet'e göre bu sınıf white-box yöntemlerle rekabet edebiliyor.",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "fact_id": 56,
+   "fact": "[comparison] Makaleler farklı veri setleri, modeller ve metrikler kullandığı için (AUROC, doğruluk, TPR/TNR) sayıları doğrudan karşılaştırılamıyor; OpenHalDet tam olarak bu sorunu çözmeyi amaçlıyor.",
+   "covered": "partial",
+   "quote": "Inconsistent decoding hyperparameter choices, varying prompt templates, and non-standard metric definitions across prior studies impede direct comparisons between black-box, gray-box, and white-box methods [2606.06959]."
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+﻿strategy,runs,hallucination_rate,hallucination_rate_strict,citation_accuracy,citation_accuracy_strict,coverage,coverage_strict,latency_s,llm_calls
+basic,3,0.045,0.187,0.946,0.807,0.374,0.168,44.3,1.0
+role,3,0.023,0.101,0.992,0.908,0.42,0.192,55.233,1.0
+cot,3,0.01,0.112,0.99,0.892,0.395,0.178,53.9,1.0
+reflection,3,0.033,0.116,0.967,0.883,0.411,0.193,252.433,7.0
+single_agent_baseline,3,0.05,0.128,0.968,0.866,0.255,0.087,25.633,1.0

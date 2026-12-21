@@ -40,5 +40,12 @@ def retrieve(query: str, paper_id: str | None = None, k: int = 6,
     ]
 
 
+def text_chunks(paper_ids: list[str]) -> list[dict]:
+    """Makalelerin tüm PDF metin parçaları (sayıya göre birebir arama için)."""
+    r = _col.get(where={"$and": [{"paper_id": {"$in": list(paper_ids)}}, {"kind": "text"}]},
+                 include=["documents", "metadatas"])
+    return [{"text": d, **m} for d, m in zip(r["documents"], r["metadatas"])]
+
+
 def format_hits(hits: list[dict]) -> str:
     return "\n\n".join(f"[{h['paper_id']} | s.{h['page']} | {h['kind']}] {h['text']}" for h in hits)

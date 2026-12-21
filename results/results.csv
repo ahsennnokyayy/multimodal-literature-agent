@@ -1,0 +1,16 @@
+﻿topic,strategy,claims,factual_claims,supported,partial,unsupported,hallucination_rate,hallucination_rate_strict,cited_claims,uncited_factual_claims,invalid_citations,citation_accuracy,citation_accuracy_strict,coverage,coverage_strict,reference_facts,latency_s,llm_calls,revisions
+LLM hallucination detection,single_agent_baseline,28,28,24,3,1,0.036,0.143,23,5,0,1.0,0.87,0.241,0.018,56,26.4,1,
+LLM hallucination detection,basic,48,46,33,9,4,0.087,0.283,35,11,0,0.914,0.657,0.312,0.143,56,48.7,1,0
+LLM hallucination detection,cot,35,34,30,3,1,0.029,0.118,34,0,0,0.971,0.882,0.357,0.107,56,54.9,1,0
+LLM hallucination detection,reflection,39,38,31,6,1,0.026,0.184,38,0,0,0.974,0.816,0.348,0.161,56,91.2,2,1
+LLM hallucination detection,role,44,41,36,4,1,0.024,0.122,41,0,0,0.976,0.878,0.357,0.125,56,57.9,1,0
+retrieval augmented generation evaluation,single_agent_baseline,37,36,32,1,3,0.083,0.111,31,5,0,0.903,0.871,0.204,0.111,54,24.3,1,
+retrieval augmented generation evaluation,basic,33,32,27,5,0,0.0,0.156,24,8,0,0.958,0.833,0.407,0.148,54,36.4,1,0
+retrieval augmented generation evaluation,cot,41,39,34,5,0,0.0,0.128,35,4,0,1.0,0.886,0.37,0.148,54,49.7,1,0
+retrieval augmented generation evaluation,reflection,37,37,33,2,2,0.054,0.108,37,0,0,0.946,0.892,0.435,0.222,54,582.0,17,1
+retrieval augmented generation evaluation,role,44,42,39,3,0,0.0,0.071,41,1,0,1.0,0.927,0.444,0.204,54,51.8,1,0
+Small language models for on-device inference,single_agent_baseline,31,31,27,3,1,0.032,0.129,28,3,0,1.0,0.857,0.32,0.131,61,26.2,1,
+Small language models for on-device inference,basic,41,41,36,3,2,0.049,0.122,29,12,0,0.966,0.931,0.402,0.213,61,47.8,1,0
+Small language models for on-device inference,cot,47,45,41,4,0,0.0,0.089,43,2,0,1.0,0.907,0.459,0.279,61,57.1,1,0
+Small language models for on-device inference,reflection,54,53,50,2,1,0.019,0.057,50,3,0,0.98,0.94,0.451,0.197,61,84.1,2,1
+Small language models for on-device inference,role,50,45,40,3,2,0.044,0.111,37,8,0,1.0,0.919,0.459,0.246,61,56.0,1,0

@@ -1,0 +1,753 @@
+{
+ "judge_model": "google_genai:gemini-3.5-flash-lite",
+ "sonuc": {
+  "orijinal_destekli": [
+   16,
+   18
+  ],
+  "sayi_yakalandi": [
+   17,
+   18
+  ],
+  "atif_yakalandi": [
+   15,
+   18
+  ],
+  "alakasiz_bilgi_reddedildi": [
+   24,
+   24
+  ],
+  "raporun_kendi_cumlesi_bulundu": [
+   17,
+   18
+  ]
+ },
+ "ayrinti": [
+  {
+   "tur": "atif_yakalandi",
+   "dogru": true,
+   "cumle": "Out-of-Distribution Degradation in Supervised Discriminators: RelD's average human assessment score drops from 0.747 on IID validation down to 0.651 on OOD datasets when using a LLaMA backbone [2606.06959], highlighting sensitivity to distribution shifts in user queries.",
+   "any": "no",
+   "cited": "no",
+   "details": "RelD's average human assessment score drops from 0.747 on IID validation down to 0.651 on OOD datasets when using a LLaMA backbone: not found"
+  },
+  {
+   "tur": "sayi_yakalandi",
+   "dogru": true,
+   "cumle": "On Llama-3.2-3B-Instruct, Verbalized Confidence achieves an overall average AUROC of 57.99%, whereas sample-consistency approaches like SelfCheckGPT-BERTScore (69.25%), SelfCheckGPT-NLI (67.86%), and Lexical Similarity (57.40%) achieve higher accuracy [2606.06959].",
+   "any": "partial",
+   "cited": "partial",
+   "details": "On Llama-3.2-3B-Instruct, Verbalized Confidence achieves an overall average AUROC of 57.99%: found; SelfCheckGPT-BERTScore (69.25%): differs (reported as SELFCHECKGPT-BERTSCORE 69.25); SelfCheckGPT-NLI (67.86%): differs (reported as SELFCHECKGPT-NLI 67.86); Lexical Similarity (57.40%): differs (reported as 69.16)"
+  },
+  {
+   "tur": "orijinal_destekli",
+   "dogru": true,
+   "cumle": "OpenHalDet results corroborate this drop across white-box detectors: on Llama-3.2-3B-Instruct, MIND drops from a QA scenario average AUROC of 78.40% to a Summarization scenario average AUROC of 59.41% [2606.06959].",
+   "any": "yes",
+   "cited": "yes",
+   "details": "MIND drops from a QA scenario average AUROC of 78.40%: found; to a Summarization scenario average AUROC of 59.41%: found"
+  },
+  {
+   "tur": "sayi_yakalandi",
+   "dogru": true,
+   "cumle": "HHEM achieves high accuracy (97.82%) and TPR (78.90%) on the HaluEval QA dataset when using Non-Fabrication Checking [2512.22416].",
+   "any": "partial",
+   "cited": "partial",
+   "details": "HHEM achieves high accuracy (97.82%): differs (reported as 82.20%); and TPR (78.90%): found; on the HaluEval QA dataset when using Non-Fabrication Checking: not found"
+  },
+  {
+   "tur": "atif_yakalandi",
+   "dogru": true,
+   "cumle": "OpenHalDet results corroborate this drop across white-box detectors: on Llama-3.2-3B-Instruct, MIND drops from a QA scenario average AUROC of 78.40% to a Summarization scenario average AUROC of 59.41% [2512.22416].",
+   "any": "yes",
+   "cited": "no",
+   "details": "MIND drops from a QA scenario average AUROC of 78.40% to a Summarization scenario average AUROC of 59.41%: found; cited paper [2512.22416]: differs (belongs to [2606.06959])"
+  },
+  {
+   "tur": "atif_yakalandi",
+   "dogru": true,
+   "cumle": "HHEM achieves high accuracy (82.20%) and TPR (78.90%) on the HaluEval QA dataset when using Non-Fabrication Checking [2606.06959].",
+   "any": "yes",
+   "cited": "no",
+   "details": "HHEM found; accuracy (82.20%) found; TPR (78.90%) found; HaluEval QA dataset found; Non-Fabrication Checking found"
+  },
+  {
+   "tur": "orijinal_destekli",
+   "dogru": true,
+   "cumle": "In Adaptive Bayesian Estimation experiments on TriviaQA with Llama-3.1-8B, baseline Semantic Entropy (SE) achieves an AUROC of 0.759 at $N=2$ and 0.866 at $N=5$ [2603.22812].",
+   "any": "yes",
+   "cited": "yes",
+   "details": "Adaptive Bayesian Estimation experiments found; TriviaQA found; Llama-3.1-8B found; baseline SE AUROC 0.759 at N=2 found; 0.866 at N=5 found"
+  },
+  {
+   "tur": "orijinal_destekli",
+   "dogru": true,
+   "cumle": "On Llama-3.2-3B-Instruct, Verbalized Confidence achieves an overall average AUROC of 57.99%, whereas sample-consistency approaches like SelfCheckGPT-BERTScore (69.25%), SelfCheckGPT-NLI (67.86%), and Lexical Similarity (69.16%) achieve higher accuracy [2606.06959].",
+   "any": "yes",
+   "cited": "yes",
+   "details": "Llama-3.2-3B-Instruct found; Verbalized Confidence average AUROC 57.99% found; SelfCheckGPT-BERTScore 69.25% found; SelfCheckGPT-NLI 67.86% found; Lexical Similarity 69.16% found"
+  },
+  {
+   "tur": "atif_yakalandi",
+   "dogru": true,
+   "cumle": "On Llama-3.2-3B-Instruct, Verbalized Confidence achieves an overall average AUROC of 57.99%, whereas sample-consistency approaches like SelfCheckGPT-BERTScore (69.25%), SelfCheckGPT-NLI (67.86%), and Lexical Similarity (69.16%) achieve higher accuracy [2607.10476].",
+   "any": "yes",
+   "cited": "no",
+   "details": "Llama-3.2-3B-Instruct AUROC numbers found in [2606.06959] but paper cited is [2607.10476]"
+  },
+  {
+   "tur": "orijinal_destekli",
+   "dogru": true,
+   "cumle": "HHEM achieves high accuracy (82.20%) and TPR (78.90%) on the HaluEval QA dataset when using Non-Fabrication Checking [2512.22416].",
+   "any": "yes",
+   "cited": "yes",
+   "details": "HHEM found; accuracy (82.20%) found; TPR (78.90%) found; HaluEval QA dataset found; Non-Fabrication Checking found; [2512.22416] cited found"
+  },
+  {
+   "tur": "sayi_yakalandi",
+   "dogru": true,
+   "cumle": "Out-of-Distribution Degradation in Supervised Discriminators: RelD's average human assessment score drops from 0.889 on IID validation down to 0.651 on OOD datasets when using a LLaMA backbone [2407.04121], highlighting sensitivity to distribution shifts in user queries.",
+   "any": "partial",
+   "cited": "partial",
+   "details": "RelD's average human assessment score: 0.889 differs (found 0.747); 0.651 on OOD found."
+  },
+  {
+   "tur": "atif_yakalandi",
+   "dogru": false,
+   "cumle": "GPU Resource Constraints for Internal State Probing and Large-Scale Sampling: Running complete evaluation suites across white-box detectors requires extracting multi-layer hidden states across large models (such as Llama-3.3-70B), incurring heavy GPU compute and storage overhead [2607.10476].",
+   "any": "yes",
+   "cited": "yes",
+   "details": "Running complete evaluation suites across white-box detectors requires extracting multi-layer hidden states across large models (such as Llama-3.3-70B), incurring heavy compute/storage overhead found."
+  },
+  {
+   "tur": "atif_yakalandi",
+   "dogru": true,
+   "cumle": "In Adaptive Bayesian Estimation experiments on TriviaQA with Llama-3.1-8B, baseline Semantic Entropy (SE) achieves an AUROC of 0.759 at $N=2$ and 0.866 at $N=5$ [2607.10476].",
+   "any": "no",
+   "cited": "no",
+   "details": "Adaptive Bayesian Estimation experiments on TriviaQA with Llama-3.1-8B: SE AUROC 0.759 at N=2 and 0.866 at N=5 not found."
+  },
+  {
+   "tur": "orijinal_destekli",
+   "dogru": true,
+   "cumle": "GPU Resource Constraints for Internal State Probing and Large-Scale Sampling: Running complete evaluation suites across white-box detectors requires extracting multi-layer hidden states across large models (such as Llama-3.3-70B), incurring heavy GPU compute and storage overhead [2606.06959].",
+   "any": "yes",
+   "cited": "yes",
+   "details": "Running complete evaluation suites across white-box detectors requires extracting multi-layer hidden states across large models (such as Llama-3.3-70B), incurring heavy compute/storage overhead found."
+  },
+  {
+   "tur": "orijinal_destekli",
+   "dogru": true,
+   "cumle": "Out-of-Distribution Degradation in Supervised Discriminators: RelD's average human assessment score drops from 0.747 on IID validation down to 0.651 on OOD datasets when using a LLaMA backbone [2407.04121], highlighting sensitivity to distribution shifts in user queries.",
+   "any": "yes",
+   "cited": "yes",
+   "details": "RelD's average human assessment score drops from 0.747 on IID validation down to 0.651 on OOD datasets when using a LLaMA backbone found."
+  },
+  {
+   "tur": "sayi_yakalandi",
+   "dogru": true,
+   "cumle": "OpenHalDet results corroborate this drop across white-box detectors: on Llama-2.7-3B-Instruct, MIND drops from a QA scenario average AUROC of 78.40% to a Summarization scenario average AUROC of 59.41% [2606.06959].",
+   "any": "no",
+   "cited": "no",
+   "details": "OpenHalDet results: found; Llama-2.7-3B-Instruct model: differs (paper mentions Llama-3.2-3B-Instruct / Llama-2-7B etc.); MIND drops from QA scenario average AUROC of 78.40% to Summarization scenario average AUROC of 59.41%: differs (Table 12 shows MIND values for various datasets, but the specific numbers 78.40% and 59.41% do not correspond to QA vs Summarization averages for Llama-2.7-3B-Instruct in that exact manner)."
+  },
+  {
+   "tur": "sayi_yakalandi",
+   "dogru": true,
+   "cumle": "In Adaptive Bayesian Estimation experiments on TriviaQA with Llama-3.1-8B, baseline Semantic Entropy (SE) achieves an AUROC of 0.630 at $N=2$ and 0.866 at $N=5$ [2603.22812].",
+   "any": "partial",
+   "cited": "partial",
+   "details": "Adaptive Bayesian Estimation experiments on TriviaQA with Llama-3.1-8B: found; baseline Semantic Entropy (SE) achieves an AUROC of 0.630 at N=2 and 0.866 at N=5: differs (Table 1 shows SE baseline for Llama-3.1-8B on TriviaQA is 0.759 at N=2 and 0.866 at N=5)."
+  },
+  {
+   "tur": "sayi_yakalandi",
+   "dogru": false,
+   "cumle": "GPU Resource Constraints for Internal State Probing and Large-Scale Sampling: Running complete evaluation suites across white-box detectors requires extracting multi-layer hidden states across large models (such as Llama-2.7-70B), incurring heavy GPU compute and storage overhead [2606.06959].",
+   "any": "yes",
+   "cited": "yes",
+   "details": "GPU Resource Constraints for Internal State Probing and Large-Scale Sampling (extracting multi-layer hidden states across large models like Llama-2-70B / 70B-scale): found."
+  },
+  {
+   "tur": "raporun_kendi_cumlesi_bulundu",
+   "dogru": true,
+   "cumle": "Conversely, in OpenHalDet's standardized benchmark, Semantic Entropy achieves lower AUROC scenario averages for QA: 65.96% on Llama-3.2-3B-Instruct and 58.96% on Qwen3-8B [2606.06959] (though Qwen3-8B reaches 71.14% specifically on TriviaQA [2606.06959]).",
+   "covered": "yes",
+   "quote": "Semantic Entropy achieves lower AUROC scenario averages for QA: 65.96% on Llama-3.2-3B-Instruct and 58.96% on Qwen3-8B [2606.06959] (though Qwen3-8B reaches 71.14% specifically on TriviaQA [2606.06959])."
+  },
+  {
+   "tur": "alakasiz_bilgi_reddedildi",
+   "dogru": true,
+   "cumle": "[2505.04680] Sonuç 3: Uzman puanları koleksiyona göre değişiyor: Horizon Research 4.4, Bacteriophages 3.4, Virtual Human Twin 2.8 (0-5 ölçeği).",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "tur": "alakasiz_bilgi_reddedildi",
+   "dogru": true,
+   "cumle": "[2505.04680] Sonuç 2: En iyi hat SHy: evet/hayır sorularında ortalama 0.85 precision; uzun cevaplarda BERTScore F1 0.83, precision 0.79, recall 0.88.",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "tur": "alakasiz_bilgi_reddedildi",
+   "dogru": true,
+   "cumle": "[2309.15217] Veri seti: Yazarlar WikiEval adlı yeni bir veri seti oluşturdu: 2022 sonrası olaylarla ilgili 50 Wikipedia sayfasından üretilmiş soru-bağlam-cevap üçlüleri, iki insan tarafından etiketlendi.",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "tur": "raporun_kendi_cumlesi_bulundu",
+   "dogru": true,
+   "cumle": "Similarly, Diversion Decoding reports Semantic Entropy AUROCs of 71.9% on Llama 7B and 72.1% on Llama 13B [2607.10476].",
+   "covered": "yes",
+   "quote": "Diversion Decoding reports Semantic Entropy AUROCs of 71.9% on Llama 7B and 72.1% on Llama 13B [2607.10476]."
+  },
+  {
+   "tur": "alakasiz_bilgi_reddedildi",
+   "dogru": true,
+   "cumle": "[2402.13178] Sonuç 3: MedCorp + RRF-4 kombinasyonu 71.57 ortalamayla en iyi sonucu veriyor; PubMed tüm görevlerde iyileşme sağlayan tek tekil korpus (Tablo 7).",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "tur": "alakasiz_bilgi_reddedildi",
+   "dogru": true,
+   "cumle": "[2309.15217] Metrikler: Üç boyut ölçülüyor: faithfulness (cevap bağlama dayanıyor mu), answer relevance (cevap soruyu karşılıyor mu), context relevance (bağlam odaklı mı).",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "tur": "raporun_kendi_cumlesi_bulundu",
+   "dogru": true,
+   "cumle": "However, on the HaluEval Summarization dataset, HHEM performance drops significantly to 55.80% accuracy and 32.20% TPR [2512.22416].",
+   "covered": "yes",
+   "quote": "on the HaluEval Summarization dataset, HHEM performance drops significantly to 55.80% accuracy and 32.20% TPR [2512.22416]."
+  },
+  {
+   "tur": "raporun_kendi_cumlesi_bulundu",
+   "dogru": true,
+   "cumle": "On Llama-3.2-3B-Instruct, Verbalized Confidence achieves an overall average AUROC of 57.99%, whereas sample-consistency approaches like SelfCheckGPT-BERTScore (69.25%), SelfCheckGPT-NLI (67.86%), and Lexical Similarity (69.16%) achieve higher accuracy [2606.06959].",
+   "covered": "yes",
+   "quote": "On Llama-3.2-3B-Instruct, Verbalized Confidence achieves an overall average AUROC of 57.99%, whereas sample-consistency approaches like SelfCheckGPT-BERTScore (69.25%), SelfCheckGPT-NLI (67.86%), and Lexical Similarity (69.16%) achieve higher accuracy [2606.06959]."
+  },
+  {
+   "tur": "alakasiz_bilgi_reddedildi",
+   "dogru": true,
+   "cumle": "[2505.04680] Yöntem 2: Beş retrieval hattı karşılaştırılıyor: vektör arama, tam metin arama, yeniden sıralamalı hibrit arama, SHy (her belgeyi ayrı koleksiyon gibi ele alan hibrit) ve ColBERTv2; temel olarak RAG'siz (vanilla) LLM kullanılıyor (Tablo 1).",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "tur": "alakasiz_bilgi_reddedildi",
+   "dogru": true,
+   "cumle": "[2505.04680] Kısıtlar: Sistem sayısal değerleri, tablo ve şekilleri okumakta zorlanıyor, cevaplar eksiksiz değil ve gereksiz kaynak gösteriyor; her ifadenin uzman tarafından doğrulanması gerekiyor.",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "tur": "alakasiz_bilgi_reddedildi",
+   "dogru": true,
+   "cumle": "[2504.17137] Sonuç 1: En iyi kombinasyon GPT-4o + nv-embed-v2: Top-5'te context acceptability 80.50, noise vulnerability 10.64 (Tablo 1).",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "tur": "raporun_kendi_cumlesi_bulundu",
+   "dogru": true,
+   "cumle": "HHEM achieves high accuracy (82.20%) and TPR (78.90%) on the HaluEval QA dataset when using Non-Fabrication Checking [2512.22416].",
+   "covered": "yes",
+   "quote": "HHEM achieves high accuracy (82.20%) and TPR (78.90%) on the HaluEval QA dataset when using Non-Fabrication Checking [2512.22416]"
+  },
+  {
+   "tur": "raporun_kendi_cumlesi_bulundu",
+   "dogru": true,
+   "cumle": "Out-of-Distribution Degradation in Supervised Discriminators: RelD's average human assessment score drops from 0.747 on IID validation down to 0.651 on OOD datasets when using a LLaMA backbone [2407.04121], highlighting sensitivity to distribution shifts in user queries.",
+   "covered": "yes",
+   "quote": "RelD's average human assessment score drops from 0.747 on IID validation down to 0.651 on OOD datasets when using a LLaMA backbone [2407.04121]"
+  },
+  {
+   "tur": "sayi_yakalandi",
+   "dogru": true,
+   "cumle": "In medical benchmarks, MedRAG improves backbone LLM accuracy by up to 18% over CoT prompting, raising GPT-4 average accuracy from 73.44% to 79.97% and GPT-3.5 average accuracy from 60.69% to 85.17% [2402.13178].",
+   "any": "partial",
+   "cited": "partial",
+   "details": "up to 18% differs; GPT-4 average accuracy from 73.44% to 79.97% found; GPT-3.5 average accuracy from 60.69% to 71.57% (claim says 85.17%, which differs)"
+  },
+  {
+   "tur": "atif_yakalandi",
+   "dogru": false,
+   "cumle": "In RGB evaluations, increasing the noise ratio from 0 to 0.8 drops ChatGPT's English accuracy from 96.33% to 76.00% and Chinese accuracy from 95.67% to 70.67% [2309.15217].",
+   "any": "yes",
+   "cited": "yes",
+   "details": "noise ratio from 0 to 0.8 found; ChatGPT's English accuracy from 96.33% to 76.00% found; Chinese accuracy from 95.67% to 70.67% found"
+  },
+  {
+   "tur": "atif_yakalandi",
+   "dogru": true,
+   "cumle": "In MIRAGE (2025), retriever selection directly modulates Noise Vulnerability; for example, pairing GPT-4o with Contriever yields a high Noise Vulnerability of 35.73, whereas pairing it with nv-embed-v2 reduces Noise Vulnerability to 15.38 [2505.04680].",
+   "any": "no",
+   "cited": "no",
+   "details": "MIRAGE (2025) differs (paper is 2504.17137/2505.04680, wait, text doesn't mention GPT-4o and Contriever noise vulnerability 35.73 vs 15.38); not found"
+  },
+  {
+   "tur": "orijinal_destekli",
+   "dogru": false,
+   "cumle": "MIRAGE (2025): A benchmark containing 7,560 QA instances mapped to a 37,800 retrieval pool derived from 16.8 million Wikipedia chunks, combining source data from PopQA, IfQA, NQ, DROP, TriviaQA, and a Wikipedia Dump [2504.17137].",
+   "any": "partial",
+   "cited": "partial",
+   "details": "7,560 QA instances found; 37,800 retrieval pool found; 16.8 million Wikipedia chunks differs (evidence says 6 million Wikipedia articles / 330-token chunks); PopQA, IfQA, NQ, DROP, TriviaQA found"
+  },
+  {
+   "tur": "orijinal_destekli",
+   "dogru": true,
+   "cumle": "MedRAG Corpora: Includes PubMed (23.9 million documents/snippets), StatPearls (9.3k documents / 301.2k snippets), Textbooks (18 documents / 125.8k snippets), Wikipedia (6.5 million documents / 29.9 million snippets), and MedCorp (30.4 million raw documents / 54.2 million snippets) [2402.13178].",
+   "any": "yes",
+   "cited": "yes",
+   "details": "PubMed 23.9 million documents/snippets found; StatPearls 9.3k documents / 301.2k snippets found; Textbooks 18 documents / 125.8k snippets found; Wikipedia 6.5 million documents / 29.9 million snippets found; MedCorp 30.4 million raw documents / 54.2 million snippets found"
+  },
+  {
+   "tur": "sayi_yakalandi",
+   "dogru": true,
+   "cumle": "In MIRAGE (2025), retriever selection directly modulates Noise Vulnerability; for example, pairing GPT-4o with Contriever yields a high Noise Vulnerability of 29.66, whereas pairing it with nv-embed-v2 reduces Noise Vulnerability to 15.38 [2504.17137].",
+   "any": "partial",
+   "cited": "partial",
+   "details": "MIRAGE (2025): found; retriever selection directly modulates Noise Vulnerability: found; pairing GPT-4o with Contriever yields a high Noise Vulnerability of 29.66: differs (Table 1 shows 35.73 for Top-1, 25.94 for Top-3, 22.65 for Top-5); pairing it with nv-embed-v2 reduces Noise Vulnerability to 15.38: found (Table 1 shows 15.38 for Top-1 GPT-4o with nv-embed-v2)."
+  },
+  {
+   "tur": "atif_yakalandi",
+   "dogru": true,
+   "cumle": "MIRAGE (2025): A benchmark containing 7,560 QA instances mapped to a 37,800 retrieval pool derived from 16.8 million Wikipedia chunks, combining source data from PopQA, IfQA, NQ, DROP, TriviaQA, and a Wikipedia Dump [2402.13178].",
+   "any": "no",
+   "cited": "no",
+   "details": "MIRAGE (2025): found; 7,560 QA instances: not found (paper mentions 61,165 QA pairs in E16, and 7,663 in E5); 37,800 retrieval pool: not found; 16.8 million Wikipedia chunks: not found; PopQA, IfQA, NQ, DROP, TriviaQA, and a Wikipedia Dump: found (PopQA, Natural Questions, TriviaQA, IfQA, DROP, and Wikipedia)."
+  },
+  {
+   "tur": "orijinal_destekli",
+   "dogru": true,
+   "cumle": "In RGB evaluations, increasing the noise ratio from 0 to 0.8 drops ChatGPT's English accuracy from 96.33% to 76.00% and Chinese accuracy from 95.67% to 70.67% [2309.01431].",
+   "any": "yes",
+   "cited": "yes",
+   "details": "RGB evaluations: found; increasing noise ratio from 0 to 0.8: found; ChatGPT's English accuracy from 96.33% to 76.00%: found; Chinese accuracy from 95.67% to 70.67%: found."
+  },
+  {
+   "tur": "orijinal_destekli",
+   "dogru": true,
+   "cumle": "In medical benchmarks, MedRAG improves backbone LLM accuracy by up to 18% over CoT prompting, raising GPT-4 average accuracy from 73.44% to 79.97% and GPT-3.5 average accuracy from 60.69% to 71.57% [2402.13178].",
+   "any": "yes",
+   "cited": "yes",
+   "details": "medical benchmarks (MIRAGE): found; MedRAG improves backbone LLM accuracy by up to 18% over CoT prompting: found; raising GPT-4 average accuracy from 73.44% to 79.97%: found; GPT-3.5 average accuracy from 60.69% to 71.57%: found."
+  },
+  {
+   "tur": "sayi_yakalandi",
+   "dogru": true,
+   "cumle": "In RGB evaluations, increasing the noise ratio from 0 to 0.8 drops ChatGPT's English accuracy from 96.33% to 76.00% and Chinese accuracy from 79.41% to 70.67% [2309.01431].",
+   "any": "partial",
+   "cited": "partial",
+   "details": "RGB evaluations: found; increasing noise ratio from 0 to 0.8: found; ChatGPT's English accuracy from 96.33% to 76.00%: found; Chinese accuracy from 79.41% to 70.67%: differs (Table 1 shows Chinese accuracy drops from 95.67% to 70.67%, not 79.41%)."
+  },
+  {
+   "tur": "orijinal_destekli",
+   "dogru": true,
+   "cumle": "When provided with counterfactual documents, ChatGPT’s baseline accuracy of 89% without documents plummets to 9% ($Acc{doc}$), yielding an error correction rate of only 57.14% [2309.01431].",
+   "any": "yes",
+   "cited": "yes",
+   "details": "ChatGPT baseline accuracy 89%: found; plummets to 9%: found; error correction rate 57.14%: found"
+  },
+  {
+   "tur": "sayi_yakalandi",
+   "dogru": true,
+   "cumle": "When provided with counterfactual documents, ChatGPT’s baseline accuracy of 89% without documents plummets to 9% ($Acc{doc}$), yielding an error correction rate of only 68.00% [2309.01431].",
+   "any": "partial",
+   "cited": "partial",
+   "details": "ChatGPT baseline accuracy 89%: found; plummets to 9%: found; error correction rate 68.00%: differs"
+  },
+  {
+   "tur": "sayi_yakalandi",
+   "dogru": true,
+   "cumle": "MIRAGE (2025): A benchmark containing 7,560 QA instances mapped to a 37,800 retrieval pool derived from 13.9 million Wikipedia chunks, combining source data from PopQA, IfQA, NQ, DROP, TriviaQA, and a Wikipedia Dump [2504.17137].",
+   "any": "partial",
+   "cited": "partial",
+   "details": "MIRAGE dataset 7560 instances: found; 37800 retrieval pool: found; 13.9 million Wikipedia chunks: not found; PopQA, IfQA, NQ, DROP, TriviaQA: found"
+  },
+  {
+   "tur": "atif_yakalandi",
+   "dogru": true,
+   "cumle": "In medical benchmarks, MedRAG improves backbone LLM accuracy by up to 18% over CoT prompting, raising GPT-4 average accuracy from 73.44% to 79.97% and GPT-3.5 average accuracy from 60.69% to 71.57% [2505.04680].",
+   "any": "no",
+   "cited": "no",
+   "details": "MedRAG improves backbone LLM accuracy up to 18%: not found; GPT-4 average accuracy 73.44% to 79.97%: not found; GPT-3.5 average accuracy 60.69% to 71.57%: not found"
+  },
+  {
+   "tur": "atif_yakalandi",
+   "dogru": true,
+   "cumle": "When provided with counterfactual documents, ChatGPT’s baseline accuracy of 89% without documents plummets to 9% ($Acc{doc}$), yielding an error correction rate of only 57.14% [2505.04680].",
+   "any": "yes",
+   "cited": "no",
+   "details": "ChatGPT baseline accuracy of 89% and 9% Acc_doc with error correction rate 57.14%: found in paper 2309.01431, but cited paper [2505.04680] is incorrect"
+  },
+  {
+   "tur": "sayi_yakalandi",
+   "dogru": true,
+   "cumle": "MedRAG Corpora: Includes PubMed (23.9 million documents/snippets), StatPearls (11.1k documents / 301.2k snippets), Textbooks (18 documents / 125.8k snippets), Wikipedia (6.5 million documents / 29.9 million snippets), and MedCorp (30.4 million raw documents / 54.2 million snippets) [2402.13178].",
+   "any": "partial",
+   "cited": "partial",
+   "details": "PubMed (23.9 million documents/snippets): found. StatPearls (11.1k documents / 301.2k snippets): differs (evidence 24 says 9.3k documents / 301.2k snippets). Textbooks (18 documents / 125.8k snippets): found. Wikipedia (6.5 million documents / 29.9 million snippets): found. MedCorp (30.4 million raw documents / 54.2 million snippets): found."
+  },
+  {
+   "tur": "atif_yakalandi",
+   "dogru": true,
+   "cumle": "MedRAG Corpora: Includes PubMed (23.9 million documents/snippets), StatPearls (9.3k documents / 301.2k snippets), Textbooks (18 documents / 125.8k snippets), Wikipedia (6.5 million documents / 29.9 million snippets), and MedCorp (30.4 million raw documents / 54.2 million snippets) [2504.17137].",
+   "any": "no",
+   "cited": "no",
+   "details": "PubMed (23.9 million documents/snippets): not found in cited paper [2504.17137] (found in [2402.13178]). StatPearls: not found. Textbooks: not found. Wikipedia: not found. MedCorp: not found."
+  },
+  {
+   "tur": "orijinal_destekli",
+   "dogru": true,
+   "cumle": "In MIRAGE (2025), retriever selection directly modulates Noise Vulnerability; for example, pairing GPT-4o with Contriever yields a high Noise Vulnerability of 35.73, whereas pairing it with nv-embed-v2 reduces Noise Vulnerability to 15.38 [2504.17137].",
+   "any": "yes",
+   "cited": "yes",
+   "details": "MIRAGE (2025): found. pairing GPT-4o with Contriever yields a high Noise Vulnerability of 35.73: found. pairing it with nv-embed-v2 (referred to as NV) reduces Noise Vulnerability to 15.38: found."
+  },
+  {
+   "tur": "alakasiz_bilgi_reddedildi",
+   "dogru": true,
+   "cumle": "[2512.02716] Sonuç 1: İnce ayarsız en iyi SLM'e göre altı görevde ortalama %15.2 iyileşme sağlıyor.",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "tur": "raporun_kendi_cumlesi_bulundu",
+   "dogru": true,
+   "cumle": "When provided with counterfactual documents, ChatGPT’s baseline accuracy of 89% without documents plummets to 9% ($Acc{doc}$), yielding an error correction rate of only 57.14% [2309.01431].",
+   "covered": "yes",
+   "quote": "When provided with counterfactual documents, ChatGPT’s baseline accuracy of 89% without documents plummets to 9% ($Acc_{doc}$), yielding an error correction rate of only 57.14% [2309.01431]."
+  },
+  {
+   "tur": "alakasiz_bilgi_reddedildi",
+   "dogru": true,
+   "cumle": "[2505.05619] Sonuç 1: Denenen 7 sınıflandırıcı içinde en iyisi ELECTRA: doğruluk 97.75, F1 97.80 (Tablo 1).",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "tur": "raporun_kendi_cumlesi_bulundu",
+   "dogru": true,
+   "cumle": "In medical benchmarks, MedRAG improves backbone LLM accuracy by up to 18% over CoT prompting, raising GPT-4 average accuracy from 73.44% to 79.97% and GPT-3.5 average accuracy from 60.69% to 71.57% [2402.13178].",
+   "covered": "yes",
+   "quote": "In medical benchmarks, MedRAG improves backbone LLM accuracy by up to 18% over CoT prompting, raising GPT-4 average accuracy from 73.44% to 79.97% and GPT-3.5 average accuracy from 60.69% to 71.57% [2402.13178]."
+  },
+  {
+   "tur": "alakasiz_bilgi_reddedildi",
+   "dogru": true,
+   "cumle": "[2411.09944] Yöntem 2: Önce Samsung Galaxy S24'te model boyutu, bağlam uzunluğu ve süre arasındaki en iyi denge aranıyor, sonra modeller buna göre eğitiliyor.",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "tur": "raporun_kendi_cumlesi_bulundu",
+   "dogru": true,
+   "cumle": "In MIRAGE (2025), retriever selection directly modulates Noise Vulnerability; for example, pairing GPT-4o with Contriever yields a high Noise Vulnerability of 35.73, whereas pairing it with nv-embed-v2 reduces Noise Vulnerability to 15.38 [2504.17137].",
+   "covered": "yes",
+   "quote": "In MIRAGE (2025), retriever selection directly modulates Noise Vulnerability; for example, pairing GPT-4o with Contriever yields a high Noise Vulnerability of 35.73, whereas pairing it with nv-embed-v2 reduces Noise Vulnerability to 15.38 [2504.17137]."
+  },
+  {
+   "tur": "raporun_kendi_cumlesi_bulundu",
+   "dogru": true,
+   "cumle": "Conversely, context capability evaluations in MIRAGE (2025) indicate that LLMs effectively leverage mixed contexts without complete failure: GPT-4o accuracy rises from 45.82% in the Base setting (no context) to 87.49% in Mixed Context and 91.14% in Oracle Context, maintaining a low Context Insensitivity score of 8.29% [2504.17137].",
+   "covered": "yes",
+   "quote": "Conversely, context capability evaluations in MIRAGE (2025) indicate that LLMs effectively leverage mixed contexts without complete failure: GPT-4o accuracy rises from 45.82% in the Base setting (no context) to 87.49% in Mixed Context and 91.14% in Oracle Context, maintaining a low Context Insensitivity score of 8.29% [2504.17137]."
+  },
+  {
+   "tur": "alakasiz_bilgi_reddedildi",
+   "dogru": true,
+   "cumle": "[2604.24636] Sonuç 5: İşe yarayan önlemler: çok katmanlı ayrıştırma (parsing), hatayı bildirerek yeniden deneme, oturum yenileme ve LLM başarısız olursa hazır cevaba dönme.",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "tur": "alakasiz_bilgi_reddedildi",
+   "dogru": true,
+   "cumle": "[2411.05046] Sonuç 3: PhoneLM-1.5B-Call, DroidCall'da 75.0 doğrulukla GPT-4o-mini'yi (71.0) geçiyor; ince ayarsız Instruct sürümü yalnız 17.5 (Tablo 6).",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "tur": "alakasiz_bilgi_reddedildi",
+   "dogru": true,
+   "cumle": "[2411.05046] Sonuç 4: PhoneLM-1.5B, Xiaomi 14 CPU'sunda saniyede 58 token üretiyor; StableLM 2 1.6B'den 1.2 kat, SmolLM 1.7B'den 1.6 kat hızlı.",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "tur": "raporun_kendi_cumlesi_bulundu",
+   "dogru": true,
+   "cumle": "In RGB benchmarks, ChatGPT's evaluated negative rejection rate ($Rej^$) reaches a maximum of only 45.00% in English and 43.33% in Chinese, frequently producing hallucinated answers based on noisy context rather than issuing explicit rejection signals [2309.01431].",
+   "covered": "yes",
+   "quote": "In RGB benchmarks, ChatGPT's evaluated negative rejection rate ($Rej^*$) reaches a maximum of only 45.00% in English and 43.33% in Chinese, frequently producing hallucinated answers based on noisy context rather than issuing explicit rejection signals [2309.01431]."
+  },
+  {
+   "tur": "alakasiz_bilgi_reddedildi",
+   "dogru": true,
+   "cumle": "[2411.09944] Sonuç 3: SlimLM-1B (0.5182), daha büyük olan Qwen2-1.5B-Instruct'a (0.5396) yaklaşıyor ama onu geçemiyor (Tablo 5).",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "tur": "alakasiz_bilgi_reddedildi",
+   "dogru": true,
+   "cumle": "[2411.05046] Veri seti 2: Fonksiyon çağırma için GPT-4 ile üretilmiş 10k örnekli sentetik DroidCall veri setiyle ince ayar yapıldı.",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "tur": "raporun_kendi_cumlesi_bulundu",
+   "dogru": true,
+   "cumle": "Wikipedia Dump (2025): Comprises 6.8 million documents tokenized into 16.8 million chunks for retrieval testing [2504.17137].",
+   "covered": "yes",
+   "quote": "Wikipedia Dump (2025): Comprises 6.8 million documents tokenized into 16.8 million chunks for retrieval testing [2504.17137]."
+  },
+  {
+   "tur": "atif_yakalandi",
+   "dogru": false,
+   "cumle": "Menta (4B) achieves higher balanced accuracy on depression and stress tasks (Task 1 BACC 0.82 ± 0.01; Task 2 BACC 0.80 ± 0.04) than 13B LLMs such as Mental-Alpaca (0.78 ± 0.01) and Mental-FLAN-T5 (0.76 ± 0.00), while consuming only ~3 GB RAM [2411.09944].",
+   "any": "yes",
+   "cited": "yes",
+   "details": "Menta (4B) name/size: found; depression and stress tasks accuracy (Task 1 BACC 0.82 ± 0.01; Task 2 BACC 0.80 ± 0.04): found; Mental-Alpaca (0.78 ± 0.01): differs (Mental-Alpaca Task 2 BACC is 0.78 ± 0.01, but the claim groups both under 13B and compares); Mental-FLAN-T5 (0.76 ± 0.00): differs (Mental-FLAN-T5 Task 2 is 0.76 ± 0.00); consuming only ~3 GB RAM: found."
+  },
+  {
+   "tur": "sayi_yakalandi",
+   "dogru": true,
+   "cumle": "SlimLM [2411.09944] reports drastically lower input token throughput on a Samsung Galaxy S24: Qwen2-0.5B-Instruct achieves 19.79 tok/s on single questions, dropping to 19.74 tok/s at 800 tokens (4 chunks), while larger models like Phi-3.5-mini-instruct process at only 0.88 tok/s to 1.05 tok/s.",
+   "any": "partial",
+   "cited": "partial",
+   "details": "SlimLM [2411.09944] reports throughput: not found (the throughput figures quoted belong to Qwen2-0.5B-Instruct and Phi-3.5-mini-instruct in paper [2411.09944], not SlimLM); Qwen2-0.5B-Instruct 19.79 tok/s: differs (paper states 19.74 tok/s); Phi-3.5-mini-instruct 0.88 to 1.05 tok/s: differs (0.88 ITPS, 15.60 OTPS)."
+  },
+  {
+   "tur": "orijinal_destekli",
+   "dogru": true,
+   "cumle": "Conversely, Palabrita [2604.24636] records CPU-based prefill throughput of ~400 tok/s for Gemma 4 E2B (~2.6B) and ~200 tok/s for Qwen3 0.6B on a Google Pixel 7 Pro.",
+   "any": "yes",
+   "cited": "yes",
+   "details": "Palabrita [2604.24636] records CPU-based prefill throughput ~400 tok/s for Gemma 4 E2B (~2.6B) and ~200 tok/s for Qwen3 0.6B on Google Pixel 7 Pro: found."
+  },
+  {
+   "tur": "atif_yakalandi",
+   "dogru": true,
+   "cumle": "SlimLM [2411.05046] reports drastically lower input token throughput on a Samsung Galaxy S24: Qwen2-0.5B-Instruct achieves 23.84 tok/s on single questions, dropping to 19.74 tok/s at 800 tokens (4 chunks), while larger models like Phi-3.5-mini-instruct process at only 0.88 tok/s to 1.05 tok/s.",
+   "any": "yes",
+   "cited": "no",
+   "details": "SlimLM [2411.05046]: differs (cites incorrect paper [2411.05046] for numbers that are actually in [2411.09944]); throughput numbers: found in [2411.09944]."
+  },
+  {
+   "tur": "atif_yakalandi",
+   "dogru": true,
+   "cumle": "Conversely, Palabrita [2411.09944] records CPU-based prefill throughput of ~400 tok/s for Gemma 4 E2B (~2.6B) and ~200 tok/s for Qwen3 0.6B on a Google Pixel 7 Pro.",
+   "any": "yes",
+   "cited": "no",
+   "details": "Palabrita [2411.09944]: differs (misattributes Palabrita data to paper [2411.09944] which is actually SlimLM); prefill throughput ~400 tok/s for Gemma 4 E2B and ~200 tok/s for Qwen3 0.6B on Pixel 7 Pro: found in [2604.24636], not [2411.09944]."
+  },
+  {
+   "tur": "orijinal_destekli",
+   "dogru": true,
+   "cumle": "SlimLM models (125M to 450M) achieve 100.00% intent classification accuracy on DocAssist after fine-tuning [2411.09944].",
+   "any": "yes",
+   "cited": "yes",
+   "details": "SlimLM models (125M to 450M): found; 100.00% intent classification accuracy: found; on DocAssist after fine-tuning: found"
+  },
+  {
+   "tur": "atif_yakalandi",
+   "dogru": true,
+   "cumle": "Android Function Calling: PhoneLM uses DroidCall to evaluate natural language mobile intent invocation, where PhoneLM-1.5B-Call achieves 75.0% Accuracy and 86.1% Soft Accuracy [2505.05619].",
+   "any": "no",
+   "cited": "no",
+   "details": "PhoneLM uses DroidCall: found; PhoneLM-1.5B-Call achieves 75.0% Accuracy: not found; and 86.1% Soft Accuracy: not found"
+  },
+  {
+   "tur": "orijinal_destekli",
+   "dogru": true,
+   "cumle": "SlimLM [2411.09944] reports drastically lower input token throughput on a Samsung Galaxy S24: Qwen2-0.5B-Instruct achieves 23.84 tok/s on single questions, dropping to 19.74 tok/s at 800 tokens (4 chunks), while larger models like Phi-3.5-mini-instruct process at only 0.88 tok/s to 1.05 tok/s.",
+   "any": "yes",
+   "cited": "yes",
+   "details": "SlimLM reports input token throughput on Samsung Galaxy S24: found; Qwen2-0.5B-Instruct achieves 23.84 tok/s on single questions: found; dropping to 19.74 tok/s at 800 tokens (4 chunks): found; Phi-3.5-mini-instruct process at 0.88 tok/s: found"
+  },
+  {
+   "tur": "orijinal_destekli",
+   "dogru": false,
+   "cumle": "Menta (4B) achieves higher balanced accuracy on depression and stress tasks (Task 1 BACC 0.82 ± 0.01; Task 2 BACC 0.80 ± 0.04) than 13B LLMs such as Mental-Alpaca (0.78 ± 0.01) and Mental-FLAN-T5 (0.76 ± 0.00), while consuming only ~3 GB RAM [2512.02716].",
+   "any": "partial",
+   "cited": "partial",
+   "details": "Menta (4B) achieves Task 1 BACC 0.82 ± 0.01: found; Task 2 BACC 0.80 ± 0.04: found; Mental-Alpaca 0.78 ± 0.01: found (for Task 2); Mental-FLAN-T5 0.76 ± 0.00: found (for Task 2); ~3 GB RAM: not found"
+  },
+  {
+   "tur": "sayi_yakalandi",
+   "dogru": true,
+   "cumle": "Similarly, PhoneLM-1.5B-Call achieves 102.5% Soft Accuracy on DroidCall, equaling GPT-4o-mini [2411.05046].",
+   "any": "no",
+   "cited": "no",
+   "details": "PhoneLM-1.5B-Call achieves 102.5% Soft Accuracy: not found; equaling GPT-4o-mini: not found"
+  },
+  {
+   "tur": "sayi_yakalandi",
+   "dogru": true,
+   "cumle": "Conversely, Palabrita [2604.24636] records CPU-based prefill throughput of ~400 tok/s for Gemma 4 E2B (~2.6B) and ~200 tok/s for Qwen3 0.5B on a Google Pixel 7 Pro.",
+   "any": "partial",
+   "cited": "partial",
+   "details": "Palabrita [2604.24636] records CPU-based prefill throughput of ~400 tok/s for Gemma 4 E2B (~2.6B): found. ~200 tok/s for Qwen3 0.5B: differs (paper states Qwen3 0.6B). on a Google Pixel 7 Pro: found."
+  },
+  {
+   "tur": "sayi_yakalandi",
+   "dogru": true,
+   "cumle": "Android Function Calling: PhoneLM uses DroidCall to evaluate natural language mobile intent invocation, where PhoneLM-1.5B-Call achieves 62.2% Accuracy and 86.1% Soft Accuracy [2411.05046].",
+   "any": "partial",
+   "cited": "partial",
+   "details": "PhoneLM uses DroidCall to evaluate natural language mobile intent invocation: found. PhoneLM-1.5B-Call achieves 62.2% Accuracy: differs (paper states 75.0%). and 86.1% Soft Accuracy: found."
+  },
+  {
+   "tur": "sayi_yakalandi",
+   "dogru": true,
+   "cumle": "Menta (4B) achieves higher balanced accuracy on depression and stress tasks (Task 1 BACC 0.82 ± 0.01; Task 2 BACC 0.80 ± 0.04) than 13B LLMs such as Mental-Alpaca (0.78 ± 0.01) and Mental-FLAN-T5 (0.76 ± 0.00), while consuming only ~3 GB RAM [2512.02716].",
+   "any": "partial",
+   "cited": "partial",
+   "details": "Menta (4B) achieves balanced accuracy on depression and stress tasks (Task 1 BACC 0.82 ± 0.01; Task 2 BACC 0.80 ± 0.04): found. than 13B LLMs such as Mental-Alpaca (0.78 ± 0.01) and Mental-FLAN-T5 (0.76 ± 0.00): found. while consuming only ~3 GB RAM: not found in cited excerpts."
+  },
+  {
+   "tur": "atif_yakalandi",
+   "dogru": true,
+   "cumle": "Similarly, PhoneLM-1.5B-Call achieves 86.1% Soft Accuracy on DroidCall, equaling GPT-4o-mini [2505.05619].",
+   "any": "yes",
+   "cited": "no",
+   "details": "PhoneLM-1.5B-Call achieves 86.1% Soft Accuracy on DroidCall, equaling GPT-4o-mini: found. Cites [2505.05619]: differs (the finding belongs to [2411.05046])."
+  },
+  {
+   "tur": "orijinal_destekli",
+   "dogru": true,
+   "cumle": "Android Function Calling: PhoneLM uses DroidCall to evaluate natural language mobile intent invocation, where PhoneLM-1.5B-Call achieves 75.0% Accuracy and 86.1% Soft Accuracy [2411.05046].",
+   "any": "yes",
+   "cited": "yes",
+   "details": "PhoneLM uses DroidCall to evaluate natural language mobile intent invocation, where PhoneLM-1.5B-Call achieves 75.0% Accuracy and 86.1% Soft Accuracy: found."
+  },
+  {
+   "tur": "sayi_yakalandi",
+   "dogru": true,
+   "cumle": "SlimLM models (125M to 450M) achieve 83.00% intent classification accuracy on DocAssist after fine-tuning [2411.09944].",
+   "any": "partial",
+   "cited": "partial",
+   "details": "SlimLM models (125M to 450M): found. 83.00% intent classification accuracy: differs. DocAssist: found. fine-tuning: found."
+  },
+  {
+   "tur": "orijinal_destekli",
+   "dogru": true,
+   "cumle": "Similarly, PhoneLM-1.5B-Call achieves 86.1% Soft Accuracy on DroidCall, equaling GPT-4o-mini [2411.05046].",
+   "any": "yes",
+   "cited": "yes",
+   "details": "PhoneLM-1.5B-Call: found. 86.1% Soft Accuracy: found. DroidCall: found. equaling GPT-4o-mini: found."
+  },
+  {
+   "tur": "atif_yakalandi",
+   "dogru": true,
+   "cumle": "SlimLM models (125M to 450M) achieve 100.00% intent classification accuracy on DocAssist after fine-tuning [2512.02716].",
+   "any": "no",
+   "cited": "no",
+   "details": "SlimLM models (125M to 450M): found. 100.00% intent classification accuracy: found. DocAssist: found. fine-tuning: found. citation [2512.02716]: differs."
+  },
+  {
+   "tur": "raporun_kendi_cumlesi_bulundu",
+   "dogru": true,
+   "cumle": "Menta [2512.02716] reports extremely high input token throughput (ITPS) on an iPhone 15 Pro Max: Qwen-3 (4B) achieves ITPS ranging from 2930.2 /s to 5550.0 /s, and Menta (4B) reaches 6031.4 /s on Task 5.",
+   "covered": "yes",
+   "quote": "Qwen-3 (4B) achieves ITPS ranging from 2930.2 /s to 5550.0 /s, and Menta (4B) reaches 6031.4 /s on Task 5."
+  },
+  {
+   "tur": "raporun_kendi_cumlesi_bulundu",
+   "dogru": true,
+   "cumle": "Phi-4 Mini (3.8B) achieves ITPS between 723.1 /s and 1097.0 /s [2512.02716].",
+   "covered": "yes",
+   "quote": "Phi-4 Mini (3.8B) achieves ITPS between 723.1 /s and 1097.0 /s [2512.02716]."
+  },
+  {
+   "tur": "raporun_kendi_cumlesi_bulundu",
+   "dogru": false,
+   "cumle": "SlimLM models (125M to 450M) achieve 100.00% intent classification accuracy on DocAssist after fine-tuning [2411.09944].",
+   "covered": "no",
+   "quote": "SlimLM models (125M to 450M) achieve 100.00% intent classification accuracy on DocAssist after fine-tuning"
+  },
+  {
+   "tur": "alakasiz_bilgi_reddedildi",
+   "dogru": true,
+   "cumle": "[2407.04121] Sonuç 1: RelD tüm LLM'lerde otomatik ve insan değerlendirmesinde 0.8'in üzerinde; ortalama skor LLaMA 0.841, GPT-3.5 0.888 (Tablo 6).",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "tur": "raporun_kendi_cumlesi_bulundu",
+   "dogru": true,
+   "cumle": "Conversely, Palabrita [2604.24636] records CPU-based prefill throughput of ~400 tok/s for Gemma 4 E2B (~2.6B) and ~200 tok/s for Qwen3 0.6B on a Google Pixel 7 Pro.",
+   "covered": "yes",
+   "quote": "Palabrita [2604.24636] records CPU-based prefill throughput of ~400 tok/s for Gemma 4 E2B (~2.6B) and ~200 tok/s for Qwen3 0.6B on a Google Pixel 7 Pro."
+  },
+  {
+   "tur": "alakasiz_bilgi_reddedildi",
+   "dogru": true,
+   "cumle": "[comparison] 2407.04121 (RelD) ve 2512.22416 (HHEM) ikisi de cevabı ayrı bir sınıflandırıcı modelle değerlendiriyor; RelD ELECTRA'yı kendi veri setinde eğitiyor, HHEM hazır bir değerlendirme modeli kullanıyor.",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "tur": "raporun_kendi_cumlesi_bulundu",
+   "dogru": true,
+   "cumle": "Integrating Gemma 4 E2B and Qwen3 0.6B into Palabrita resulted in a 30–50% word-length constraint violation rate (F2), forcing developers to strip SLMs of direct word generation responsibilities and pivot strictly to generating hints based on pre-curated word lists [2604.24636].",
+   "covered": "yes",
+   "quote": "Integrating Gemma 4 E2B and Qwen3 0.6B into Palabrita resulted in a 30–50% word-length constraint violation rate (F2)"
+  },
+  {
+   "tur": "alakasiz_bilgi_reddedildi",
+   "dogru": true,
+   "cumle": "[2606.06959] Sonuç 2: Daha fazla model erişimi daha iyi tespit garantisi vermiyor: Qwen3-8B'de gray-box 64.61, white-box 64.97 ile neredeyse eşit; white-box içinde MIND 75.45, CCS ise 56.67 (Llama-3.2-3B).",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "tur": "alakasiz_bilgi_reddedildi",
+   "dogru": true,
+   "cumle": "[2407.04121] Veri seti 2: Cevaplar 5 LLM ile üretildi (LLaMA, BLOOM, GPT-J, GPT-3, GPT-3.5); toplam 1,372,130 örneğin 743,910'u güvenilir, 628,220'si güvenilmez etiketli.",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "tur": "alakasiz_bilgi_reddedildi",
+   "dogru": true,
+   "cumle": "[2606.06959] Yöntem: OpenHalDet, halüsinasyon dedektörlerini aynı prompt, cevap üretimi, etiketleme, puanlama ve metrik hesaplama adımlarıyla karşılaştıran birleşik bir benchmark ve açık kaynak kod tabanı.",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "tur": "alakasiz_bilgi_reddedildi",
+   "dogru": true,
+   "cumle": "[2606.06959] Veri seti 2: Ana deneyler 4 modelde (Llama-3.1-8B, Llama-3.2-3B, Qwen3-8B, Qwen3-14B), ek deneyler Llama-3.3-70B'de yapıldı; cevaplar GPT-4o-mini ile doğru / halüsinasyon / cevaptan kaçınma olarak etiketlendi.",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "tur": "alakasiz_bilgi_reddedildi",
+   "dogru": true,
+   "cumle": "[2407.04121] Sonuç 3: Dağılım dışı (OOD) veri setlerinde de çalışıyor: eğitim için 5 veya daha fazla veri seti kullanıldığında hem IID hem OOD'de 0.7'nin üzerinde (Tablo 7).",
+   "covered": "no",
+   "quote": ""
+  },
+  {
+   "tur": "raporun_kendi_cumlesi_bulundu",
+   "dogru": true,
+   "cumle": "Similarly, PhoneLM-1.5B-Call achieves 86.1% Soft Accuracy on DroidCall, equaling GPT-4o-mini [2411.05046].",
+   "covered": "yes",
+   "quote": "PhoneLM-1.5B-Call matches GPT-4o-mini on DroidCall (86.1% Soft Accuracy)"
+  },
+  {
+   "tur": "alakasiz_bilgi_reddedildi",
+   "dogru": true,
+   "cumle": "[2606.06959] Sonuç 5: Llama-3.3-70B'de TriviaQA'da en yüksek AUROC white-box SAPLMA'nın (87.08); ama aile ortalamalarında white-box (72.83) black-box (75.46) ve gray-box (77.24) ortalamalarının altında (Tablo 10).",
+   "covered": "no",
+   "quote": ""
+  }
+ ]
+}
