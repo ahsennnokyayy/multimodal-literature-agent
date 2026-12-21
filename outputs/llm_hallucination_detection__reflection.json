@@ -1,0 +1,22 @@
+{
+  "topic": "LLM hallucination detection",
+  "strategy": "reflection",
+  "papers": [
+    "2606.06959",
+    "2603.22812",
+    "2607.10476",
+    "2407.04121",
+    "2512.22416"
+  ],
+  "visuals": 38,
+  "revisions": 1,
+  "llm_calls": 16,
+  "llm_retries": 0,
+  "latency_s": 829.0,
+  "timings": {
+    "search": 0.0,
+    "document": 760.4,
+    "synthesize": 43.0,
+    "critic": 25.5
+  }
+}
