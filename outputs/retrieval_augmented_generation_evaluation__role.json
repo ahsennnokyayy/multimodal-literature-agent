@@ -1,0 +1,21 @@
+{
+  "topic": "retrieval augmented generation evaluation",
+  "strategy": "role",
+  "papers": [
+    "2309.15217",
+    "2504.17137",
+    "2309.01431",
+    "2505.04680",
+    "2402.13178"
+  ],
+  "visuals": 35,
+  "revisions": 0,
+  "llm_calls": 1,
+  "llm_retries": 0,
+  "latency_s": 51.8,
+  "timings": {
+    "search": 0.0,
+    "document": 11.9,
+    "synthesize": 39.9
+  }
+}

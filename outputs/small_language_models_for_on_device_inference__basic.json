@@ -1,0 +1,21 @@
+{
+  "topic": "Small language models for on-device inference",
+  "strategy": "basic",
+  "papers": [
+    "2411.05046",
+    "2411.09944",
+    "2604.24636",
+    "2505.05619",
+    "2512.02716"
+  ],
+  "visuals": 43,
+  "revisions": 0,
+  "llm_calls": 1,
+  "llm_retries": 0,
+  "latency_s": 47.8,
+  "timings": {
+    "search": 0.0,
+    "document": 12.8,
+    "synthesize": 35.0
+  }
+}

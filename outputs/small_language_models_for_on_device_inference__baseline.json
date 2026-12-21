@@ -1,0 +1,13 @@
+{
+  "topic": "Small language models for on-device inference",
+  "strategy": "single_agent_baseline",
+  "papers": [
+    "2411.05046",
+    "2411.09944",
+    "2604.24636",
+    "2505.05619",
+    "2512.02716"
+  ],
+  "llm_calls": 1,
+  "latency_s": 26.2
+}

@@ -1,0 +1,13 @@
+{
+  "topic": "LLM hallucination detection",
+  "strategy": "single_agent_baseline",
+  "papers": [
+    "2606.06959",
+    "2603.22812",
+    "2607.10476",
+    "2407.04121",
+    "2512.22416"
+  ],
+  "llm_calls": 1,
+  "latency_s": 26.4
+}

@@ -1,0 +1,13 @@
+{
+  "topic": "retrieval augmented generation evaluation",
+  "strategy": "single_agent_baseline",
+  "papers": [
+    "2309.15217",
+    "2504.17137",
+    "2309.01431",
+    "2505.04680",
+    "2402.13178"
+  ],
+  "llm_calls": 1,
+  "latency_s": 24.3
+}
