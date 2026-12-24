@@ -19,7 +19,7 @@ LLM_TIMEOUT = float(os.getenv("LLM_TIMEOUT", "180"))  # saniye; tek bir isteğin
 DATA_DIR = ROOT / "data"
 PDF_DIR = DATA_DIR / "pdfs"
 CACHE_DIR = DATA_DIR / "cache"
-CHROMA_DIR = DATA_DIR / "chroma"
+CHROMA_DIR = Path(os.getenv("CHROMA_DIR") or DATA_DIR / "chroma")  # Windows: yolda ü/ı gibi harf varsa ChromaDB dizini yazamaz; .env ile düz harfli klasör verin
 OUTPUT_DIR = ROOT / "outputs"
 
 for d in (PDF_DIR, CACHE_DIR, CHROMA_DIR, OUTPUT_DIR):
