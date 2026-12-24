@@ -5,6 +5,7 @@
 import argparse
 import json
 import time
+from pathlib import Path
 
 from litagent import cache, llm, prompts
 from litagent.config import OUTPUT_DIR
@@ -15,7 +16,7 @@ from litagent.tools.arxiv_tool import download_pdf
 CHARS_PER_PAPER = 6000  # tek prompt'a sığması için her makaleden ilk kısım
 
 
-def run(topic: str, n: int) -> dict:
+def run(topic: str, n: int, out_dir: Path = OUTPUT_DIR) -> dict:
     cached = cache.load(f"search_{cache.slug(topic)}_{n}")
     if not cached:
         raise SystemExit("Önce main.py ile bu konuyu çalıştırın (aynı makale seti kullanılmalı).")
@@ -32,9 +33,9 @@ def run(topic: str, n: int) -> dict:
     meta = {"topic": topic, "strategy": "single_agent_baseline", "papers": [p.paper_id for p in papers],
             "llm_calls": llm.STATS["calls"], "latency_s": round(time.time() - t0, 1)}
     name = f"{cache.slug(topic)}__baseline"
-    (OUTPUT_DIR / f"{name}.md").write_text(report, encoding="utf-8")
-    (OUTPUT_DIR / f"{name}.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
-    print(f"Rapor: outputs/{name}.md\n{json.dumps(meta, indent=2)}")
+    (out_dir / f"{name}.md").write_text(report, encoding="utf-8")
+    (out_dir / f"{name}.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    print(f"Rapor: {out_dir.name}/{name}.md\n{json.dumps(meta, indent=2)}")
     return meta
 
 

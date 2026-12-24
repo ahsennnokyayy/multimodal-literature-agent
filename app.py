@@ -1,5 +1,6 @@
 """Gradio web interface for the live demo.
-    python app.py        (opens a local page + a temporary public share link)
+    python app.py        (opens a local page, only on this computer)
+Demo reports go to data/demo, so the experiment reports in outputs/ are never overwritten.
 """
 import contextlib
 import io
@@ -8,9 +9,11 @@ import gradio as gr
 
 import baseline
 from litagent import cache
-from litagent.config import OUTPUT_DIR
+from litagent.config import DATA_DIR
 from main import run
 
+DEMO_DIR = DATA_DIR / "demo"
+DEMO_DIR.mkdir(parents=True, exist_ok=True)
 STRATEGIES = ["reflection", "cot", "role", "basic", "baseline"]
 
 
@@ -19,11 +22,11 @@ def run_ui(topic: str, strategy: str, papers: float):
     try:
         with contextlib.redirect_stdout(log):
             if strategy == "baseline":
-                baseline.run(topic, int(papers))
+                baseline.run(topic, int(papers), DEMO_DIR)
             else:
-                run(topic, strategy, int(papers))
+                run(topic, strategy, int(papers), DEMO_DIR)
         name = f"{cache.slug(topic)}__{strategy}"
-        report = (OUTPUT_DIR / f"{name}.md").read_text(encoding="utf-8")
+        report = (DEMO_DIR / f"{name}.md").read_text(encoding="utf-8")
         return report, log.getvalue()
     except SystemExit as e:  # baseline: topic not run yet
         return f"**Error:** {e}", log.getvalue()
@@ -47,4 +50,4 @@ with gr.Blocks(title="Multimodal Literature Review Agent") as demo:
     btn.click(run_ui, [topic, strategy, papers], [report, log])
 
 if __name__ == "__main__":
-    demo.launch(share=True)
+    demo.launch()

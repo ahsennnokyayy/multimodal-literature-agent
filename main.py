@@ -5,13 +5,14 @@ Strateji: basic | role | cot | reflection
 import argparse
 import json
 import time
+from pathlib import Path
 
 from litagent import cache, llm
 from litagent.config import OUTPUT_DIR
 from litagent.graph import build_graph
 
 
-def run(topic: str, strategy: str, papers: int) -> dict:
+def run(topic: str, strategy: str, papers: int, out_dir: Path = OUTPUT_DIR) -> dict:
     llm.STATS["calls"] = llm.STATS["retries"] = 0
     t0 = time.time()
     final = build_graph().invoke(
@@ -29,9 +30,9 @@ def run(topic: str, strategy: str, papers: int) -> dict:
         "timings": final.get("timings", {}),
     }
     name = f"{cache.slug(topic)}__{strategy}"
-    (OUTPUT_DIR / f"{name}.md").write_text(final["report"], encoding="utf-8")
-    (OUTPUT_DIR / f"{name}.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
-    print(f"\nRapor: outputs/{name}.md\n{json.dumps(meta, indent=2)}")
+    (out_dir / f"{name}.md").write_text(final["report"], encoding="utf-8")
+    (out_dir / f"{name}.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    print(f"\nRapor: {out_dir.name}/{name}.md\n{json.dumps(meta, indent=2)}")
     return meta
 
 
